@@ -607,11 +607,43 @@ details.exd{margin-top:18px}details.exd summary{cursor:pointer;font-weight:600;c
 @media (max-width:640px){.yr li{grid-template-columns:70px 1fr}.yr li:not(:last-child)::after{left:78px}.pl-kpi{grid-template-columns:1fr 1fr}}
 @media print{header,footer,.noprint,.vmodal{display:none!important}body{background:#fff}.wrap.page{padding:0}.pl-sec{break-inside:avoid}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* bandeau compte à rebours Parcoursup (au-dessus de l'en-tête, se ferme, revient à chaque nouvelle étape) */
+.bandeau{background:var(--navy,#0E1630);color:#fff;font-size:14px;line-height:1.35}
+.bandeau .wrap{display:flex;align-items:center;justify-content:center;gap:12px;padding-top:9px;padding-bottom:9px;text-align:center}
+.bandeau a.bd-l{color:#fff;text-decoration:none;display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px}
+.bandeau b{color:#FFC93C;font-variant-numeric:tabular-nums}
+.bandeau .bd-cta{background:#FFC93C;color:#0E1630;font-weight:700;border-radius:999px;padding:3px 12px;white-space:nowrap}
+.bandeau a.bd-l:hover .bd-cta{filter:brightness(1.05)}
+.bandeau button{background:none;border:0;color:#AAB3CF;font-size:20px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:6px;flex:none}
+.bandeau button:hover{color:#fff}.bandeau button:focus-visible,.bandeau a:focus-visible{outline:2px solid #FFC93C;outline-offset:2px}
+@media (max-width:640px){.bandeau{font-size:13px}.bandeau .bd-plus{display:none}}
+@media print{.bandeau{display:none!important}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script>if(/vercel\.app$/.test(location.hostname)){const v=document.createElement('script');v.defer=true;v.src='/_vercel/insights/script.js';document.head.appendChild(v);}</script>
 </head>
 <body>
+<div class="bandeau" id="bandeau" hidden></div>
+<script>
+// Bandeau : compte à rebours vers la prochaine étape Parcoursup 2027 (dates officielles, cf. CAL)
+(function(){
+  const el=document.getElementById('bandeau'); if(!el) return;
+  const jour=d=>new Date(d+'T00:00:00');
+  const auj=new Date(); auj.setHours(0,0,0,0);
+  const n=d=>Math.round((jour(d)-auj)/86400000);
+  const etapes=[
+    ['voeux','2027-01-18',j=>`⏳ <b>J-${j}</b> avant l’ouverture des vœux Parcoursup <span class="bd-plus">(lundi 18 janvier)</span>`,'#quiz','Trouve tes idées de vœux →'],
+    ['fin-voeux','2027-03-11',j=>j===0?`⏰ <b>Dernier jour</b> pour formuler tes vœux Parcoursup`:`⏰ Plus que <b>${j} jour${j>1?'s':''}</b> pour formuler tes vœux Parcoursup <span class="bd-plus">(jusqu’au 11 mars)</span>`,'#plan','Mon plan de vœux →'],
+    ['dossier','2027-04-01',j=>j===0?`✍️ <b>Dernier jour</b> pour finaliser ton dossier Parcoursup`:`✍️ Plus que <b>${j} jour${j>1?'s':''}</b> pour finaliser ton dossier Parcoursup <span class="bd-plus">(jusqu’au 1er avril)</span>`,'#assistant','Mes lettres de motivation →'],
+  ];
+  const e=etapes.find(x=>n(x[1])>=0); if(!e) return;
+  let ferme=''; try{ferme=localStorage.getItem('ttv_bandeau')||'';}catch(_){}
+  if(ferme===e[0]) return;
+  el.innerHTML=`<div class="wrap"><a class="bd-l" href="${e[3]}"><span>${e[2](n(e[1]))}</span><span class="bd-cta">${e[4]}</span></a><button type="button" aria-label="Fermer le bandeau">×</button></div>`;
+  el.hidden=false;
+  el.querySelector('button').addEventListener('click',()=>{el.hidden=true;try{localStorage.setItem('ttv_bandeau',e[0]);}catch(_){}});
+})();
+</script>
 <header>
   <div class="wrap hd">
     <a class="logo" href="#accueil" aria-label="trouvetavoie, accueil">
