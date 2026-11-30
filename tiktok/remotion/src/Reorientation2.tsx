@@ -275,9 +275,9 @@ export const MiniReorientation2: React.FC = () => (
       PAS À TA PLACE EN <span style={{ color: C.gold }}>1RE ANNÉE&nbsp;?</span>
     </div>
     <div style={{ position: "absolute", left: 90, top: 900, background: C.white, color: C.navy, borderRadius: 26, padding: "24px 40px", fontWeight: 800, fontSize: 56, transform: "rotate(-3deg)" }}>🎓 Licence 1</div>
-    <div style={{ position: "absolute", left: 170, top: 860, border: `9px solid ${C.pink}`, color: C.pink, borderRadius: 20, padding: "6px 24px", fontWeight: 800, fontSize: 64, background: "rgba(255,255,255,0.96)", transform: "rotate(-10deg) translate(160px, 80px)" }}>PAS POUR MOI ?</div>
+    <div style={{ position: "absolute", left: 300, top: 1010, border: `9px solid ${C.pink}`, color: C.pink, borderRadius: 20, padding: "6px 24px", fontWeight: 800, fontSize: 56, background: "rgba(255,255,255,0.96)", transform: "rotate(-10deg)", whiteSpace: "nowrap" }}>PAS POUR MOI ?</div>
     <div style={{ position: "absolute", left: 560, top: 1120 }}><Mascot pose="think" size={420} lookX={-0.6} /></div>
-    <div style={{ position: "absolute", left: 70, top: 1250, background: C.mint, color: C.navy, fontWeight: 800, fontSize: 40, padding: "14px 28px", borderRadius: 999 }}>Tu peux changer de voie</div>
+    <div style={{ position: "absolute", left: 70, top: 1220, background: C.mint, color: C.navy, fontWeight: 800, fontSize: 40, padding: "14px 28px", borderRadius: 999 }}>Tu peux changer de voie</div>
     <div style={{ position: "absolute", left: 70, top: 1360 }}><Logo size={40} /></div>
   </AbsoluteFill>
 );
