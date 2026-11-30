@@ -540,6 +540,20 @@ details.exd{margin-top:18px}details.exd summary{cursor:pointer;font-weight:600;c
 .bacs a:hover{transform:translateY(-3px);border-color:var(--ink)}
 /* ===== Parents ===== */
 .par{max-width:820px;margin:0 auto}
+.reo-hero{display:flex;gap:18px;align-items:center;margin:8px 0 6px}.reo-hero svg{flex:none}
+.reo-way{display:flex;flex-direction:column;gap:8px}.reo-way .k{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--gold-d)}
+.reo-way ul{margin:2px 0 0;padding-left:18px;color:var(--ink2);font-size:15px;display:grid;gap:4px}
+.reo-faq{margin-top:12px;display:grid;gap:10px}
+.reo-faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.reo-faq summary{cursor:pointer;font-weight:700;font-size:16px;color:var(--navy);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.reo-faq summary::-webkit-details-marker{display:none}.reo-faq summary::after{content:'+';color:var(--gold-d);font-size:22px;line-height:1}
+.reo-faq details[open] summary::after{content:'–'}.reo-faq details p{margin:10px 0 0;color:var(--ink2);font-size:15px}
+.reo-steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.reo-steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px;color:var(--ink2)}
+.reo-steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;display:grid;place-items:center}
+.reo-steps li b{display:block;color:var(--ink);font-size:16px}
+.reo-src{font-size:13px;color:var(--mute);margin-top:22px}.reo-src a{color:var(--ink2)}
+@media (max-width:640px){.reo-hero svg{display:none}}
 .par-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
 .par-g .card h3{font-size:18px;margin-bottom:6px}.par-g .card p{margin:0;color:var(--ink2);font-size:15px}
 @media (max-width:700px){.par-g{grid-template-columns:1fr}}
@@ -674,7 +688,7 @@ details.exd{margin-top:18px}details.exd summary{cursor:pointer;font-weight:600;c
         <a class="tt" href="https://www.tiktok.com/@trouvetavoie.com" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.3 7.3 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></svg> Suis-nous sur TikTok</a>
       </div>
       <div><h4>Explorer</h4><a href="#metiers">Tous les métiers</a><a href="#quiz">Quiz d’orientation</a><a href="#ecoles">Écoles</a><a href="/metiers/">Fiches métiers</a><a href="/apres-bac/">Que faire après ton bac</a><a href="#comparer">Comparer deux métiers</a><a href="#calendrier">Calendrier Parcoursup 2027</a><a href="#paiement">Tarifs</a></div>
-      <div><h4>trouvetavoie</h4><a href="#a-propos">Notre histoire</a><a href="#parents">Pour les parents</a><a href="#mentions">Mentions légales</a><a href="#cgv">CGV</a><a href="#confidentialite">Confidentialité</a></div>
+      <div><h4>trouvetavoie</h4><a href="#a-propos">Notre histoire</a><a href="#parents">Pour les parents</a><a href="#reorientation">Se réorienter</a><a href="#mentions">Mentions légales</a><a href="#cgv">CGV</a><a href="#confidentialite">Confidentialité</a></div>
       <div class="fcontact"><h4>Contact</h4><p style="margin:0 0 6px;color:var(--ink2);font-size:14px">Une question, un souci d’accès ?</p><a href="mailto:trouvetavoie2027@gmail.com" style="font-weight:600;overflow-wrap:anywhere">trouvetavoie2027@gmail.com</a></div>
     </div>
     <div class="ft">
@@ -1760,6 +1774,54 @@ function parents(){
   </div></div>`;
 }
 
+function reorientation(){
+  const c=OFFERS.complet;
+  const voie=(t,titre,quand,items)=>`<div class="card reo-way"><div class="k">${t}</div><h3>${titre}</h3><p style="margin:0;color:var(--ink2);font-size:15px">${quand}</p><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  const faq=(q,r)=>`<details><summary>${q}</summary><p>${r}</p></details>`;
+  return `<div class="wrap page fade"><div class="par">
+    <div class="crumb"><a href="#accueil">Accueil</a> / Se réorienter</div>
+    <div class="reo-hero">${mascotSVG('think',110)}<div>
+      <h1 style="font-size:40px;margin:0 0 10px">Pas à ta place dans tes études ?</h1>
+      <p class="lead" style="max-width:none;margin:0">Tu n’as pas raté ta vie : beaucoup d’étudiants changent de voie. Voici toutes les façons de te réorienter, et un quiz pour trouver ce qui te correspond vraiment.</p>
+    </div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px"><a class="btn btn-g" href="#quiz-reorientation">Faire le quiz réorientation ${IC.arrow}</a><a class="btn btn-o" href="#a-propos">Moi aussi, je me suis réorienté</a></div>
+
+    <h2 style="margin-top:34px">Les 4 façons de te réorienter</h2>
+    <div class="par-g">
+      ${voie('LA PLUS COURANTE','Changer de formation à la rentrée','Par Parcoursup, aux mêmes dates que les terminales : vœux du 18 janvier au 11 mars 2027.',['Obligatoire pour entrer en 1re année d’une autre formation, même dans ton établissement actuel.','Pas de priorité ni de pénalité : c’est ton projet qui compte.','Inscris-toi avec la même adresse e-mail que l’an dernier pour récupérer ton ancien dossier.'])}
+      ${voie('SANS ATTENDRE SEPTEMBRE','Changer en cours d’année','Au 2e semestre, selon les établissements.',['Certaines universités permettent de changer de licence au 2e semestre : la demande se fait souvent avant le 1er décembre.','Des BTS en 18 mois et des rentrées décalées (BUT, écoles) démarrent en janvier ou février.','Renseigne-toi vite auprès du service d’orientation de ton université (SCUIO).'])}
+      ${voie('SANS TOUT RECOMMENCER','Les passerelles et admissions parallèles','Après 1, 2 ou 3 ans d’études.',['Entrer directement en 2e ou 3e année : licence, licence pro après un bac+2, écoles de commerce ou d’ingénieurs (admissions sur titre).','Ces candidatures se font souvent hors Parcoursup, directement auprès de l’école, avec leur propre calendrier.','Les crédits que tu as validés peuvent compter : garde tes relevés de notes.'])}
+      ${voie('POUR SOUFFLER','Faire une pause','Une année de césure, un job, un service civique, l’alternance…',['L’année de césure permet de faire une pause tout en gardant le droit de reprendre ta formation à la fin.','Elle se demande à ton établissement, avec un projet (stage, emploi, engagement…).','Une pause bien utilisée renforce ton dossier pour la suite.'])}
+    </div>
+
+    <h2 style="margin-top:34px">Tes questions</h2>
+    <div class="reo-faq">
+      ${faq('Est-ce que je perds ma place actuelle si je candidate ailleurs ?','Non. Faire des vœux sur Parcoursup ne t’engage à rien : tant que tu n’as pas accepté une nouvelle formation, tu continues ton année normalement. Et si tu n’obtiens rien, tu peux te réinscrire dans ta formation : en licence, redoubler est un droit. Continue donc à valider un maximum de crédits.')}
+      ${faq('Est-ce que je garde ma bourse ?','Une réorientation ne fait pas perdre automatiquement ta bourse : tu as jusqu’à 7 droits à bourse sur l’ensemble de tes études, avec des conditions de progression à partir du 4e droit. Attention : si ta nouvelle formation n’est pas habilitée à recevoir des boursiers, le versement est suspendu. Refais ton dossier social étudiant entre le 1er mars et le 31 mai, et préviens ton Crous en cas de changement d’établissement.')}
+      ${faq('Ma première année est-elle perdue ?','Pas forcément. Les crédits (ECTS) validés peuvent parfois être reconnus par ta nouvelle formation. Et dans ton dossier, une réorientation réfléchie est un vrai atout : explique ce que cette année t’a appris et pourquoi ton nouveau projet est plus solide.')}
+      ${faq('J’ai payé une école privée : est-ce que je peux être remboursé ?','Ça dépend du contrat que tu as signé : les conditions d’annulation et de remboursement sont écrites dans le contrat ou le règlement financier de l’école. Fais ta demande par écrit (e-mail ou courrier). En cas de désaccord, tu peux saisir le médiateur de la consommation indiqué par l’école ou demander conseil à une association de consommateurs.')}
+      ${faq('Comment expliquer ma réorientation dans mon projet motivé ?','Sois honnête et positif : ce que tu as découvert pendant ta formation actuelle, ce qui t’a fait comprendre que ce n’était pas ta voie, et ce qui te motive dans la nouvelle. L’assistant de trouvetavoie rédige un début de lettre adapté aux étudiants en réorientation.')}
+      ${faq('À qui en parler ?','Au service d’orientation de ton université (SCUIO), à un psychologue de l’Éducation nationale dans un CIO, ou au service d’aide de Parcoursup pendant la procédure. Ils sont gratuits.')}
+    </div>
+
+    <h2 style="margin-top:34px">Ton plan en 5 étapes</h2>
+    <ol class="reo-steps">
+      <li><div><b>Fais le quiz réorientation</b>5 minutes pour découvrir les métiers qui te ressemblent, à partir de ce que tu étudies aujourd’hui.</div></li>
+      <li><div><b>Compare les chemins</b>Pour chaque métier : les études, leur durée, leur coût et tes chances d’admission.</div></li>
+      <li><div><b>Parles-en au service d’orientation</b>Ils connaissent les passerelles et les rentrées décalées de ton établissement.</div></li>
+      <li><div><b>Fais tes vœux entre le 18 janvier et le 11 mars 2027</b>Avec au moins un vœu plan B, et garde ta formation actuelle en attendant.</div></li>
+      <li><div><b>Écris un projet motivé qui raconte ton changement</b>À finaliser avant le 1er avril 2027.</div></li>
+    </ol>
+
+    <div class="card gift"><div class="k">🧭 PLAN PARCOURSUP · ${eur(c.prix)}</div>
+      <h2>Ton plan de réorientation personnalisé</h2>
+      <p style="color:var(--ink2);margin:0">Construit à partir de tes réponses au quiz : tes vœux ambitieux, réalistes et plan B, ce qu’il faut savoir pour une réorientation, les écoles où candidater, les dates et 5 lettres de motivation qui expliquent ton changement de voie.</p>
+      <a class="btn btn-g" href="#quiz-reorientation" style="margin-top:14px">Commencer par le quiz gratuit ${IC.arrow}</a></div>
+
+    <p class="reo-src">Sources : <a href="https://www.parcoursup.gouv.fr/faq/thematiques/candidats-parcoursup/etudiants-en-reorientation" target="_blank" rel="noopener">Parcoursup – étudiants en réorientation</a> · <a href="https://www.onisep.fr/formation/apres-le-bac-les-etudes-superieures/savoir-rebondir-se-reorienter" target="_blank" rel="noopener">Onisep – savoir rebondir, se réorienter</a> · <a href="https://www.etudiant.gouv.fr/fr/bourses-sur-criteres-sociaux-pour-qui-2980" target="_blank" rel="noopener">etudiant.gouv.fr – bourses</a>. Les règles et dates varient selon les établissements : vérifie toujours auprès de ta formation.</p>
+  </div></div>`;
+}
+
 // ----- Partager son résultat du quiz (image pour les stories) -----
 const loadImg = src => new Promise((ok,ko)=>{ const im=new Image(); im.onload=()=>ok(im); im.onerror=ko; im.src=src; });
 async function imageResultat(keys){
@@ -1857,6 +1919,13 @@ function planParcoursup(){
     ${sec(4,'Tes vœux conseillés','Un bon dossier mélange des vœux ambitieux, réalistes et au moins un plan B. Classement selon la sélectivité des formations et ton niveau.',`<div class="voeux">${col('v-amb','🚀 Ambitieux','Très demandés : tente ta chance',d.amb)}${col('v-rea','🎯 Réalistes','Adaptés à ton profil',d.rea)}${col('v-pb','🛟 Plan B','Plus accessibles, pour être sûr d’avoir une place',d.pb)}</div>
       ${d.hors.length?`<div class="voeux" style="grid-template-columns:1fr;margin-top:12px">${col('v-rea','📮 Hors Parcoursup : candidatures directes','Concours, dossiers ou apprentissage, avec leur propre calendrier',d.hors)}</div>`:''}`)}
     ${sec(5,'Tes points d’attention','Ce qu’il faut savoir avant de te lancer.',(al.length||vig.length)?[...al,...vig].slice(0,6).map(x=>`<div class="alert">⚠️ ${x}</div>`).join(''):'<div class="vitem">Rien de bloquant pour ton profil. 👍</div>')}
+    ${c.voie==='sup'?sec('↺','Spécial réorientation','Ce qui change quand on est déjà dans le supérieur.',`<ul class="todo">${[
+      'Tes vœux passent par Parcoursup, même pour changer de formation dans ton établissement : du 18 janvier au 11 mars 2027.',
+      'Continue ton année actuelle : rien ne change tant que tu n’as pas accepté une proposition, et chaque crédit validé compte dans ton dossier.',
+      `Certaines formations du chemin « ${chm.nom} » proposent des rentrées décalées ou des entrées en 2e année : renseigne-toi directement auprès des écoles, ces admissions se font souvent hors Parcoursup.`,
+      'Dans ton projet motivé, explique ce que ta première formation t’a appris et pourquoi ton nouveau projet est réfléchi.',
+      'Boursier ? Refais ton dossier social étudiant entre le 1er mars et le 31 mai, et vérifie que la nouvelle formation est habilitée à recevoir des boursiers.',
+      'Prends rendez-vous avec le service d’orientation de ton université (SCUIO) : il connaît les passerelles de ton établissement.'].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn btn-o noprint" href="#reorientation" style="margin-top:12px">Toutes les solutions pour te réorienter</a>`):''}
     ${sec(6,'Ton projet motivé, déjà commencé','Un premier paragraphe rédigé à partir de ton profil, à personnaliser pour chaque vœu.',`<div class="letter">${lettre}</div><a class="btn btn-o noprint" href="#assistant" style="margin-top:12px">✍️ Finir ma lettre avec l’assistant</a>`)}
     ${sec(7,'Où candidater','Les formations publiques et privées, avec leurs prix et leurs taux d’accès.',`<div style="display:flex;gap:10px;flex-wrap:wrap">${d.top.map(k=>`<a class="btn btn-o" href="#ecoles" data-f="${METIERS[k].formation}">🏫 ${FNAMES_ALL[METIERS[k].formation]||METIERS[k].nom}</a>`).join('')}</div>`)}
     ${sec(8,'Ton calendrier et ta to-do list','',`<ol class="cal">${dates.map(x=>`<li><span class="dot"></span><div class="d">${x[1]}</div><h3>${x[2]}</h3><p>${x[4]}</p></li>`).join('')}</ol>
@@ -1906,7 +1975,7 @@ function home(){
       <div class="err" id="err" role="status"></div>
       <div class="sugg">Populaires : ${['medecin','infirmier','developpeur','psychologue','avocat','kine'].filter(k=>METIERS[k]).map(k=>`<button class="chip" data-go="metier-${k}">${METIERS[k].nom}</button>`).join('')}<a class="chip chip-all" href="#metiers">Voir les ${Object.keys(METIERS).length} métiers ${IC.arrow}</a></div>
       <a class="door" href="#quiz">${mascotSVG('think', 58)}<span><b>Tu ne sais pas encore ?</b><small>Fais le quiz d'orientation gratuit : des pistes adaptées à ton bac.</small></span>${IC.arrow}</a>
-      <a class="door door-r" href="#reorientation">${mascotSVG('point', 58)}<span><b>Tu veux te réorienter ?</b><small>Déjà dans le supérieur et pas à ta place ? Le quiz est aussi fait pour toi.</small></span>${IC.arrow}</a>
+      <a class="door door-r" href="#reorientation">${mascotSVG('point', 58)}<span><b>Tu veux te réorienter ?</b><small>Déjà dans le supérieur et pas à ta place ? Toutes les solutions et un quiz fait pour toi.</small></span>${IC.arrow}</a>
       <ul class="trust"><li>Données Parcoursup et Onisep</li><li>Quiz et chemin principal gratuits</li><li>Sans inscription</li></ul>
     </div>
     <div class="hero-m fade" aria-hidden="true">
@@ -2827,7 +2896,7 @@ function route(){
   const h = location.hash.replace('#','') || 'accueil';
   let html, r='';
   if(!h.startsWith('metier-')) st.lockCh=0;
-  if(h==='reorientation'){ st.qa={voie:Q.voie.o.findIndex(o=>o[2]==='sup')}; st.qi=1; st.qm=null; location.replace('#quiz'); return; }
+  if(h==='quiz-reorientation'){ st.qa={voie:Q.voie.o.findIndex(o=>o[2]==='sup')}; st.qi=1; st.qm=null; location.replace('#quiz'); return; }
   if(h!=='paiement') st.gift=0;
   if(h!=='connexion'){ st.oubli=0; st.oubliOk=0; }
   const G = '<div class="card" style="min-height:460px">'+'<div style="height:22px;width:60%;background:#E4E7EF;border-radius:8px;margin-bottom:18px"></div>'.repeat(1)+'<div style="height:90px;background:#EEF0F5;border-radius:14px;margin-bottom:14px"></div>'.repeat(4)+'</div>';
@@ -2844,6 +2913,7 @@ function route(){
   else if(h==='calendrier'){ html = calendrier(); }
   else if(h==='plan'){ html = planParcoursup(); r='quiz'; }
   else if(h==='parents'){ html = parents(); }
+  else if(h==='reorientation'){ html = reorientation(); }
   else if(['mentions','cgv','confidentialite'].includes(h)){ html = legal(h); }
   else html = home();
   app.innerHTML = html;
