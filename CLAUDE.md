@@ -57,6 +57,12 @@ Le propriétaire écrit en français, souvent en langage oral (dictée). Répond
 - 26/11/2026 : 15 nouveaux métiers (69 → 84) : magistrat, juriste d’entreprise, pédicure-podologue, orthoptiste, accompagnant éducatif et social, professeur de collège et lycée, animateur socioculturel, architecte d’intérieur, chargé de communication, animateur 2D/3D, administrateur réseaux, technicien de maintenance industrielle, mécanicien d’avion, responsable logistique, styliste. Salaires : fiches Onisep. Entrée « réorientation » sur l’accueil (`#reorientation`).
 - Micro-entreprise : dossier envoyé au guichet unique (INPI) le 25/11/2026, activité « exploitation de portails Internet ». **En attente du SIRET.**
 
+## Réorientation (30/11/2026)
+
+- Page `#reorientation` (4 solutions, FAQ, plan en 5 étapes, sources officielles) ; le quiz réorientation est `#quiz-reorientation`. Le plan payant ajoute un bloc « Spécial réorientation » quand l'élève a choisi « je me réoriente ».
+- Vidéo « Réorientation » v2 : composition `Reorientation2`.
+- Série TikTok « La question réorientation » : `src/reo-episodes.ts` (5 épisodes vérifiés) et `node render-reo.mjs` (un épisode chaque lundi, mercredi et vendredi, puis on recommence ; voix réutilisée). Le propriétaire veut 2 à 3 vidéos réorientation par semaine. Pour ajouter des épisodes : vérifier les faits sur parcoursup.gouv.fr, onisep.fr, etudiant.gouv.fr.
+
 ## À faire
 
 - Quand le SIRET arrive : compléter les mentions légales et les CGV (SIRET, « TVA non applicable, art. 293 B du CGI », médiateur de la consommation), puis activer les vrais paiements.

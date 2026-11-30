@@ -1,5 +1,5 @@
-// Rend un épisode de « La question réorientation de la semaine ».
-// Usage : node render-reo.mjs            -> l'épisode de la semaine (un par semaine à partir du mercredi START)
+// Rend un épisode de la série « La question réorientation ».
+// Usage : node render-reo.mjs            -> l'épisode du jour (lundi, mercredi, vendredi à partir de START, en boucle)
 //         node render-reo.mjs <id>       -> un épisode précis (ex. bourse)
 // Sortie : out/reo_<id>.mp4, _miniature.png, _description.txt, _web.mp4, .jpg, _galerie.json
 // S'il n'y a plus d'épisode à publier, affiche « FIN DE SERIE » et s'arrête sans erreur.
@@ -19,12 +19,14 @@ run("npx", ["tsx", "-e", `import { EPISODES, START, voixEpisode, description } f
 const { start, eps } = JSON.parse(fs.readFileSync(infoPath, "utf8"));
 
 const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(new Date());
-const explicit = process.argv[2];
+const explicit = process.argv.slice(2).find((a) => !a.startsWith("--"));
 let ep;
 if (explicit) ep = eps.find((e) => e.id === explicit);
 else {
-  const semaines = Math.floor((Date.parse(today) - Date.parse(start)) / (7 * 86400000));
-  ep = semaines >= 0 ? eps[semaines] : undefined;
+  // un épisode chaque lundi, mercredi et vendredi depuis START ; quand la liste est finie, on recommence au début
+  let n = 0;
+  for (let t = Date.parse(start); t <= Date.parse(today); t += 86400000) if ([1, 3, 5].includes(new Date(t).getUTCDay())) n++;
+  ep = n > 0 ? eps[(n - 1) % eps.length] : undefined;
 }
 if (!ep) {
   console.log(explicit ? `Épisode inconnu : ${explicit}` : "FIN DE SERIE : tous les épisodes ont été publiés (ou la série n'a pas commencé).");
@@ -37,7 +39,10 @@ const base = path.join(outDir, `reo_${ep.id}`);
 const texte = `${base}_texte.json`;
 fs.writeFileSync(texte, JSON.stringify({ key: `reo-${ep.id}`, scenes: ep.voix.map((t, i) => [{ id: `q${i}`, text: t }]) }, null, 1));
 const PY = path.join(process.env.HOME || "/root", ".cache/trouvetavoie/cbx/bin/python");
-run(PY, ["scripts/make_voice_cbx.py", texte, path.join(HERE, `public/voice-reo-${ep.id}`)], { env: { ...process.env, HF_HUB_DISABLE_XET: "1", TRANSFORMERS_VERBOSITY: "error" } });
+// la voix d'un épisode déjà fait est réutilisée quand la série recommence (même texte)
+if (process.argv.includes("--nouvelle-voix") || !fs.existsSync(path.join(HERE, `public/voice-reo-${ep.id}/voice.json`)))
+  run(PY, ["scripts/make_voice_cbx.py", texte, path.join(HERE, `public/voice-reo-${ep.id}`)], { env: { ...process.env, HF_HUB_DISABLE_XET: "1", TRANSFORMERS_VERBOSITY: "error" } });
+else console.log("Voix déjà prête, réutilisée.");
 
 // 2. Vidéo, mixage, miniature, description
 const props = JSON.stringify({ id: ep.id });
@@ -50,5 +55,5 @@ fs.writeFileSync(`${base}_description.txt`, ep.description + "\n");
 // 3. Version légère et image pour la page des vidéos
 run("npx", ["remotion", "ffmpeg", "-y", "-loglevel", "error", "-i", `${base}.mp4`, "-c:v", "libx264", "-preset", "slow", "-crf", "24", "-maxrate", "2000k", "-bufsize", "4000k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", `${base}_web.mp4`]);
 run("npx", ["remotion", "ffmpeg", "-y", "-loglevel", "error", "-ss", "2.0", "-i", `${base}.mp4`, "-frames:v", "1", "-vf", "scale=360:-1", "-q:v", "4", `${base}.jpg`]);
-fs.writeFileSync(`${base}_galerie.json`, JSON.stringify({ id: `reo-${ep.id}`, date: today, special: "Réorientation · question de la semaine", nom: ep.question, video: `videos/reo_${ep.id}.mp4`, poster: `videos/reo_${ep.id}.jpg`, description: ep.description }, null, 1));
+fs.writeFileSync(`${base}_galerie.json`, JSON.stringify({ id: `reo-${ep.id}`, date: today, special: "Réorientation · question", nom: ep.question, video: `videos/reo_${ep.id}.mp4`, poster: `videos/reo_${ep.id}.jpg`, description: ep.description }, null, 1));
 console.log(`${base}.mp4`);

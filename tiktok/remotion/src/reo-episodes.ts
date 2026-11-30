@@ -1,10 +1,10 @@
-// Série TikTok « La question réorientation de la semaine » : une vidéo par semaine, le mercredi.
+// Série TikTok « La question réorientation » : 3 vidéos par semaine (lundi, mercredi, vendredi), puis on recommence au début.
 // Réponses vérifiées sur parcoursup.gouv.fr, onisep.fr et etudiant.gouv.fr (novembre 2026).
 // `ecran` = texte affiché ; `voix` = texte lu (écrit pour être prononcé).
 export type Point = { icone: string; titre: string; ecran: string; voix: string };
 export type Episode = { id: string; question: string; questionVoix: string; verdict: string; verdictVoix: string; couleur: "pink" | "mint" | "gold" | "blue"; points: [Point, Point, Point]; hashtags: string };
 
-export const START = "2026-12-02"; // premier mercredi de la série
+export const START = "2026-11-30"; // lundi de l'épisode 1 ; ensuite un épisode chaque lundi, mercredi et vendredi
 export const OUTRO = "Toutes les solutions pour te réorienter sont sur trouve ta voie. Le lien est dans la bio !";
 
 export const EPISODES: Episode[] = [
@@ -84,4 +84,4 @@ export const EPISODES: Episode[] = [
 export const voixEpisode = (e: Episode) => [e.questionVoix, e.verdictVoix, ...e.points.map((p) => p.voix), OUTRO];
 
 export const description = (e: Episode) =>
-  `${e.question} 🤔\n\nLa réponse courte : ${e.verdict.toLowerCase()}.\n${e.points.map((p) => `${p.icone} ${p.titre} : ${p.ecran}`).join("\n")}\n\nToutes les solutions pour te réorienter + quiz gratuit : lien en bio 👆\nUne question réorientation chaque mercredi 🔔\n\n${e.hashtags}`;
+  `${e.question} 🤔\n\nLa réponse courte : ${e.verdict.toLowerCase()}.\n${e.points.map((p) => `${p.icone} ${p.titre} : ${p.ecran}`).join("\n")}\n\nToutes les solutions pour te réorienter + quiz gratuit : lien en bio 👆\nAbonne-toi : une question réorientation plusieurs fois par semaine 🔔\n\n${e.hashtags}`;

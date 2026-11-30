@@ -1,4 +1,4 @@
-// Série « La question réorientation de la semaine » (TikTok, 1080×1920), en motion design.
+// Série « La question réorientation » (TikTok, 1080×1920), en motion design.
 // Scènes : question, réponse courte, 3 points, fin. Voix E3 (scripts/make_voice_cbx.py).
 import React from "react";
 import { AbsoluteFill, Audio, interpolate, random, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
@@ -52,7 +52,7 @@ const Badge: React.FC = () => {
   const p = useIn(2, 11);
   return <div style={{ position: "absolute", left: 70, top: 200, display: "flex", gap: 10, alignItems: "center", transform: `scale(${p})`, transformOrigin: "left center" }}>
     <span style={{ background: C.gold, color: C.navy, fontFamily: TITLE, fontWeight: 800, fontSize: 28, padding: "8px 18px", borderRadius: 999, letterSpacing: 1.5 }}>RÉORIENTATION</span>
-    <span style={{ fontFamily: TITLE, fontWeight: 700, fontSize: 28, color: "#D7DCEB", letterSpacing: 1 }}>LA QUESTION DE LA SEMAINE</span>
+    <span style={{ fontFamily: TITLE, fontWeight: 700, fontSize: 28, color: "#D7DCEB", letterSpacing: 1 }}>TES QUESTIONS</span>
   </div>;
 };
 
@@ -157,7 +157,7 @@ const S5: React.FC<SP> = ({ len }) => {
         <div style={{ position: "absolute", inset: 0, background: `linear-gradient(110deg, transparent ${shine * 160 - 40}%, rgba(255,255,255,0.7) ${shine * 160 - 25}%, transparent ${shine * 160 - 10}%)` }} />
       </div>
       <Burst at={b} x={330} y={830} n={16} len={300} />
-      <Chip at={b + 10} text="🔔 Une question chaque mercredi" bg={C.pink} fg={C.white} size={36} style={{ left: 70, top: 950 }} />
+      <Chip at={b + 10} text="🔔 Abonne-toi pour la suite" bg={C.pink} fg={C.white} size={36} style={{ left: 70, top: 950 }} />
       <Lui pose="wave" x={600} size={380} look={-0.5} delay={6} />
     </AbsoluteFill>
   );
