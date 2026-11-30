@@ -1,5 +1,5 @@
 // Rend un épisode de la série « La question réorientation ».
-// Usage : node render-reo.mjs            -> l'épisode du jour (lundi, mercredi, vendredi à partir de START, en boucle)
+// Usage : node render-reo.mjs            -> l'épisode du jour (lundi, mercredi, vendredi à partir de START, jusqu'au dernier)
 //         node render-reo.mjs <id>       -> un épisode précis (ex. bourse)
 // Sortie : out/reo_<id>.mp4, _miniature.png, _description.txt, _web.mp4, .jpg, _galerie.json
 // S'il n'y a plus d'épisode à publier, affiche « FIN DE SERIE » et s'arrête sans erreur.
@@ -23,10 +23,11 @@ const explicit = process.argv.slice(2).find((a) => !a.startsWith("--"));
 let ep;
 if (explicit) ep = eps.find((e) => e.id === explicit);
 else {
-  // un épisode chaque lundi, mercredi et vendredi depuis START ; quand la liste est finie, on recommence au début
+  // un épisode chaque lundi, mercredi et vendredi depuis START ; la série s'arrête après le dernier épisode
+  // (les rediffusions et les nouveaux épisodes se font plus tard, à la demande du propriétaire)
   let n = 0;
   for (let t = Date.parse(start); t <= Date.parse(today); t += 86400000) if ([1, 3, 5].includes(new Date(t).getUTCDay())) n++;
-  ep = n > 0 ? eps[(n - 1) % eps.length] : undefined;
+  ep = n > 0 && n <= eps.length ? eps[n - 1] : undefined;
 }
 if (!ep) {
   console.log(explicit ? `Épisode inconnu : ${explicit}` : "FIN DE SERIE : tous les épisodes ont été publiés (ou la série n'a pas commencé).");

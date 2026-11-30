@@ -1,4 +1,4 @@
-// Série TikTok « La question réorientation » : 3 vidéos par semaine (lundi, mercredi, vendredi), puis on recommence au début.
+// Série TikTok « La question réorientation » : 3 vidéos par semaine (lundi, mercredi, vendredi), envoyées à 9 h 40 et postées vers 17 h. Plus tard : nouveaux épisodes et rediffusion des premiers, à la demande.
 // Réponses vérifiées sur parcoursup.gouv.fr, onisep.fr et etudiant.gouv.fr (novembre 2026).
 // `ecran` = texte affiché ; `voix` = texte lu (écrit pour être prononcé).
 export type Point = { icone: string; titre: string; ecran: string; voix: string };

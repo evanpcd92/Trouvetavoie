@@ -61,7 +61,7 @@ Le propriétaire écrit en français, souvent en langage oral (dictée). Répond
 
 - Page `#reorientation` (4 solutions, FAQ, plan en 5 étapes, sources officielles) ; le quiz réorientation est `#quiz-reorientation`. Le plan payant ajoute un bloc « Spécial réorientation » quand l'élève a choisi « je me réoriente ».
 - Vidéo « Réorientation » v2 : composition `Reorientation2`.
-- Série TikTok « La question réorientation » : `src/reo-episodes.ts` (5 épisodes vérifiés) et `node render-reo.mjs` (un épisode chaque lundi, mercredi et vendredi, puis on recommence ; voix réutilisée). Le propriétaire veut 2 à 3 vidéos réorientation par semaine. Pour ajouter des épisodes : vérifier les faits sur parcoursup.gouv.fr, onisep.fr, etudiant.gouv.fr.
+- Série TikTok « La question réorientation » : `src/reo-episodes.ts` (5 épisodes vérifiés) et `node render-reo.mjs` (un épisode chaque lundi, mercredi et vendredi à 9 h 40, posté vers 17 h ; la série s'arrête après le dernier épisode ; voix réutilisée). Plus tard, le propriétaire demandera de nouveaux épisodes, puis de reposter les premiers quand le compte aura percé. Pour ajouter des épisodes : vérifier les faits sur parcoursup.gouv.fr, onisep.fr, etudiant.gouv.fr.
 
 ## À faire
 
