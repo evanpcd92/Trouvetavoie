@@ -6,6 +6,8 @@ import { histoireTimeline, HistoireProps, HVoice, MonHistoire } from "./Histoire
 import { MiniReorientation, ReoProps, ReorientationVideo, reoTimeline, RVoice } from "./Reorientation";
 import { MiniParents, ParentsProps, ParentsVideo, parentsTimeline, PVoice } from "./Parents";
 import { MiniHistoire, Miniature, MiniatureProps, OgImage } from "./Miniature";
+import { MiniReorientation2, R2Props, R2Voice, Reorientation2Video, reo2Timeline } from "./Reorientation2";
+import { MiniReoQuestion, QProps, QVoice, ReoQuestionVideo, reoQTimeline, episodeDe } from "./ReoQuestion";
 import { MiniPresentation, PresentationVideo, PresProps, presTimeline, PVoice as PresVoice } from "./Presentation";
 
 /** charge la voix générée par scripts/make_voice.py (public/voice/voice.json) si elle correspond au métier */
@@ -120,6 +122,51 @@ export const RemotionRoot: React.FC = () => (
     }}
   />
   <Composition id="MiniPresentation" component={MiniPresentation} width={1080} height={1920} fps={FPS} durationInFrames={1} />
+  <Composition
+    id="Reorientation2"
+    component={Reorientation2Video}
+    width={1080}
+    height={1920}
+    fps={FPS}
+    durationInFrames={reo2Timeline(null).total}
+    defaultProps={{ voice: null } as R2Props}
+    calculateMetadata={async ({ props }) => {
+      let voice: R2Voice | null = (props.voice as R2Voice | null) ?? null;
+      if (!voice) {
+        try {
+          const r = await fetch(staticFile("voice-reorientation2/voice.json"));
+          if (r.ok) voice = (await r.json()) as R2Voice;
+        } catch {
+          voice = null;
+        }
+      }
+      return { durationInFrames: reo2Timeline(voice).total, props: { ...props, voice } };
+    }}
+  />
+  <Composition id="MiniReorientation2" component={MiniReorientation2} width={1080} height={1920} fps={FPS} durationInFrames={1} />
+  <Composition
+    id="ReoQuestion"
+    component={ReoQuestionVideo}
+    width={1080}
+    height={1920}
+    fps={FPS}
+    durationInFrames={reoQTimeline("premiere-annee", null).total}
+    defaultProps={{ id: "premiere-annee", voice: null } as QProps}
+    calculateMetadata={async ({ props }) => {
+      const id = episodeDe(props.id).id;
+      let voice: QVoice | null = (props.voice as QVoice | null) ?? null;
+      if (!voice) {
+        try {
+          const r = await fetch(staticFile(`voice-reo-${id}/voice.json`));
+          if (r.ok) voice = (await r.json()) as QVoice;
+        } catch {
+          voice = null;
+        }
+      }
+      return { durationInFrames: reoQTimeline(id, voice).total, props: { ...props, voice } };
+    }}
+  />
+  <Composition id="MiniReoQuestion" component={MiniReoQuestion} width={1080} height={1920} fps={FPS} durationInFrames={1} defaultProps={{ id: "premiere-annee" }} />
   <Composition id="MiniReorientation" component={MiniReorientation} width={1080} height={1920} fps={FPS} durationInFrames={1} />
   <Composition id="MiniParents" component={MiniParents} width={1080} height={1350} fps={FPS} durationInFrames={1} />
   <Composition id="Miniature" component={Miniature} width={1080} height={1920} fps={FPS} durationInFrames={1} defaultProps={{ metier: "infirmier" } as MiniatureProps} />
