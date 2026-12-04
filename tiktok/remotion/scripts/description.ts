@@ -34,6 +34,7 @@ export function description(m: MetierProps): string {
     sal ? `💶 Salaire de départ : ${sal} (source : ${s.source || "Onisep"}).` : "",
     `✅ Les qualités : ${m.qualites.join(", ").toLowerCase()}.`,
     m.matieres.length ? `📚 Ce que tu vas étudier : ${m.matieres.join(", ").toLowerCase()}…` : "",
+    m.lycee.length ? `🎯 Au lycée, sois bon en : ${m.lycee.join(", ").toLowerCase()}.` : "",
     "",
     "🧭 Les études pour y arriver + quiz d'orientation gratuit : lien en bio.",
     "Abonne-toi : un nouveau métier chaque jour 🔔",

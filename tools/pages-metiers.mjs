@@ -148,7 +148,7 @@ ${sal ? `<section><h2>Le salaire en début de carrière</h2><div class="sal"><b>
   <div class="card">
     <div class="ch-h"><h3>${esc(c0.nom)} <small style="font-weight:500;color:var(--mute);font-size:15px">· ${esc(c0.sous)}</small></h3><span class="ps${ps[1] === "ps-p" ? "" : " h"}">${esc(ps[0])}</span></div>
     <ol class="steps">${c0.steps.map(([t, d, x]) => `<li><div><b>${esc(t)}</b><small>${[d && d !== "—" ? esc(d) : "", x ? esc(x) : ""].filter(Boolean).join(" · ")}</small></div></li>`).join("")}</ol>
-    ${MATIERES[k] && MATIERES[k][0] ? `<div class="mat"><b>📚 Ce que tu vas étudier (${esc(MATIERES[k][0][0])})</b><p>${MATIERES[k][0][1].map(esc).join(" · ")}</p></div>` : ""}
+    ${MATIERES[k] && MATIERES[k][0] ? `<div class="mat"><b>📚 Ce que tu vas étudier (${esc(MATIERES[k][0][0])})</b><p>${MATIERES[k][0][1].map(esc).join(" · ")}</p>${(MATIERES[k][0][2] || []).length ? `<b style="display:block;margin-top:10px">🎯 Au lycée, sois bon en</b><p>${MATIERES[k][0][2].map(esc).join(" · ")}</p>` : ""}</div>` : ""}
     ${f0 ? `<div class="facts"><div><span>Durée totale</span>${esc(f0.duree)}</div><div><span>Alternance</span>${esc(f0.alt)}</div><div><span>Coût et sélectivité</span>🔒 Sur trouvetavoie</div></div>` : ""}
     ${autres.length ? `<div class="more">Il existe ${autres.length === 1 ? "un autre chemin" : `${autres.length} autres chemins`} pour devenir ${esc(nomMin)} : <b>${autres.map(esc).join("</b> et <b>")}</b>. Compare-les sur trouvetavoie, avec les écoles et tes chances d’admission.</div>` : ""}
   </div>

@@ -1,6 +1,8 @@
 // Injecte MATIERES (tools/matieres-data.mjs) dans index.html : node tools/matieres.mjs
 import fs from "node:fs";
-import { MATIERES } from "./matieres-data.mjs";
+import { MATIERES as M0, LYCEE } from "./matieres-data.mjs";
+// chaque chemin : [formation, matières étudiées, matières où être bon au lycée]
+const MATIERES = Object.fromEntries(Object.entries(M0).map(([k, l]) => [k, l.map((x, i) => [x[0], x[1], (LYCEE[k] || [])[i] || []])]));
 const f = new URL("../index.html", import.meta.url);
 let h = fs.readFileSync(f, "utf8");
 const line = "const MATIERES = " + JSON.stringify(MATIERES) + ";";

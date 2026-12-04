@@ -1,7 +1,7 @@
 import raw from "../../metiers.json";
 import rotation from "./order.json";
 import matieres from "../../matieres.json";
-const MATIERES = matieres as unknown as Record<string, [string, string[]][]>;
+const MATIERES = matieres as unknown as Record<string, [string, string[], string[]?][]>;
 
 type Raw = {
   METIERS: Record<string, { nom: string; resume: string }>;
@@ -30,6 +30,8 @@ export type MetierProps = {
   qualites: string[];
   /** 3 matières étudiées dans la formation du chemin principal */
   matieres: string[];
+  /** matières où être bon au lycée pour entrer dans cette formation */
+  lycee: string[];
   salaire: Salaire;
   numero: number;
 };
@@ -148,6 +150,7 @@ export function buildMetier(key: string): MetierProps {
     aSavoir,
     qualites: ex.qualites.map(clean).slice(0, 3),
     matieres: (MATIERES[key]?.[0]?.[1] || []).map((x) => clean(x.replace(/\s*\([^)]*\)/g, ""))).slice(0, 3),
+    lycee: (MATIERES[key]?.[0]?.[2] || []).map((x) => clean(x.replace(/\s*\([^)]*\)/g, ""))).slice(0, 3),
     salaire: parseSalaire(DATA.SALAIRES[key][0]),
     numero: ORDER.indexOf(key) + 1,
   };
