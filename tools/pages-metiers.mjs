@@ -25,7 +25,7 @@ function read(name) {
   }
   return Function(`return (${body});`)();
 }
-const METIERS = read("METIERS"), EXTRA = read("EXTRA"), SALAIRES = read("SALAIRES"), PSUP = read("PSUP"), PSLAB = read("PSLAB");
+const METIERS = read("METIERS"), EXTRA = read("EXTRA"), SALAIRES = read("SALAIRES"), PSUP = read("PSUP"), PSLAB = read("PSLAB"), MATIERES = read("MATIERES");
 const DOM_BASE = read("DOM_BASE"), UNIVERS = read("UNIVERS"), SPE = read("SPE");
 /** lit une question du quiz (ligne « id:{q:..., o:[...]} » de la constante Q) */
 function question(id) {
@@ -77,6 +77,7 @@ p{margin:0 0 12px;color:var(--ink2)}
 ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:s}
 ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px}
 ol.steps li:before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:700;font-family:Poppins,sans-serif}
+.mat{margin-top:16px;padding:12px 14px;border:1px solid var(--line,#E4E7EF);border-radius:12px}.mat p{margin:6px 0 0;color:var(--mute)}
 ol.steps b{display:block}ol.steps small{color:var(--mute)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:16px}.facts div{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px}.facts span{display:block;font-size:12px;color:var(--mute)}
 .more{margin-top:14px;padding:14px 16px;border:2px dashed var(--line);border-radius:14px;color:var(--ink2);font-size:15px}
@@ -147,6 +148,7 @@ ${sal ? `<section><h2>Le salaire en début de carrière</h2><div class="sal"><b>
   <div class="card">
     <div class="ch-h"><h3>${esc(c0.nom)} <small style="font-weight:500;color:var(--mute);font-size:15px">· ${esc(c0.sous)}</small></h3><span class="ps${ps[1] === "ps-p" ? "" : " h"}">${esc(ps[0])}</span></div>
     <ol class="steps">${c0.steps.map(([t, d, x]) => `<li><div><b>${esc(t)}</b><small>${[d && d !== "—" ? esc(d) : "", x ? esc(x) : ""].filter(Boolean).join(" · ")}</small></div></li>`).join("")}</ol>
+    ${MATIERES[k] && MATIERES[k][0] ? `<div class="mat"><b>📚 Ce que tu vas étudier (${esc(MATIERES[k][0][0])})</b><p>${MATIERES[k][0][1].map(esc).join(" · ")}</p></div>` : ""}
     ${f0 ? `<div class="facts"><div><span>Durée totale</span>${esc(f0.duree)}</div><div><span>Alternance</span>${esc(f0.alt)}</div><div><span>Coût et sélectivité</span>🔒 Sur trouvetavoie</div></div>` : ""}
     ${autres.length ? `<div class="more">Il existe ${autres.length === 1 ? "un autre chemin" : `${autres.length} autres chemins`} pour devenir ${esc(nomMin)} : <b>${autres.map(esc).join("</b> et <b>")}</b>. Compare-les sur trouvetavoie, avec les écoles et tes chances d’admission.</div>` : ""}
   </div>

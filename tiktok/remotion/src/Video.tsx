@@ -5,7 +5,7 @@ import { cube } from "@remotion/transitions/cube";
 import { iris } from "@remotion/transitions/iris";
 import { pushCut } from "@remotion/transitions/push-cut";
 import { clockWipe } from "@remotion/transitions/clock-wipe";
-import { But, Hook, Outro, Quotidien, Qualites, SalaireScene } from "./scenes";
+import { But, Etudes, Hook, Outro, Quotidien, Qualites, SalaireScene } from "./scenes";
 import { T, timeline, VoiceData } from "./timing";
 import { Progress } from "./ui";
 
@@ -52,14 +52,17 @@ export const MetierVideo: React.FC<VideoProps> = ({ metier, voice }) => {
     ...m.qualites.map((_, i) => ["pop", starts[3] + s[3].cues[i + 1] - 2, 0.4] as [string, number, number]),
     ...m.qualites.map((_, i) => ["boom", starts[3] + s[3].cues[i + 1] - 2, 0.25] as [string, number, number]),
     ["whoosh", starts[4] - 2, 0.5],
-    ["whoosh", starts[4] + s[4].cues[0] + 2, 0.3],
-    ["cash", starts[4] + s[4].cues[1] + Math.min(48, Math.max(26, s[4].lens[1] - 16)) + 6, 0.6],
-    ["boom", starts[4] + s[4].cues[1] + Math.min(48, Math.max(26, s[4].lens[1] - 16)) + 8, 0.4],
+    ...m.matieres.map((_, i) => ["whoosh", starts[4] + s[4].cues[i + 1] - 8, 0.3] as [string, number, number]),
+    ...m.matieres.map((_, i) => ["pop", starts[4] + s[4].cues[i + 1] - 2, 0.45] as [string, number, number]),
     ["whoosh", starts[5] - 2, 0.5],
-    ["whoosh", starts[5] + s[5].cues[1] - 10, 0.35],
-    ["ding", starts[5] + s[5].cues[1] + 6, 0.45],
-    ["boom", starts[5] + s[5].cues[1] + 6, 0.3],
-    ["pop", starts[5] + s[5].cues[2] + 8, 0.4],
+    ["whoosh", starts[5] + s[5].cues[0] + 2, 0.3],
+    ["cash", starts[5] + s[5].cues[1] + Math.min(48, Math.max(26, s[5].lens[1] - 16)) + 6, 0.6],
+    ["boom", starts[5] + s[5].cues[1] + Math.min(48, Math.max(26, s[5].lens[1] - 16)) + 8, 0.4],
+    ["whoosh", starts[6] - 2, 0.5],
+    ["whoosh", starts[6] + s[6].cues[1] - 10, 0.35],
+    ["ding", starts[6] + s[6].cues[1] + 6, 0.45],
+    ["boom", starts[6] + s[6].cues[1] + 6, 0.3],
+    ["pop", starts[6] + s[6].cues[2] + 8, 0.4],
   ];
 
   return (
@@ -99,17 +102,21 @@ export const MetierVideo: React.FC<VideoProps> = ({ metier, voice }) => {
         <TransitionSeries.Sequence durationInFrames={durs[3]}>
           <Qualites m={m} v={s[3]} />
         </TransitionSeries.Sequence>
-        <TransitionSeries.Transition presentation={cube({ direction: "from-bottom" })} timing={linearTiming({ durationInFrames: T })} />
+        <TransitionSeries.Transition presentation={pushCut({ flashColor: "#7CE3C3", flashOpacity: 0.8 })} timing={linearTiming({ durationInFrames: T })} />
         <TransitionSeries.Sequence durationInFrames={durs[4]}>
-          <SalaireScene m={m} v={s[4]} />
+          <Etudes m={m} v={s[4]} />
+        </TransitionSeries.Sequence>
+        <TransitionSeries.Transition presentation={cube({ direction: "from-bottom" })} timing={linearTiming({ durationInFrames: T })} />
+        <TransitionSeries.Sequence durationInFrames={durs[5]}>
+          <SalaireScene m={m} v={s[5]} />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={clockWipe({ width: 1080, height: 1920 })} timing={linearTiming({ durationInFrames: T })} />
-        <TransitionSeries.Sequence durationInFrames={durs[5]}>
-          <Outro m={m} v={s[5]} />
+        <TransitionSeries.Sequence durationInFrames={durs[6]}>
+          <Outro m={m} v={s[6]} />
         </TransitionSeries.Sequence>
       </TransitionSeries>
-      <Sequence from={starts[1]} durationInFrames={starts[5] - starts[1]}>
-        <Progress starts={starts.slice(1, 5).map((x) => x - starts[1])} total={starts[5] - starts[1]} />
+      <Sequence from={starts[1]} durationInFrames={starts[6] - starts[1]}>
+        <Progress starts={starts.slice(1, 6).map((x) => x - starts[1])} total={starts[6] - starts[1]} />
       </Sequence>
     </AbsoluteFill>
   );

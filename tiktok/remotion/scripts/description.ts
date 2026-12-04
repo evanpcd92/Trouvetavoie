@@ -20,7 +20,7 @@ function domaine(m: MetierProps): string[] {
   if (/animaux|zoo|élev/.test(t)) return ["#animaux"];
   if (/vend|client|entreprise|comptes|banque|marketing|événement/.test(t)) return ["#business", "#entreprise"];
   if (/enfant|élève|jeunes/.test(t)) return ["#education", "#enfance"];
-  return ["#metiersmanuels", "#artisanat"];
+  return [];
 }
 
 export function description(m: MetierProps): string {
@@ -33,6 +33,7 @@ export function description(m: MetierProps): string {
     `🎯 Le but : ${but.charAt(0).toLowerCase() + but.slice(1)}.`,
     sal ? `💶 Salaire de départ : ${sal} (source : ${s.source || "Onisep"}).` : "",
     `✅ Les qualités : ${m.qualites.join(", ").toLowerCase()}.`,
+    m.matieres.length ? `📚 Ce que tu vas étudier : ${m.matieres.join(", ").toLowerCase()}…` : "",
     "",
     "🧭 Les études pour y arriver + quiz d'orientation gratuit : lien en bio.",
     "Abonne-toi : un nouveau métier chaque jour 🔔",

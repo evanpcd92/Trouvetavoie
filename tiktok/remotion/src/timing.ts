@@ -15,10 +15,10 @@ export type VoiceData = {
 /** voix d'une scène : début (image locale), durée et enveloppe de chaque morceau */
 export type SceneVoice = { segs: Seg[]; cues: number[]; lens: number[]; env: (number[] | null)[] };
 
-const LEAD = [8, T + 4, T + 4, T + 4, T + 4, T + 4];
-const GAP = [4, 5, 8, 7, 6, 6];
-const TAIL = [34, 18, 24, 30, 44, 30];
-const MIN = [100, 90, 120, 100, 130, 120];
+const LEAD = [8, T + 4, T + 4, T + 4, T + 4, T + 4, T + 4];
+const GAP = [4, 5, 8, 7, 6, 6, 6];
+const TAIL = [34, 18, 24, 30, 26, 44, 30];
+const MIN = [100, 90, 120, 100, 100, 130, 120];
 
 export function mouthAt(v: SceneVoice, f: number): number {
   for (let i = 0; i < v.cues.length; i++) {

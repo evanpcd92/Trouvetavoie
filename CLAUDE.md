@@ -17,7 +17,7 @@ Le propriétaire écrit en français, souvent en langage oral (dictée). Répond
 ## Structure du site
 
 - `index.html` : toute l'application, une seule page avec routes par `#` (`#accueil`, `#metiers`, `#metier-<cle>`, `#quiz`, `#ecoles`, `#plan`, `#comparer`, `#calendrier`, `#parents`, `#paiement`, `#a-propos`, `#mentions`, `#cgv`, `#confidentialite`…).
-- Données dans `index.html` : `METIERS`, `EXTRA`, `PSUP`, `SALAIRES`, `UNIVERS`, `Q` (quiz), `OFFERS` (prix), `CAL` (dates Parcoursup 2027), `VIDEOS` (métiers qui ont une vidéo).
+- Données dans `index.html` : `METIERS`, `EXTRA`, `PSUP`, `MATIERES` (matières étudiées par chemin, source `tools/matieres-data.mjs`, injectées avec `node tools/matieres.mjs`, qui écrit aussi `tiktok/matieres.json` pour les vidéos), `SALAIRES`, `UNIVERS`, `Q` (quiz), `OFFERS` (prix), `CAL` (dates Parcoursup 2027), `VIDEOS` (métiers qui ont une vidéo).
 - `tools/pages-metiers.mjs` : génère les pages statiques `/metiers/<cle>/`, `/apres-bac/<bac>/`, `/calendrier-parcoursup-2027/`, `sitemap.xml`, `robots.txt`. À relancer après toute modification des données (`node tools/pages-metiers.mjs`).
 - `tools/ajouter-video.mjs <cle> <video.mp4> <miniature.png>` : ajoute la vidéo d'un métier sur sa fiche (`videos/<cle>.mp4` + `.jpg`, met à jour `VIDEOS`).
 - `functions/api/` : paiement (pas encore actif en vrai), `checkout.js` (POST : e-mail + mot de passe choisis à l'achat), `compte.js` (connexion sur un autre appareil : e-mail + mot de passe, empreinte PBKDF2 rangée dans les métadonnées du paiement Stripe, aucune base de données), `acces.js` (accès test du propriétaire : le code est dans la variable Cloudflare `ACCES_TEST`, jamais dans le site).
@@ -27,8 +27,8 @@ Le propriétaire écrit en français, souvent en langage oral (dictée). Répond
 
 ## Gratuit / payant
 
-- **Gratuit** : quiz complet (résultats de base), fiches métiers (but, quotidien, qualités, salaire, chemins), calendrier Parcoursup, favoris, page parents.
-- **Essentiel (4,99 €)** : analyse complète du quiz, conseils et points de vigilance des fiches (coût, sélectivité), comparateur de métiers, métiers par bac.
+- **Gratuit** : quiz complet (résultats de base), fiches métiers (but, quotidien, qualités, salaire, chemin principal et ses matières étudiées), calendrier Parcoursup, favoris, page parents.
+- **Essentiel (4,99 €)** : analyse complète du quiz, chemins 2 et 3 avec leurs matières étudiées, conseils et points de vigilance des fiches (coût, sélectivité), comparateur de métiers, métiers par bac.
 - **Complet (9,99 €)** : tout l'Essentiel + plan Parcoursup personnalisé (8 parties : objectif, parcours année par année, 3 pistes comparées, vœux ambitieux / réalistes / plan B, points d'attention, projet motivé, où candidater, calendrier + to-do, export PDF) + 5 lettres de motivation.
 - Paiement unique, pas d'abonnement. Le propriétaire trouvait qu'il y avait « trop de gratuit » : ne pas rendre gratuit ce qui est payant sans son accord.
 
@@ -42,7 +42,7 @@ Le propriétaire écrit en français, souvent en langage oral (dictée). Répond
 
 - Projet Remotion dans `tiktok/remotion` (`node render.mjs` choisit le métier du jour et produit mp4, miniature, description).
 - Format : 30–40 s, verticale, pro et animée, avec la mascotte (un élève) et des effets sonores.
-- Contenu : activité, but, quotidien, qualités, salaire. **Jamais le parcours d'études.**
+- Contenu (depuis le 04/12/2026) : but, quotidien, qualités, **3 matières étudiées** (formation du chemin 1, scène `Etudes`), salaire. Pas le détail du parcours d'études (il reste sur le site).
 - Voix (choisie le 26/11/2026, « E3 énergique ») : Chatterbox multilingue (licence MIT) dans `~/.cache/trouvetavoie/cbx`, script `scripts/make_voice_cbx.py`, référence `voix/reference.wav`. Plusieurs prises par scène, vérifiées par reconnaissance vocale (faster-whisper), son nettoyé, calage mot à mot. Si Chatterbox ne s'installe pas, `render.mjs` repasse sur l'ancienne voix Kokoro. Le propriétaire veut une voix de femme naturelle, **pas de « Yo »**, il parle « comme un humain lambda ».
 - Montage (26/11/2026) : style motion design (carte mystère, karaoké, compteurs à rouleaux, transitions 3D), fichiers `src/scenes.tsx` et `src/fx.tsx`. Vidéo de présentation du site : composition `Presentation`.
 - Réseau nécessaire pour la voix : huggingface.co et ses serveurs de fichiers (autorisés sur l'environnement « Trouvetavoie »).
