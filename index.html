@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>trouvetavoie — tous les chemins vers ton futur métier</title>
@@ -642,6 +643,7 @@ details.exd{margin-top:18px}details.exd summary{cursor:pointer;font-weight:600;c
 <script>if(/vercel\.app$/.test(location.hostname)){const v=document.createElement('script');v.defer=true;v.src='/_vercel/insights/script.js';document.head.appendChild(v);}</script>
 </head>
 <body>
+<div style="position:sticky;top:0;z-index:999;background:#FFC93C;color:#0E1630;text-align:center;font:600 13px/1.4 system-ui,sans-serif;padding:6px 10px">Version de démonstration : toutes les fonctionnalités payantes sont débloquées</div>
 <div class="bandeau" id="bandeau" hidden></div>
 <script>
 // Bandeau : compte à rebours vers la prochaine étape Parcoursup 2027 (dates officielles, cf. CAL)
@@ -3184,6 +3186,7 @@ document.querySelector('nav.main a[data-r="metier"]').addEventListener('click',(
       history.replaceState(null,'',location.pathname+location.hash); route(); }).catch(()=>{});
   if(localStorage.getItem('ttv_test')==='1'){st.paid=true;st.plan='complet';st.mail='test';}
   try{ const sv=JSON.parse(localStorage.getItem('ttv_plan')||'null'); if(sv&&sv.plan){st.paid=true;st.plan=sv.plan;if(sv.metier)st.xpPaid=sv.metier;st.mail=sv.email||'';st.sid=sv.sid||null;st.pwdOk=!!sv.pwd;} }catch(e){}
+  st.paid=true; st.plan='complet'; st.mail='demo'; // VERSION DÉMO : tout est débloqué (branche demo uniquement)
   const sid=new URLSearchParams(location.search).get('session_id');
   if(sid){ fetch('/api/verify?session_id='+encodeURIComponent(sid)).then(r=>r.json()).then(d=>{
       if(d.ok){ localStorage.setItem('ttv_plan',JSON.stringify({plan:d.plan,email:d.email,sid,metier:d.metier||''})); st.paid=true; st.plan=d.plan; st.xpPaid=d.metier||st.xpPaid; st.mail=d.email; st.sid=sid; st.pwdOk=false; try{ st.gift=sessionStorage.getItem('ttv_gift')==='1'; if(sessionStorage.getItem('ttv_pwd')==='1'){ st.pwdOk=true; localStorage.setItem('ttv_plan',JSON.stringify({plan:d.plan,email:d.email,sid,pwd:true,metier:d.metier||''})); } }catch(x){} }
