@@ -316,6 +316,7 @@ details.exd{margin-top:18px}details.exd summary{cursor:pointer;font-weight:600;c
 .fconseil{margin-top:16px;background:#FFF8E6;border-radius:12px;padding:12px 14px;font-size:14px}
 .fconseil b{display:block;margin-bottom:2px}
 .aside-p{font-size:14px;color:var(--ink2);margin:0;line-height:1.5}
+.xpcta{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:14px 18px;border-radius:16px;background:var(--navy,#0E1630);color:#fff;text-decoration:none}.xpcta>span{font-size:28px}.xpcta div{flex:1;min-width:0}.xpcta b{display:block;font-size:16px}.xpcta small{display:block;color:#C9D0E6;font-size:13.5px;margin-top:2px}.xpcta em{font-style:normal;font-weight:700;color:var(--gold,#FFC93C);white-space:nowrap;display:flex;align-items:center;gap:4px}@media(max-width:560px){.xpcta{flex-wrap:wrap}.xpcta em{width:100%}}
 .matbox{margin:4px 0 22px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--bg2,rgba(0,0,0,.02))}.matbox h3{font-size:16px;margin:0 0 2px}.matbox .matf{color:var(--mute);font-size:13.5px;margin:0 0 10px}
 .qtags{display:flex;flex-wrap:wrap;gap:6px}
 .qtags span{background:#F1F3F8;border-radius:99px;padding:4px 10px;font-size:13px}
@@ -1857,9 +1858,9 @@ async function partagerResultat(){
   const sb=m.querySelector('#shr'); if(sb) sb.onclick=()=>navigator.share({files:[file],title:'Mon résultat trouvetavoie',text:'Les métiers qui me ressemblent, selon trouvetavoie. Et toi ?'}).catch(()=>{});
 }
 // ----- Plan Parcoursup personnalisé (offre Complet), construit à partir des réponses au quiz -----
-function planDonnees(){
-  const a=st.qa; if(!a||a.niveau===undefined) return null;
-  let R; try{ R=resultats(a); }catch(e){ return null; } if(!R.top.length) return null;
+function planDonnees(a=st.qa, k1=null){
+  if(!a||a.niveau===undefined) return null;
+  let R; try{ R=k1?{top:[k1],more:[],why:{},c:contexte(a)}:resultats(a); }catch(e){ return null; } if(!R.top.length) return null;
   const c=R.c, lvl=c.lvl;
   const selScore=t=>/très|concours/i.test(t||'')?3:/sélectif|sélection/i.test(t||'')?2:1;
   const cand=[], hors=[], seen=new Set();
@@ -1874,12 +1875,12 @@ function planDonnees(){
   const pick=cat=>cand.filter(x=>x.cat===cat).sort((x,y)=>(y.reco-x.reco)||(x.ri-y.ri)).slice(0,3);
   return {R,c,top:R.top.slice(0,3),amb:pick('amb'),rea:pick('rea'),pb:pick('pb'),hors:hors.slice(0,4)};
 }
-function planParcoursup(){
-  const d=planDonnees();
+function planParcoursup(o={}){
+  const X=!!o.express, d=X?planDonnees(o.a,o.k):planDonnees();
   if(!d) return `<div class="wrap page fade"><div class="qz"><div class="crumb"><a href="#accueil">Accueil</a> / Mon plan Parcoursup</div>
     <div class="qz-m">${mascotSVG('point',100)}<div class="mbub">Pour construire ton plan, j’ai besoin de te connaître : fais d’abord le quiz (5 minutes).</div></div>
     <a class="btn btn-g" href="#quiz">Faire le quiz ${IC.arrow}</a></div></div>`;
-  const a=st.qa, c=d.c, R=d.R;
+  const a=X?o.a:st.qa, c=d.c, R=d.R;
   const k0=d.top[0], m0=METIERS[k0], [ch0,rs0]=recoChemin(k0,c,a), chm=m0.chemins[ch0], f0=(EXTRA[k0]&&EXTRA[k0].c[ch0])||{};
   const why=k=>[...new Set((R.why[k]||[]).sort((x,y)=>y[1]-x[1]).map(x=>x[0]))].slice(0,3);
   const sal=(k,i)=>SALAIRES[k]?SALAIRES[k][i||0][0]:'—';
@@ -1910,14 +1911,14 @@ function planParcoursup(){
   const conseils=[...new Set([f0.conseil,...[...d.amb,...d.rea,...d.pb].map(x=>x.conseil)].filter(Boolean))].slice(0,3);
   const sec=(n,titre,sub,html)=>`<section class="pl-sec"><h2><span class="n">${n}</span>${titre}</h2>${sub?`<p class="sub">${sub}</p>`:''}${html}</section>`;
 
-  const objectif=`<div class="plan-goal" style="display:block"><div style="display:flex;gap:18px;align-items:center"><img src="img/metiers/${k0}.svg" alt=""><div><div class="k" style="color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.08em">TON OBJECTIF N°1 · MEILLEUR MATCH</div><h3>Devenir ${m0.nom.toLowerCase()}</h3><p>${m0.resume}</p></div></div>
+  const objectif=`<div class="plan-goal" style="display:block"><div style="display:flex;gap:18px;align-items:center"><img src="img/metiers/${k0}.svg" alt=""><div><div class="k" style="color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.08em">${X?'TON OBJECTIF':'TON OBJECTIF N°1 · MEILLEUR MATCH'}</div><h3>Devenir ${m0.nom.toLowerCase()}</h3><p>${m0.resume}</p></div></div>
     ${why(k0).length?`<div class="pl-why">${why(k0).map(x=>`<span>✓ ${x.charAt(0).toUpperCase()+x.slice(1)}</span>`).join('')}</div>`:''}
     <div class="pl-kpi"><div><span>Salaire de départ</span><b>${sal(k0,ch0)}</b></div><div><span>Études minimum</span><b>${MIN_ANS[k0]?MIN_ANS[k0]+' an'+(MIN_ANS[k0]>1?'s':''):'—'}</b></div><div><span>Chemin conseillé</span><b>${chm.nom}</b></div></div>
     ${VIDEOS.includes(k0)?`<button class="btn btn-g vbtn noprint" type="button" data-video="${k0}" style="margin-top:14px">▶ Le métier en 30 secondes</button>`:''}</div>`;
 
   const reste=`
     ${sec(2,'Ton parcours année par année','Avec le chemin conseillé : '+chm.nom+'. '+rs0,`<ol class="yr">${yr.map((r,i)=>`<li class="${i===yr.length-1?'fin':''}"><span class="y">${r[0]}</span><div class="c"><b>${r[1]}</b><small>${r[2]}</small></div></li>`).join('')}</ol>`)}
-    ${sec(3,'Tes 3 pistes comparées','Le chemin le plus adapté à ton profil pour chaque métier.',`<div class="tbx"><table class="pl-tab"><thead><tr><th>Métier</th><th>Chemin conseillé</th><th>Durée</th><th>Coût</th><th>Salaire de départ</th></tr></thead><tbody>${d.top.map(k=>{const [ci]=recoChemin(k,c,a); const f=(EXTRA[k]&&EXTRA[k].c[ci])||{}; return `<tr><td><b>${METIERS[k].nom}</b></td><td data-l="Chemin conseillé">${METIERS[k].chemins[ci].nom}</td><td data-l="Durée">${f.duree||'—'}</td><td data-l="Coût">${f.cout||'—'}</td><td data-l="Salaire de départ">${sal(k,ci)}</td></tr>`;}).join('')}</tbody></table></div>`)}
+    ${sec(3,X?'Ta piste en un coup d’œil':'Tes 3 pistes comparées',X?'Le chemin le plus adapté à ton profil.':'Le chemin le plus adapté à ton profil pour chaque métier.',`<div class="tbx"><table class="pl-tab"><thead><tr><th>Métier</th><th>Chemin conseillé</th><th>Durée</th><th>Coût</th><th>Salaire de départ</th></tr></thead><tbody>${d.top.map(k=>{const [ci]=recoChemin(k,c,a); const f=(EXTRA[k]&&EXTRA[k].c[ci])||{}; return `<tr><td><b>${METIERS[k].nom}</b></td><td data-l="Chemin conseillé">${METIERS[k].chemins[ci].nom}</td><td data-l="Durée">${f.duree||'—'}</td><td data-l="Coût">${f.cout||'—'}</td><td data-l="Salaire de départ">${sal(k,ci)}</td></tr>`;}).join('')}</tbody></table></div>`)}
     ${sec(4,'Tes vœux conseillés','Un bon dossier mélange des vœux ambitieux, réalistes et au moins un plan B. Classement selon la sélectivité des formations et ton niveau.',`<div class="voeux">${col('v-amb','🚀 Ambitieux','Très demandés : tente ta chance',d.amb)}${col('v-rea','🎯 Réalistes','Adaptés à ton profil',d.rea)}${col('v-pb','🛟 Plan B','Plus accessibles, pour être sûr d’avoir une place',d.pb)}</div>
       ${d.hors.length?`<div class="voeux" style="grid-template-columns:1fr;margin-top:12px">${col('v-rea','📮 Hors Parcoursup : candidatures directes','Concours, dossiers ou apprentissage, avec leur propre calendrier',d.hors)}</div>`:''}`)}
     ${sec(5,'Tes points d’attention','Ce qu’il faut savoir avant de te lancer.',(al.length||vig.length)?[...al,...vig].slice(0,6).map(x=>`<div class="alert">⚠️ ${x}</div>`).join(''):'<div class="vitem">Rien de bloquant pour ton profil. 👍</div>')}
@@ -1932,15 +1933,28 @@ function planParcoursup(){
     ${sec(7,'Où candidater','Les formations publiques et privées, avec leurs prix et leurs taux d’accès.',`<div style="display:flex;gap:10px;flex-wrap:wrap">${d.top.map(k=>`<a class="btn btn-o" href="#ecoles" data-f="${METIERS[k].formation}">🏫 ${FNAMES_ALL[METIERS[k].formation]||METIERS[k].nom}</a>`).join('')}</div>`)}
     ${sec(8,'Ton calendrier et ta to-do list','',`<ol class="cal">${dates.map(x=>`<li><span class="dot"></span><div class="d">${x[1]}</div><h3>${x[2]}</h3><p>${x[4]}</p></li>`).join('')}</ol>
       <ul class="todo" style="margin-top:10px">${[...conseils,'Rédige un projet de formation motivé pour chaque vœu.','Confirme tous tes vœux avant le 1er avril 2027.','Garde au moins un vœu plan B jusqu’au bout.'].map(x=>`<li>${x}</li>`).join('')}</ul>`)}
-    <p class="note" style="margin-top:22px">Ce plan est une aide construite à partir de tes réponses au quiz et de nos fiches sourcées : vérifie toujours les attendus de chaque formation sur Parcoursup.</p>`;
+    <p class="note" style="margin-top:22px">Ce plan est une aide construite à partir de ${X?'ton profil':'tes réponses au quiz'} et de nos fiches sourcées : vérifie toujours les attendus de chaque formation sur Parcoursup.</p>`;
 
-  const complet=st.plan==='complet';
+  const complet=X?!!o.unlocked:st.plan==='complet';
+  const nbv=d.amb.length+d.rea.length+d.pb.length;
+  const teaserX=`<div class="teaser"><div class="k" style="color:var(--gold-d);font-size:12px;font-weight:700;letter-spacing:.08em">PLAN EXPRESS · 1 €</div>
+      <h2 style="font-size:24px;margin:6px 0 0">La suite de ton plan est prête. Débloque-la pour 1 €.</h2>
+      <ul>
+        <li>📅<div><b>Ton parcours année par année</b>De la rentrée 2027 jusqu’à ton premier salaire (${yr.length} étapes).</div></li>
+        <li>🎯<div><b>Tes vœux classés</b>${nbv} vœu${nbv>1?'x':''} Parcoursup en ambitieux, réalistes et plan B${d.hors.length?', plus '+d.hors.length+' candidature'+(d.hors.length>1?'s':'')+' hors Parcoursup':''}.</div></li>
+        <li>⚠️<div><b>Tes points d’attention</b>Ce qu’il faut savoir avant de te lancer.</div></li>
+        <li>✍️<div><b>Ton projet motivé, déjà commencé</b>Un premier paragraphe rédigé pour toi.</div></li>
+        <li>🏫<div><b>Où candidater, ton calendrier et ta to-do list</b>Les dates à ne pas rater, en PDF à garder.</div></li>
+      </ul>
+      <a class="btn btn-p" href="#paiement" onclick="st.offer='express'" style="width:100%">Débloquer mon plan · 1 €</a>
+      <p style="font-size:13px;color:var(--mute);margin:10px 0 0;text-align:center">Paiement unique, pour le métier ${m0.nom.toLowerCase()} · tu pourras passer au Complet ensuite pour 8,99 €</p></div>`;
+  const upX=`<div class="callout noprint" style="margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span><b>Envie d’aller plus loin ?</b> Le Complet : ton plan sur tes 3 meilleures pistes, les 3 chemins de chaque métier et 5 lettres de motivation. Ton euro est déduit.</span><a class="btn btn-p" href="#paiement" onclick="st.offer='upgrade'" style="height:40px">Passer au Complet · 8,99 €</a></div>`;
   return `<div class="wrap page fade"><div class="qz plan" style="max-width:920px">
-    <div class="crumb noprint"><a href="#accueil">Accueil</a> / <a href="#quiz">Quiz</a> / Mon plan Parcoursup</div>
-    <div class="pl-head"><h1 style="margin:0">Ton plan Parcoursup 2027</h1>${complet?'<button class="btn btn-o noprint" type="button" onclick="window.print()">📄 Enregistrer en PDF</button>':''}</div>
+    <div class="crumb noprint"><a href="#accueil">Accueil</a> / ${X?`<a href="#metier-${k0}">${m0.nom}</a> / Plan express`:'<a href="#quiz">Quiz</a> / Mon plan Parcoursup'}</div>
+    <div class="pl-head"><h1 style="margin:0">${X?'Ton plan express · '+m0.nom:'Ton plan Parcoursup 2027'}</h1>${complet?'<button class="btn btn-o noprint" type="button" onclick="window.print()">📄 Enregistrer en PDF</button>':''}</div>
     <div class="pl-chips">${[pl,...spe,niv,dur,pay].filter(Boolean).map(x=>`<span>${x}</span>`).join('')}</div>
     ${sec(1,'Ton objectif','',objectif)}
-    ${complet?reste:`<div class="teaser"><div class="k" style="color:var(--gold-d);font-size:12px;font-weight:700;letter-spacing:.08em">OFFRE COMPLET · 9,99 €</div>
+    ${complet?reste+(X?upX:''):X?teaserX+`<div class="pw" style="margin-top:16px"><div class="ghost" aria-hidden="true">${reste}</div></div>`:`<div class="teaser"><div class="k" style="color:var(--gold-d);font-size:12px;font-weight:700;letter-spacing:.08em">OFFRE COMPLET · 9,99 €</div>
       <h2 style="font-size:24px;margin:6px 0 0">Ton plan complet est prêt. Débloque-le.</h2>
       <ul>
         <li>📅<div><b>Ton parcours année par année</b>De la rentrée 2027 jusqu’à ton premier salaire (${yr.length} étapes).</div></li>
@@ -1955,6 +1969,45 @@ function planParcoursup(){
       <p style="font-size:13px;color:var(--mute);margin:10px 0 0;text-align:center">Paiement unique, sans abonnement · inclut aussi tout l’Essentiel et 5 lettres de motivation</p></div>
       <div class="pw" style="margin-top:16px"><div class="ghost" aria-hidden="true">${reste}</div></div>`}
   </div></div>`;
+}
+// ----- Plan express : le plan Parcoursup pour 1 métier choisi, 1 € (1re partie gratuite, le reste flouté) -----
+function xpProfil(){
+  if(st.qa&&st.qa.niveau!==undefined&&st.qa.duree!==undefined&&st.qa.argent!==undefined) return st.qa;
+  if(!st.xpa){ try{ st.xpa=JSON.parse(localStorage.getItem('ttv_xpa')||'null'); }catch(e){} }
+  const a=st.xpa; return a&&a.niveau!==undefined&&a.duree!==undefined&&a.argent!==undefined&&a.voie!==undefined?a:null;
+}
+function planExpress(){
+  const crumb=`<div class="crumb"><a href="#accueil">Accueil</a> / Plan express</div>`;
+  if(!st.xpk&&st.xpPaid) st.xpk=st.xpPaid;
+  const k=st.xpk&&METIERS[st.xpk]?st.xpk:null;
+  if(!k) return `<div class="wrap page fade"><div class="qz">${crumb}
+    <h1 class="pt" style="margin-top:6px">Tu sais déjà ce que tu veux faire ?</h1>
+    <p class="psub">Choisis ton métier : on te construit ton plan Parcoursup pour y arriver. La 1re partie est gratuite, le plan complet coûte 1 €.</p>
+    <div class="card"><label for="xk" style="font-size:13px;font-weight:600;color:var(--ink2)">Ton métier</label>
+      <select class="inp" id="xk" style="width:100%;margin-top:6px"><option value="">Choisis un métier…</option>${Object.keys(METIERS).sort((x,y)=>METIERS[x].nom.localeCompare(METIERS[y].nom,'fr')).map(x=>`<option value="${x}">${METIERS[x].nom}</option>`).join('')}</select>
+      <button class="btn btn-p" type="button" id="xkgo" style="width:100%;margin-top:14px">Continuer ${IC.arrow}</button></div></div></div>`;
+  const a=xpProfil();
+  if(!a){
+    const f=st.xpf||(st.xpf={});
+    const sel=(id,lbl,opts,val)=>`<label for="${id}" style="font-size:13px;font-weight:600;color:var(--ink2);display:block;margin-top:14px">${lbl}</label><select class="inp xpi" id="${id}" style="width:100%;margin-top:6px"><option value="">Choisis…</option>${opts.map((o,i)=>`<option value="${i}" ${String(val)===String(i)?'selected':''}>${o[0]}</option>`).join('')}</select>`;
+    const v=f.voie!==undefined&&f.voie!==''?Q.voie.o[f.voie][2]:null;
+    return `<div class="wrap page fade"><div class="qz">${crumb}
+      <h1 class="pt" style="margin-top:6px">Ton plan pour devenir <em>${METIERS[k].nom.toLowerCase()}</em></h1>
+      <p class="psub">4 questions rapides pour adapter ton plan à ton profil. <a href="#plan-express" id="xkchg">Changer de métier</a></p>
+      <div class="card">
+        ${sel('xv','Tu es dans quelle voie ?',Q.voie.o,f.voie)}
+        ${v==='gen'?sel('xs1','Ta 1re spécialité',SPE,f.s1)+sel('xs2','Ta 2e spécialité',SPE,f.s2):''}
+        ${v==='techno'?sel('xt','Quel bac technologique ?',Q.techno.o,f.techno):''}
+        ${v==='pro'?sel('xp','Ton bac pro est dans quel domaine ?',Q.pro.o,f.pro):''}
+        ${sel('xn',Q.niveau.q,Q.niveau.o,f.niveau)}
+        ${sel('xd','Combien d’années d’études, ça te va ?',Q.duree.o,f.duree)}
+        ${sel('xa',Q.argent.q,Q.argent.o,f.argent)}
+        <button class="btn btn-p" type="button" id="xgo" style="width:100%;margin-top:18px">Voir mon plan ${IC.arrow}</button>
+        <div class="err" id="xerr" role="status"></div>
+      </div></div></div>`;
+  }
+  const unlocked=st.plan==='complet'||(st.plan==='express'&&st.xpPaid===k);
+  return planParcoursup({express:true,k,a,unlocked});
 }
 function univDe(k){ let best=null,w=0; for(const d in DOM_BASE){ const v=DOM_BASE[d][k]||0; if(v>w){w=v;best=d;} } const u=UNIVERS.find(x=>x[1]===best); return u?u[0]:'Fiche métier'; }
 const QZ_TIPS = ['C’est parti ! Réponds avec ton envie, pas avec ce qu’on attend de toi.','Il n’y a pas de mauvaise réponse ici.','Pense à ce que tu fais vraiment quand tu as du temps libre.','Tu avances bien, continue !','Encore quelques questions et je te montre tes pistes.','Dernière ligne droite !'];
@@ -2096,6 +2149,7 @@ function metier(key){
         <a class="btn btn-o" href="#ecoles" data-f="${m.formation}">Voir les écoles ${IC.arrow}</a>
       </div>
     </div>
+    ${st.plan==='complet'?'':`<a class="xpcta" href="#plan-express-${key}"><span>🎯</span><div><b>Tu veux faire ce métier ?</b><small>Ton plan Parcoursup pour devenir ${m.nom.toLowerCase()} : la 1re partie est gratuite, le plan complet coûte 1 €.</small></div><em>Voir mon plan ${IC.arrow}</em></a>`}
     <div class="kfig">
       ${SALAIRES[key]?`<div><span>Salaire de départ</span><b>${SALAIRES[key][0][0]}</b></div>`:''}
       ${m.infos.slice(0,2).map(k=>`<div><span>${k[0]}</span><b>${k[1]}</b></div>`).join('')}
@@ -2613,9 +2667,11 @@ const PAYLINKS = { essentiel: '', complet: '' };
 const STRIPE_ON = true; // paiement réel via /api/checkout (identifiants de prix dans les variables Cloudflare)
 const OFFERS = {
   essentiel:{nom:'Essentiel', prix:4.99, items:['Ton analyse complète du quiz','Les 3 chemins pour chaque métier, avec conseils et points de vigilance','Écoles publiques et privées, prix et chances d’admission','Comparateur de métiers et métiers par bac','Messages aux écoles illimités','Accès jusqu’à la fin de Parcoursup 2027']},
+  express:{nom:'Plan express', prix:1, items:['Ton plan Parcoursup complet pour le métier de ton choix','Ton parcours année par année et tes vœux classés','Où candidater, ton calendrier et ta to-do list','Ensuite, passe au Complet pour 8,99 € seulement (ton 1 € est déduit)']},
+  upgrade:{nom:'Passage au Complet', prix:8.99, items:['Tout l’Essentiel : analyse du quiz, 3 chemins par métier, écoles, comparateur','Ton plan Parcoursup sur tes 3 meilleures pistes','5 lettres de motivation personnalisées','Ton euro du plan express est déduit : 8,99 € au lieu de 9,99 €']},
   complet:{nom:'Complet', prix:9.99, items:['Tout l’Essentiel','Ton plan Parcoursup personnalisé (vœux, écoles, dates)','5 lettres de motivation personnalisées','Accès jusqu’à la fin de Parcoursup 2027']}
 };
-const hasPlan = () => !!st.plan;
+const hasPlan = () => st.plan==='essentiel'||st.plan==='complet';
 function paywall(title, desc, ghost){
   return `<div class="pw"><div class="ghost" aria-hidden="true">${ghost}</div>
     <div class="over"><div class="pwc"><span class="badge b-prem">${IC.lock} Premium</span>
@@ -2734,7 +2790,7 @@ function legal(k){
   <div class="lgnav">${nav}</div>
   <article class="card legal"><h1>${t[0]}</h1><p class="note" style="margin-top:4px">Dernière mise à jour : ${MAJ_LEGAL}</p>${t[1]}</article></div>`;
 }
-const OFFER_ONE = { complet:'Ton plan Parcoursup personnalisé + 5 lettres de motivation + tout l’Essentiel', essentiel:'Analyse du quiz, 3 chemins par métier, écoles, comparateur' };
+const OFFER_ONE = { express:'Ton plan Parcoursup pour 1 métier', upgrade:'Tout le Complet, 1 € déduit', complet:'Ton plan Parcoursup personnalisé + 5 lettres de motivation + tout l’Essentiel', essentiel:'Analyse du quiz, 3 chemins par métier, écoles, comparateur' };
 function pwdCard(){
   if(!st.sid || st.pwdOk) return '';
   return `<div class="card" style="margin-top:16px;text-align:left"><h3 style="font-size:18px;margin-bottom:4px">${st.gift?'Donnez l’accès à votre enfant':'Utilise ton accès sur un autre appareil'}</h3>
@@ -2749,20 +2805,23 @@ function paye(){
     <h1 style="font-size:30px;margin-bottom:8px">Merci, c'est débloqué</h1>
     <p style="color:var(--ink2);margin:0 0 6px">${o.nom} · ${eur(o.prix)}</p>
     <p style="color:var(--mute);font-size:14px;margin:0 0 22px">${st.mail&&st.mail!=='test'?'Ton reçu est envoyé à '+esc(st.mail)+'. ':''}Accès valable jusqu’au 31 août 2027.${st.pwdOk?(st.gift?'<br>Votre enfant se connecte dans « Mon accès » avec votre e-mail et votre mot de passe.':'<br>Sur un autre appareil : menu « Mon accès », avec ton e-mail et ton mot de passe.'):''}</p>
-    ${st.plan==='complet'?`<a class="btn btn-p" href="#plan">🗺️ Voir mon plan Parcoursup</a>`:`<a class="btn btn-p" href="#quiz">Voir mon analyse</a>`}
+    ${st.plan==='complet'?`<a class="btn btn-p" href="#plan">🗺️ Voir mon plan Parcoursup</a>`:st.plan==='express'?`<a class="btn btn-p" href="#plan-express">🗺️ Voir mon plan express</a>`:`<a class="btn btn-p" href="#quiz">Voir mon analyse</a>`}
     <a class="btn btn-o" href="#paiement" id="pback" style="margin-left:6px">Revenir aux offres</a>
   </div>${pwdCard()}</div></div>`;
 }
 function paiement(){
-  if(st.paid) return paye();
-  const of = st.offer||'complet', o = OFFERS[of], g = st.gift;
+  if(st.paid && !(st.plan==='express' && st.offer==='upgrade')) return paye();
+  if(st.offer==='upgrade' && st.plan!=='express') st.offer='complet';
+  if(st.offer==='express' && !(st.xpk&&METIERS[st.xpk])) st.offer='complet';
+  const of = st.offer||'complet', o = OFFERS[of], g = st.gift, solo=of==='express'||of==='upgrade';
   return `<div class="wrap page fade">
     <div class="crumb"><a href="#accueil">Accueil</a> / ${g?'Offrir le plan':'Tarifs'}</div>
     <h1 class="pt">${g?'Offrez-lui un <em>vrai plan</em> pour Parcoursup':'Passe du « je sais pas » à un <em>vrai plan</em> Parcoursup'}</h1>
     <p class="psub">${g?'Paiement unique, sans abonnement. Votre enfant se connecte ensuite sur son téléphone.':'Débloqué tout de suite. Paiement unique, sans abonnement.'} <a href="#connexion">Déjà acheté ? Se connecter</a></p>
     <form class="pay" id="pf" novalidate>
       <div>
-        ${['complet','essentiel'].map(k=>{const v=OFFERS[k], on=of===k; return `<button type="button" class="offer ${on?'on':''}" data-of="${k}"><span class="rd"></span><div><h3>${v.nom}${k==='complet'?' <span class="pill" style="font-size:11px;margin-left:6px">Recommandé</span>':''}</h3>${on?`<ul>${v.items.map(i=>`<li>${i}</li>`).join('')}</ul>`:`<p class="one">${OFFER_ONE[k]}</p>`}</div><span class="pr">${eur(v.prix)}</span></button>`}).join('')}
+        ${of==='express'?`<p class="note" style="margin:0 0 10px">Métier choisi : <b>${METIERS[st.xpk].nom}</b> · <a href="#plan-express">changer</a></p>`:''}
+        ${(solo?[of]:['complet','essentiel']).map(k=>{const v=OFFERS[k], on=of===k; return `<button type="button" class="offer ${on?'on':''}" data-of="${k}"><span class="rd"></span><div><h3>${v.nom}${k==='complet'?' <span class="pill" style="font-size:11px;margin-left:6px">Recommandé</span>':''}</h3>${on?`<ul>${v.items.map(i=>`<li>${i}</li>`).join('')}</ul>`:`<p class="one">${OFFER_ONE[k]}</p>`}</div><span class="pr">${eur(v.prix)}</span></button>`}).join('')}
         <div class="card" style="margin-top:4px">
           <label for="pmail" style="font-size:13px;font-weight:600;color:var(--ink2)">${g?'Votre e-mail (reçu et accès de votre enfant)':'E-mail pour recevoir ton accès'}</label>
           <input class="inp" id="pmail" type="email" autocomplete="email" placeholder="${g?'vous@exemple.fr':'toi@exemple.fr'}" style="width:100%;margin-top:6px" value="${esc(st.mail&&st.mail!=='test'?st.mail:'')}">
@@ -2818,7 +2877,7 @@ function connexion(){
   if(st.paid && st.mail!=='test') return `<div class="wrap page fade"><div class="acc">${head}
     <div class="card" style="text-align:center;padding:30px 22px"><h1 style="font-size:28px;margin-bottom:6px">${st.justIn?'C’est bon, tu es connecté':'Ton accès est ouvert'}</h1>
     <p style="color:var(--ink2);margin:0 0 18px">${OFFERS[st.plan||'complet'].nom}${st.mail?' · '+esc(st.mail):''}</p>
-    ${st.plan==='complet'?`<a class="btn btn-p" href="#plan">🗺️ Voir mon plan Parcoursup</a>`:`<a class="btn btn-p" href="#quiz">Voir mon analyse</a>`}
+    ${st.plan==='complet'?`<a class="btn btn-p" href="#plan">🗺️ Voir mon plan Parcoursup</a>`:st.plan==='express'?`<a class="btn btn-p" href="#plan-express">🗺️ Voir mon plan express</a>`:`<a class="btn btn-p" href="#quiz">Voir mon analyse</a>`}
     <p style="margin:18px 0 0"><button class="btn btn-o" type="button" id="logout">Me déconnecter de cet appareil</button></p></div>${pwdCard()}</div></div>`;
   return `<div class="wrap page fade"><div class="acc">${head}
     <h1 style="font-size:32px;margin:4px 0 6px">Retrouver mon accès</h1>
@@ -2917,6 +2976,7 @@ function route(){
   else if(h==='comparer'){ html = comparer(); r='metier'; }
   else if(h==='calendrier'){ html = calendrier(); }
   else if(h==='plan'){ html = planParcoursup(); r='quiz'; }
+  else if(h.startsWith('plan-express')){ const k=h.slice(13); if(k&&METIERS[k]) st.xpk=k; html = planExpress(); r='quiz'; }
   else if(h==='parents'){ html = parents(); }
   else if(h==='reorientation'){ html = reorientation(); }
   else if(['mentions','cgv','confidentialite'].includes(h)){ html = legal(h); }
@@ -2945,6 +3005,16 @@ function compter(root){
 function rerender(keepScroll){ const y=scrollY; route(); if(keepScroll) scrollTo(0,y); }
 
 function bind(){
+  const xkgo=document.getElementById('xkgo'); if(xkgo) xkgo.onclick=()=>{const v=document.getElementById('xk').value; if(!v) return; st.xpk=v; location.hash='plan-express-'+v;};
+  const xkchg=document.getElementById('xkchg'); if(xkchg) xkchg.onclick=e=>{e.preventDefault(); st.xpk=null; if(location.hash==='#plan-express') rerender(); else location.hash='plan-express';};
+  document.querySelectorAll('.xpi').forEach(s=>s.onchange=()=>{const f=st.xpf||(st.xpf={}); const m={xv:'voie',xs1:'s1',xs2:'s2',xt:'techno',xp:'pro',xn:'niveau',xd:'duree',xa:'argent'}; f[m[s.id]]=s.value; if(s.id==='xv') rerender(true);});
+  const xgo=document.getElementById('xgo'); if(xgo) xgo.onclick=()=>{const f=st.xpf||{}, n=x=>x===undefined||x===''?undefined:parseInt(x,10);
+    const v=n(f.voie), vv=v!==undefined?Q.voie.o[v][2]:null;
+    const miss=v===undefined||n(f.niveau)===undefined||n(f.duree)===undefined||n(f.argent)===undefined||(vv==='gen'&&(n(f.s1)===undefined||n(f.s2)===undefined))||(vv==='techno'&&n(f.techno)===undefined)||(vv==='pro'&&n(f.pro)===undefined);
+    if(miss){document.getElementById('xerr').textContent='Réponds à toutes les questions pour voir ton plan.';return;}
+    const a={voie:v,niveau:n(f.niveau),duree:n(f.duree),argent:n(f.argent)};
+    if(vv==='gen') a.spe=[...new Set([n(f.s1),n(f.s2)])]; if(vv==='techno') a.techno=n(f.techno); if(vv==='pro') a.pro=n(f.pro);
+    st.xpa=a; try{localStorage.setItem('ttv_xpa',JSON.stringify(a));}catch(e){} rerender(); scrollTo(0,0);};
   const sf = document.getElementById('sf');
   if(sf) sf.addEventListener('submit',e=>{
     e.preventDefault();
@@ -2977,7 +3047,7 @@ function bind(){
   document.querySelectorAll('[data-of]').forEach(b=>b.onclick=()=>{st.offer=b.dataset.of;rerender(true);});
   document.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{st.pm=b.dataset.pm;rerender(true);});
   const pf=document.getElementById('pf'); if(pf) pf.addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('pmail');if(!m.value.includes('@')){document.getElementById('perr').textContent='Entre une adresse e-mail valide pour recevoir ton accès.';return;}const pw=document.getElementById('ppwd').value;if(pw.length<8){document.getElementById('perr').textContent='Choisis un mot de passe d’au moins 8 caractères.';return;}if(!document.getElementById('prtr').checked){document.getElementById('perr').textContent='Coche la case pour confirmer ta commande.';return;}const of=st.offer||'complet'; try{ if(st.gift) sessionStorage.setItem('ttv_gift','1'); else sessionStorage.removeItem('ttv_gift'); sessionStorage.setItem('ttv_pwd','1'); }catch(x){} if(STRIPE_ON){ const btn=pf.querySelector('.paybtn'); btn.disabled=true; btn.textContent='Redirection vers le paiement…';
-      fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:of,email:m.value.trim(),password:pw})}).then(r=>r.json()).catch(()=>({ok:false,error:'Connexion impossible. Vérifie ta connexion internet et réessaie.'})).then(d=>{ if(d.ok&&d.url){ location.href=d.url; return; } btn.disabled=false; btn.textContent='Payer '+eur(OFFERS[of].prix); document.getElementById('perr').textContent=d.error||'Le paiement n’a pas pu démarrer. Réessaie.'; }); return; } if(PAYLINKS[of]){ location.href=PAYLINKS[of]+(PAYLINKS[of].includes('?')?'&':'?')+'prefilled_email='+encodeURIComponent(m.value); return; } st.paid=true;st.mail=m.value;st.plan=of;rerender();scrollTo(0,0);});
+      fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:of,email:m.value.trim(),password:pw,metier:of==='express'?st.xpk:undefined})}).then(r=>r.json()).catch(()=>({ok:false,error:'Connexion impossible. Vérifie ta connexion internet et réessaie.'})).then(d=>{ if(d.ok&&d.url){ location.href=d.url; return; } btn.disabled=false; btn.textContent='Payer '+eur(OFFERS[of].prix); document.getElementById('perr').textContent=d.error||'Le paiement n’a pas pu démarrer. Réessaie.'; }); return; } if(PAYLINKS[of]){ location.href=PAYLINKS[of]+(PAYLINKS[of].includes('?')?'&':'?')+'prefilled_email='+encodeURIComponent(m.value); return; } st.paid=true;st.mail=m.value;st.plan=of;rerender();scrollTo(0,0);});
   const pmail=document.getElementById('pmail'); if(pmail) pmail.oninput=()=>{st.mail=pmail.value;};
   const pb=document.getElementById('pback'); if(pb) pb.onclick=()=>{st.paid=false;};
   const api=(body)=>fetch('/api/compte',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.json()).catch(()=>({ok:false,error:'Connexion impossible. Vérifie ta connexion internet et réessaie.'}));
@@ -2986,8 +3056,8 @@ function bind(){
     if(!email.includes('@')){err.textContent='Entre l’e-mail utilisé pour l’achat.';return;} if(password.length<8){err.textContent='Le mot de passe fait au moins 8 caractères.';return;}
     btn.disabled=true; err.textContent=''; const d=await api({action:'connexion',email,password}); btn.disabled=false;
     if(!d.ok){err.textContent=d.error||'E-mail ou mot de passe incorrect.';return;}
-    try{localStorage.setItem('ttv_plan',JSON.stringify({plan:d.plan,email:d.email,pwd:true}));}catch(x){}
-    st.paid=true;st.plan=d.plan;st.mail=d.email;st.pwdOk=true;st.sid=null;st.justIn=true;rerender();});
+    try{localStorage.setItem('ttv_plan',JSON.stringify({plan:d.plan,email:d.email,pwd:true,metier:d.metier||''}));}catch(x){}
+    st.paid=true;st.plan=d.plan;st.xpPaid=d.metier||st.xpPaid;st.mail=d.email;st.pwdOk=true;st.sid=null;st.justIn=true;rerender();});
   const pwf=document.getElementById('pwf'); if(pwf) pwf.addEventListener('submit',async e=>{e.preventDefault();const err=document.getElementById('pwerr'),btn=pwf.querySelector('button');
     const password=document.getElementById('pwd1').value; if(password.length<8){err.textContent='Choisis au moins 8 caractères.';return;}
     btn.disabled=true; err.textContent=''; const d=await api({action:'creer',session_id:st.sid,password}); btn.disabled=false;
@@ -3004,8 +3074,8 @@ function bind(){
     if(a.length<8){err.textContent='Choisis au moins 8 caractères.';return;} if(a!==b){err.textContent='Les deux mots de passe ne sont pas identiques.';return;}
     btn.disabled=true; err.textContent=''; const d=await api({action:'reinit',token:st.jeton,password:a}); btn.disabled=false;
     if(!d.ok){err.textContent=d.error||'Ça n’a pas marché. Réessaie.';return;}
-    try{localStorage.setItem('ttv_plan',JSON.stringify({plan:d.plan,email:d.email,pwd:true}));}catch(x){}
-    st.paid=true;st.plan=d.plan;st.mail=d.email;st.pwdOk=true;st.sid=null;st.justIn=true;location.hash='connexion';});
+    try{localStorage.setItem('ttv_plan',JSON.stringify({plan:d.plan,email:d.email,pwd:true,metier:d.metier||''}));}catch(x){}
+    st.paid=true;st.plan=d.plan;st.xpPaid=d.metier||st.xpPaid;st.mail=d.email;st.pwdOk=true;st.sid=null;st.justIn=true;location.hash='connexion';});
   const lo=document.getElementById('logout'); if(lo) lo.onclick=()=>{try{localStorage.removeItem('ttv_plan');localStorage.removeItem('ttv_test');}catch(x){} st.paid=false;st.plan=null;st.mail='';st.sid=null;st.pwdOk=false;st.justIn=false;rerender();};
   document.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{readForm();st.mobj=b.dataset.mo;rerender(true);});
   if(document.getElementById('lf')){ const L=st.L;
@@ -3043,10 +3113,10 @@ document.querySelector('nav.main a[data-r="metier"]').addEventListener('click',(
       if(d.ok){ localStorage.setItem('ttv_test','1'); st.paid=true; st.plan='complet'; st.mail='test'; }
       history.replaceState(null,'',location.pathname+location.hash); route(); }).catch(()=>{});
   if(localStorage.getItem('ttv_test')==='1'){st.paid=true;st.plan='complet';st.mail='test';}
-  try{ const sv=JSON.parse(localStorage.getItem('ttv_plan')||'null'); if(sv&&sv.plan){st.paid=true;st.plan=sv.plan;st.mail=sv.email||'';st.sid=sv.sid||null;st.pwdOk=!!sv.pwd;} }catch(e){}
+  try{ const sv=JSON.parse(localStorage.getItem('ttv_plan')||'null'); if(sv&&sv.plan){st.paid=true;st.plan=sv.plan;if(sv.metier)st.xpPaid=sv.metier;st.mail=sv.email||'';st.sid=sv.sid||null;st.pwdOk=!!sv.pwd;} }catch(e){}
   const sid=new URLSearchParams(location.search).get('session_id');
   if(sid){ fetch('/api/verify?session_id='+encodeURIComponent(sid)).then(r=>r.json()).then(d=>{
-      if(d.ok){ localStorage.setItem('ttv_plan',JSON.stringify({plan:d.plan,email:d.email,sid})); st.paid=true; st.plan=d.plan; st.mail=d.email; st.sid=sid; st.pwdOk=false; try{ st.gift=sessionStorage.getItem('ttv_gift')==='1'; if(sessionStorage.getItem('ttv_pwd')==='1'){ st.pwdOk=true; localStorage.setItem('ttv_plan',JSON.stringify({plan:d.plan,email:d.email,sid,pwd:true})); } }catch(x){} }
+      if(d.ok){ localStorage.setItem('ttv_plan',JSON.stringify({plan:d.plan,email:d.email,sid,metier:d.metier||''})); st.paid=true; st.plan=d.plan; st.xpPaid=d.metier||st.xpPaid; st.mail=d.email; st.sid=sid; st.pwdOk=false; try{ st.gift=sessionStorage.getItem('ttv_gift')==='1'; if(sessionStorage.getItem('ttv_pwd')==='1'){ st.pwdOk=true; localStorage.setItem('ttv_plan',JSON.stringify({plan:d.plan,email:d.email,sid,pwd:true,metier:d.metier||''})); } }catch(x){} }
       history.replaceState(null,'',location.pathname+(location.hash||'#paiement')); route(); }).catch(()=>{}); }
 }catch(e){}})();
 addEventListener('hashchange',()=>{route();scrollTo(0,0);try{const r='/'+(location.hash.replace('#','')||'accueil');window.va('pageview',{route:r,path:r});}catch(e){}});

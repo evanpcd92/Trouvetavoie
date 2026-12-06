@@ -30,6 +30,7 @@ Le propriétaire écrit en français, souvent en langage oral (dictée). Répond
 - **Gratuit** : quiz complet (résultats de base), fiches métiers (but, quotidien, qualités, salaire, chemin principal et ses matières étudiées), calendrier Parcoursup, favoris, page parents.
 - **Essentiel (4,99 €)** : analyse complète du quiz, chemins 2 et 3 avec leurs matières étudiées, conseils et points de vigilance des fiches (coût, sélectivité), comparateur de métiers, métiers par bac.
 - **Complet (9,99 €)** : tout l'Essentiel + plan Parcoursup personnalisé (8 parties : objectif, parcours année par année, 3 pistes comparées, vœux ambitieux / réalistes / plan B, points d'attention, projet motivé, où candidater, calendrier + to-do, export PDF) + 5 lettres de motivation.
+- **Plan express (1 €, depuis le 06/12/2026)** : le plan Parcoursup pour 1 seul métier choisi (`#plan-express-<cle>`, bouton sur chaque fiche). 4 questions de profil si le quiz n'est pas fait ; la 1re partie du plan (l'objectif) est gratuite, le reste est flouté. Ensuite, « Passage au Complet » à 8,99 € (le 1 € est déduit ; vérifié côté serveur par l'e-mail d'achat). Prix fixés dans `functions/api/checkout.js` (pas de prix à créer dans Stripe). Le plan express ne débloque pas l'Essentiel.
 - Paiement unique, pas d'abonnement. Le propriétaire trouvait qu'il y avait « trop de gratuit » : ne pas rendre gratuit ce qui est payant sans son accord.
 
 ## E-mails (boîte du site : trouvetavoie2027@gmail.com, connectée à Claude)

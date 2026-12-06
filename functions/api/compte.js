@@ -25,7 +25,10 @@ async function verifie(password, stored) {
   for (let i = 0; i < a.length; i++) d |= a[i] ^ b[i];
   return d === 0;
 }
-const planDe = (s) => (s.metadata && ['essentiel', 'complet'].includes(s.metadata.plan)) ? s.metadata.plan : (s.amount_total >= 999 ? 'complet' : 'essentiel');
+// Offre d'un paiement : essentiel, complet, express (1 métier, metadata.metier) ; « upgrade » (express -> complet) compte comme complet.
+const planDe = (s) => { const m = s.metadata || {}; if (m.plan === 'upgrade') return 'complet'; if (['essentiel', 'complet', 'express'].includes(m.plan)) return m.plan; return s.amount_total >= 899 ? 'complet' : s.amount_total <= 100 ? 'express' : 'essentiel'; };
+const RANG = { express: 1, essentiel: 2, complet: 3 };
+const meilleur = (sessions) => { let plan = '', metier = ''; for (const s of sessions) { const p = planDe(s); if (!plan || RANG[p] > RANG[plan]) plan = p; if (p === 'express' && s.metadata && s.metadata.metier && !metier) metier = s.metadata.metier; } return { plan: plan || 'essentiel', metier }; };
 
 async function stripe(env, path, body) {
   const r = await fetch('https://api.stripe.com/v1/' + path, {
@@ -76,7 +79,7 @@ export async function onRequestPost({ request, env }) {
     p.append('metadata[ttv_pwd]', await empreinte(password));
     const u = await stripe(env, 'payment_intents/' + pi, p);
     if (!u.ok) return json({ ok: false, error: 'Impossible d’enregistrer le mot de passe. Réessaie.' }, 502);
-    return json({ ok: true, plan: planDe(s.data), email: (s.data.customer_details && s.data.customer_details.email) || '' });
+    return json({ ok: true, plan: planDe(s.data), metier: (s.data.metadata && s.data.metadata.metier) || '', email: (s.data.customer_details && s.data.customer_details.email) || '' });
   }
 
   if (q.action === 'reinit') {
@@ -104,8 +107,8 @@ export async function onRequestPost({ request, env }) {
       u.append('metadata[ttv_reset_at]', '');
       await stripe(env, 'payment_intents/' + s.payment_intent.id, u);
     }
-    const plan = paid.some((s) => planDe(s) === 'complet') ? 'complet' : 'essentiel';
-    return json({ ok: true, plan, email: (paid[0].customer_details && paid[0].customer_details.email) || t.e });
+    const { plan, metier } = meilleur(paid);
+    return json({ ok: true, plan, metier, email: (paid[0].customer_details && paid[0].customer_details.email) || t.e });
   }
 
   if (q.action === 'connexion') {
@@ -125,8 +128,8 @@ export async function onRequestPost({ request, env }) {
       if (meta && meta.ttv_pwd && (await verifie(password, meta.ttv_pwd))) { ok = true; break; }
     }
     if (!ok) return json({ ok: false, error: 'E-mail ou mot de passe incorrect.' }, 401);
-    const plan = sessions.some((s) => planDe(s) === 'complet') ? 'complet' : 'essentiel';
-    return json({ ok: true, plan, email: (sessions[0].customer_details && sessions[0].customer_details.email) || email });
+    const { plan, metier } = meilleur(sessions);
+    return json({ ok: true, plan, metier, email: (sessions[0].customer_details && sessions[0].customer_details.email) || email });
   }
   return json({ ok: false, error: 'Action inconnue.' }, 400);
 }

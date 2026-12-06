@@ -31,7 +31,10 @@ async function stripe(env, path, body) {
   });
   return { ok: r.ok, data: await r.json() };
 }
-const planDe = (s) => (s.metadata && ['essentiel', 'complet'].includes(s.metadata.plan)) ? s.metadata.plan : (s.amount_total >= 999 ? 'complet' : 'essentiel');
+// Offre d'un paiement : essentiel, complet, express (1 métier, metadata.metier) ; « upgrade » (express -> complet) compte comme complet.
+const planDe = (s) => { const m = s.metadata || {}; if (m.plan === 'upgrade') return 'complet'; if (['essentiel', 'complet', 'express'].includes(m.plan)) return m.plan; return s.amount_total >= 899 ? 'complet' : s.amount_total <= 100 ? 'express' : 'essentiel'; };
+const RANG = { express: 1, essentiel: 2, complet: 3 };
+const meilleur = (sessions) => { let plan = '', metier = ''; for (const s of sessions) { const p = planDe(s); if (!plan || RANG[p] > RANG[plan]) plan = p; if (p === 'express' && s.metadata && s.metadata.metier && !metier) metier = s.metadata.metier; } return { plan: plan || 'essentiel', metier }; };
 
 export async function onRequestGet({ request, env }) {
   if (!(await autorise(request, env))) return json({ ok: false }, 401);
