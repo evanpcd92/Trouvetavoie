@@ -1,5 +1,5 @@
 // Scènes de la vidéo « métier du jour », en motion design (même niveau que la vidéo de présentation).
-// Contenu : accroche, but, quotidien, qualités, salaire, fin. Jamais le parcours d'études.
+// Contenu : accroche, but, quotidien, qualités, matières étudiées (chemin principal), salaire, fin. Pas le détail du parcours (il est sur le site).
 // Zones laissées libres pour TikTok : en haut (~170 px), en bas (légende, ~380 px) et à droite (boutons, ~150 px).
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, random, spring, useCurrentFrame, useVideoConfig } from "remotion";
@@ -241,7 +241,6 @@ export const Qualites: React.FC<P> = ({ m, v }) => {
   );
 };
 
-/* ---------- 5. Le salaire : compteur à rouleaux et pluie de billets ---------- */
 const Digits: React.FC<{ value: number; at: number; dur: number; size: number }> = ({ value, at, dur, size }) => {
   const frame = useCurrentFrame();
   const chars = fmt(value).split("");
@@ -264,6 +263,48 @@ const Digits: React.FC<{ value: number; at: number; dur: number; size: number }>
   );
 };
 
+/* ---------- 5. Matières étudiées : des cahiers qui tombent sur la pile ---------- */
+export const Etudes: React.FC<P> = ({ m, v }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const colors = [C.blue, C.pink, C.mint];
+  const hits = m.matieres.map((_, i) => v.cues[i + 1] - 2);
+  const lift = useIn(2, 14);
+  return (
+    <AbsoluteFill>
+      <Background accent={C.blue} accent2={C.mint} />
+      <AbsoluteFill style={{ transform: shake(frame, hits, 10) }}>
+        <Title text="Tu vas étudier…" hl={["étudier…"]} at={v.cues[0] - 6} size={96} top={220} />
+        <div style={{ position: "absolute", left: 70, top: 360, transform: `scale(${lift}) rotate(${(1 - lift) * -30 + Math.sin(frame / 14) * 4}deg)` }}>
+          <Emoji name="_book" size={120} />
+        </div>
+        {m.matieres.map((x, i) => {
+          const a = hits[i];
+          if (frame < a - 8) return null;
+          const p = spring({ frame: frame - (a - 8), fps, config: { damping: 12, mass: 0.7 } });
+          const y = 540 + i * 250;
+          const rot = [-3, 2.5, -1.5][i];
+          const fs = x.length > 30 ? 46 : x.length > 20 ? 54 : 62;
+          return (
+            <React.Fragment key={i}>
+              <div style={{ position: "absolute", left: 90, top: y, width: 1080 - 90 - 170, height: 200, transform: `translateY(${(1 - p) * -900}px) rotate(${rot * p + (1 - p) * 25}deg)`, transformOrigin: "center" }}>
+                <div style={{ position: "absolute", inset: 0, background: C.white, borderRadius: 26, boxShadow: "0 22px 46px rgba(0,0,0,0.4)", overflow: "hidden", display: "flex", alignItems: "center" }}>
+                  <div style={{ width: 64, alignSelf: "stretch", background: colors[i], display: "grid", placeItems: "center", fontFamily: TITLE, fontWeight: 800, fontSize: 40, color: C.white }}>{i + 1}</div>
+                  <div style={{ position: "absolute", left: 64, right: 0, top: 0, bottom: 0, backgroundImage: "repeating-linear-gradient(0deg, transparent 0 46px, rgba(47,91,234,0.12) 46px 48px)" }} />
+                  <div style={{ position: "relative", padding: "0 36px", fontFamily: TITLE, fontWeight: 800, fontSize: fs, lineHeight: 1.1, color: C.navy }}>{x}</div>
+                </div>
+              </div>
+              <Burst at={a} x={140} y={y + 100} color={colors[i]} n={10} len={150} />
+            </React.Fragment>
+          );
+        })}
+      </AbsoluteFill>
+      <Bubble text="Et plein d’autres matières !" delay={endOf(v) + 4} tail="bottom" style={{ left: 300, top: 1330, fontSize: 36 }} />
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- 6. Le salaire : compteur à rouleaux et pluie de billets ---------- */
 export const SalaireScene: React.FC<P> = ({ m, v }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -328,7 +369,7 @@ const Bills: React.FC<{ start: number }> = ({ start }) => {
   );
 };
 
-/* ---------- 6. Fin : le site sur un téléphone 3D, appel à l'action ---------- */
+/* ---------- 7. Fin : le site sur un téléphone 3D, appel à l'action ---------- */
 export const Outro: React.FC<P> = ({ m, v }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();

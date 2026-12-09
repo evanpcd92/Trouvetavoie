@@ -20,9 +20,11 @@ function domaine(m: MetierProps): string[] {
   if (/animaux|zoo|élev/.test(t)) return ["#animaux"];
   if (/vend|client|entreprise|comptes|banque|marketing|événement/.test(t)) return ["#business", "#entreprise"];
   if (/enfant|élève|jeunes/.test(t)) return ["#education", "#enfance"];
-  return ["#metiersmanuels", "#artisanat"];
+  return [];
 }
 
+// minuscules sauf les sigles (SVT, SES, NSI…)
+const bas = (l: string[]) => l.map((x) => (/^[A-Z]{2}/.test(x) ? x : x.charAt(0).toLowerCase() + x.slice(1))).join(", ");
 export function description(m: MetierProps): string {
   const s = m.salaire;
   const sal = s.low ? (s.high ? `${fmt(s.low)} à ${fmt(s.high)} € ${s.unit}` : `${s.label === "À partir de" ? "à partir de " : ""}${fmt(s.low)} € ${s.unit}`).trim() : "";
@@ -33,6 +35,8 @@ export function description(m: MetierProps): string {
     `🎯 Le but : ${but.charAt(0).toLowerCase() + but.slice(1)}.`,
     sal ? `💶 Salaire de départ : ${sal} (source : ${s.source || "Onisep"}).` : "",
     `✅ Les qualités : ${m.qualites.join(", ").toLowerCase()}.`,
+    m.matieres.length ? `📚 Ce que tu vas étudier : ${bas(m.matieres)}…` : "",
+    m.lycee.length ? `🎯 Au lycée, sois bon en : ${bas(m.lycee)}.` : "",
     "",
     "🧭 Les études pour y arriver + quiz d'orientation gratuit : lien en bio.",
     "Abonne-toi : un nouveau métier chaque jour 🔔",

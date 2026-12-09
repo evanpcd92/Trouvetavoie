@@ -66,7 +66,7 @@ function salaireParle(m: MetierProps): string {
   return speakable(end(`${lead}${montant} ${unit}`.trim()));
 }
 
-/** 6 scènes : accroche, but, quotidien, qualités, salaire, fin */
+/** 7 scènes : accroche, but, quotidien, qualités, matières étudiées, salaire, fin */
 export function voiceScript(m: MetierProps): Seg[][] {
   const nom = speakable(m.nom);
   return [
@@ -84,13 +84,17 @@ export function voiceScript(m: MetierProps): Seg[][] {
       ...m.qualites.map((q, i) => ({ id: `s3_${i + 1}`, text: speakable(end(q)) })),
     ],
     [
-      { id: "s4_0", text: "Et niveau salaire ?" },
-      { id: "s4_1", text: salaireParle(m) },
+      { id: "s4_0", text: "Et en formation, tu vas étudier quoi ?" },
+      ...m.matieres.map((x, i) => ({ id: `s4_${i + 1}`, text: speakable(end(x)) })),
     ],
     [
-      { id: "s5_0", text: `Comment devenir ${nom.toLowerCase()} ?` },
-      { id: "s5_1", text: "Toutes les étapes sont sur trouve ta voie !" },
-      { id: "s5_2", text: "Abonne-toi, à demain !" },
+      { id: "s5_0", text: "Et niveau salaire ?" },
+      { id: "s5_1", text: salaireParle(m) },
+    ],
+    [
+      { id: "s6_0", text: `Comment devenir ${nom.toLowerCase()} ?` },
+      { id: "s6_1", text: "Toutes les étapes sont sur trouve ta voie !" },
+      { id: "s6_2", text: "Abonne-toi, à demain !" },
     ],
   ];
 }

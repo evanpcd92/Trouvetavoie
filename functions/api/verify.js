@@ -9,6 +9,7 @@ export async function onRequestGet({ request, env }) {
   if (!r.ok) return json({ ok: false, error: 'session introuvable' }, 404);
   const s = await r.json();
   if (s.payment_status !== 'paid') return json({ ok: false, error: 'paiement non finalisé' }, 402);
-  const plan = (s.metadata && ['essentiel', 'complet'].includes(s.metadata.plan)) ? s.metadata.plan : (s.amount_total >= 999 ? 'complet' : 'essentiel');
-  return json({ ok: true, plan, email: (s.customer_details && s.customer_details.email) || '' });
+  const m = s.metadata || {};
+  const plan = m.plan === 'upgrade' ? 'complet' : ['essentiel', 'complet', 'express'].includes(m.plan) ? m.plan : (s.amount_total >= 899 ? 'complet' : 'essentiel');
+  return json({ ok: true, plan, metier: plan === 'express' ? (m.metier || '') : '', email: (s.customer_details && s.customer_details.email) || '' });
 }
