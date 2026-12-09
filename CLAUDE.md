@@ -12,7 +12,7 @@ Le propriétaire écrit en français, souvent en langage oral (dictée). Répond
 2. **Anonymat.** Aucun nom du propriétaire sur le site, ni dans la page « Notre histoire ». Seules les mentions légales portent l'identité de l'éditeur, car c'est obligatoire.
 3. **Jamais de faux chiffres ni de faux avis.** Pas de « +5000 étudiants », pas de témoignages inventés. On n'affiche que des compteurs réels (nombre de métiers, de chemins…).
 4. **Jamais de mot de passe.** Ne jamais en demander ni en accepter. On ne peut pas publier sur TikTok à sa place : il programme lui-même dans TikTok Studio.
-5. **Paiements.** Ne pas activer de vrais paiements tant que le SIRET n'est pas reçu et ajouté aux mentions légales.
+5. **Paiements.** Ne pas activer de vrais paiements tant que le médiateur de la consommation n'est pas indiqué dans les CGV (le SIRET est en place).
 
 ## Structure du site
 
@@ -55,10 +55,10 @@ Le propriétaire écrit en français, souvent en langage oral (dictée). Répond
 - 25/11/2026 : publication du plan Parcoursup détaillé, de l'analyse payante, du comparateur, des pages par bac, du calendrier, des favoris et de la page parents.
 - 26/11/2026 : publication de « Mon accès » (e-mail + mot de passe choisis à l'achat, mot de passe oublié), du bloc plan Parcoursup sur l'accueil, de l'exemple de plan, de « Offrir le plan à mon enfant », de la page de paiement raccourcie et de l'adresse de contact. Variables Cloudflare `ADMIN_CLE` et `ACCES_TEST` créées par le propriétaire.
 - 26/11/2026 : 15 nouveaux métiers (69 → 84) : magistrat, juriste d’entreprise, pédicure-podologue, orthoptiste, accompagnant éducatif et social, professeur de collège et lycée, animateur socioculturel, architecte d’intérieur, chargé de communication, animateur 2D/3D, administrateur réseaux, technicien de maintenance industrielle, mécanicien d’avion, responsable logistique, styliste. Salaires : fiches Onisep. Entrée « réorientation » sur l’accueil (`#reorientation`).
-- Micro-entreprise : dossier envoyé au guichet unique (INPI) le 25/11/2026, activité « exploitation de portails Internet ». **En attente du SIRET.**
+- Micro-entreprise : affiliée le 01/12/2026, activité « exploitation de portails Internet ». SIRET reçu le 09/12/2026 et ajouté aux mentions légales (09/12/2026). Lien vers la plateforme européenne de litiges retiré (fermée en 2025).
 
 ## À faire
 
-- Quand le SIRET arrive : compléter les mentions légales et les CGV (SIRET, « TVA non applicable, art. 293 B du CGI », médiateur de la consommation), puis activer les vrais paiements.
+- Médiateur de la consommation : le propriétaire doit adhérer à un médiateur, puis renseigner `ED.mediateur` dans `index.html`. Ensuite seulement, activer les vrais paiements.
 - Nouveau style de vidéo : le propriétaire doit envoyer un lien de vidéo modèle.
 - Corriger les phrases « quotidien » mal découpées de certains nouveaux métiers (ex. contrôleur aérien).

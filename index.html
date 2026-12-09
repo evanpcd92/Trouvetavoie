@@ -2555,13 +2555,13 @@ function lockedPage(crumb, h1, sub, title, desc, ghost){
     <div class="ptitle"><div><h1>${h1}</h1><p>${sub}</p></div></div>${paywall(title, desc, ghost)}</div>`;
 }
 const eur = n => n.toFixed(2).replace('.',',')+' €';
-const ED = { // ⚠ À compléter dès réception du SIRET
-  nom:'[Nom de l’entrepreneur]', statut:'Entrepreneur individuel (micro-entreprise)',
-  siret:'[SIRET en cours d’attribution]', adresse:'[Adresse de domiciliation]',
+const ED = { // Éditeur (micro-entreprise, affiliée le 01/12/2026)
+  nom:'Evan Picard', statut:'Entrepreneur individuel (micro-entreprise)',
+  siret:'133 400 838 00016', adresse:'93 allée Georges Askinazi, 92100 Boulogne-Billancourt',
   mail:'trouvetavoie2027@gmail.com',
-  mediateur:'[Nom et site du médiateur de la consommation]'
+  mediateur:'' // ⚠ à compléter dès l’adhésion à un médiateur de la consommation
 };
-const MAJ_LEGAL = '26 novembre 2026';
+const MAJ_LEGAL = '9 décembre 2026';
 function histoire(){
   return `<div class="wrap page fade">
     <article class="story">
@@ -2630,7 +2630,7 @@ function legal(k){
 <h2>7. Responsabilité</h2>
 <p>trouvetavoie fournit des informations et des outils d’aide à l’orientation. Nous ne garantissons pas l’admission dans une formation. Les décisions d’orientation et l’envoi des lettres restent sous ta responsabilité.</p>
 <h2>8. Réclamations et médiation</h2>
-<p>Pour toute réclamation, écris d’abord à ${ED.mail}. Si aucune solution n’est trouvée, tu peux saisir gratuitement le médiateur de la consommation : ${ED.mediateur}. Tu peux aussi utiliser la plateforme européenne de règlement en ligne des litiges.</p>
+<p>Pour toute réclamation, écris d’abord à ${ED.mail}. Si aucune solution n’est trouvée, tu peux saisir gratuitement le médiateur de la consommation${ED.mediateur?` : ${ED.mediateur}`:` (ses coordonnées seront indiquées ici dès sa désignation)`}.</p>
 <h2>9. Droit applicable</h2>
 <p>Les présentes conditions sont soumises au droit français.</p>`],
 
