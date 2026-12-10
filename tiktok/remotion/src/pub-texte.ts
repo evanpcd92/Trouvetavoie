@@ -1,0 +1,45 @@
+// Pubs Facebook (1080×1350) : une pour les lycéens (tutoiement), une pour les parents (vouvoiement).
+// Texte lu par la voix (écrit pour être prononcé) + sous-titres affichés (plus courts).
+// Chiffres réels uniquement : 84 métiers (compteur du site), prix des offres (OFFERS / checkout.js).
+export type Cible = "eleves" | "parents";
+
+export const PUB: Record<Cible, { lu: string[]; ecrit: string[]; hl: string[] }> = {
+  eleves: {
+    lu: [
+      "Les vœux Parcoursup ouvrent le dix-huit janvier. Et toi, tu ne sais toujours pas quoi faire après le bac ?",
+      "Fais le quiz de trouve ta voie : cinq minutes, gratuit, et il te propose des métiers qui te ressemblent.",
+      "Pour chaque métier : le salaire, les études, les matières, et tous les chemins pour y arriver.",
+      "Ensuite, ton plan Parcoursup perso : tes vœux, ton calendrier, et ton projet motivé déjà commencé.",
+      "Le plan pour un métier ? Un euro. Seulement.",
+      "Fais le quiz gratuit maintenant, sur trouve ta voie point pages point dev.",
+    ],
+    ecrit: [
+      "Vœux Parcoursup le 18 janvier… et toi, tu sais quoi faire après le bac ?",
+      "Le quiz : 5 minutes, gratuit.",
+      "Salaire, études, tous les chemins.",
+      "Ton plan Parcoursup perso.",
+      "Le plan d’un métier : 1 €.",
+      "Fais le quiz gratuit maintenant.",
+    ],
+    hl: ["Parcoursup", "18", "janvier…", "bac", "gratuit.", "5", "Salaire,", "chemins.", "plan", "perso.", "1", "€.", "maintenant."],
+  },
+  parents: {
+    lu: [
+      "Parents : les vœux Parcoursup ouvrent le dix-huit janvier. Votre enfant sait-il déjà quoi demander ?",
+      "Licence, BTS, BUT, écoles privées… Entre les coûts et les chances d’admission, on s’y perd vite.",
+      "Avec trouve ta voie, il fait un quiz gratuit, puis découvre quatre-vingt-quatre métiers expliqués simplement.",
+      "Son plan Parcoursup personnalisé lui donne des vœux ambitieux, réalistes, un plan B, et un calendrier clair.",
+      "Dès un euro pour un métier, ou neuf euros quatre-vingt-dix-neuf pour l’offre complète. Une seule fois, sans abonnement.",
+      "Faites le quiz ensemble ce soir. C’est gratuit, sur trouve ta voie point pages point dev.",
+    ],
+    ecrit: [
+      "Vœux Parcoursup le 18 janvier. Votre enfant sait-il quoi demander ?",
+      "Licence, BTS, BUT, privé… on s’y perd vite.",
+      "Un quiz gratuit + 84 métiers expliqués.",
+      "Un plan Parcoursup clair et personnalisé.",
+      "Dès 1 €. Une seule fois.",
+      "Faites le quiz ensemble ce soir.",
+    ],
+    hl: ["Parcoursup", "18", "janvier.", "demander", "perd", "vite.", "gratuit", "84", "plan", "personnalisé.", "1", "€.", "fois.", "ensemble", "soir."],
+  },
+};
