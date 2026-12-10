@@ -182,6 +182,7 @@ const Count: React.FC<{ to: number; at: number }> = ({ to, at }) => {
 
 // 2. Les fiches métiers (élèves) / quiz + 84 métiers (parents)
 const S2: React.FC<SP> = (p) => {
+  const frame = useCurrentFrame();
   const E = p.cible === "eleves";
   const shots: Shot[] = E
     ? [{ img: "fiche", y: 192, at: 0 }, { img: "fiche", y: 2050, at: 0.14 }, { img: "fiche", y: 2700, at: 0.32 }, { img: "fiche", y: 4550, at: 0.48 }, { img: "fiche", y: 7300, at: 0.66 }]
@@ -200,7 +201,7 @@ const S2: React.FC<SP> = (p) => {
         ) : (
           <>
             <Chip at={0.2} len={p.len} color={C.mint} dark icon="_check">Quiz : 0 €</Chip>
-            <div style={{ marginTop: 18, fontFamily: TITLE, color: C.white }}>
+            <div style={{ marginTop: 18, fontFamily: TITLE, color: C.white, opacity: interpolate(frame, [LEAD + p.len * 0.45, LEAD + p.len * 0.5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
               <div style={{ fontSize: 150, fontWeight: 800, lineHeight: 1, color: C.gold }}><Count to={84} at={LEAD + Math.round(p.len * 0.5)} /></div>
               <div style={{ fontSize: 44, fontWeight: 700 }}>métiers expliqués</div>
               <div style={{ fontSize: 32, fontWeight: 600, color: "#D7DCEB", marginTop: 8 }}>études · salaire · chemins</div>
@@ -326,7 +327,7 @@ export const PubVideo: React.FC<PubProps> = ({ cible, voice }) => {
 export const MiniPub: React.FC<{ cible: Cible }> = ({ cible }) => (
   <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 40%, #24306A 0%, ${C.navy} 62%, #070B1C 100%)`, fontFamily: TITLE, color: C.white, padding: "80px 64px" }}>
     <div style={{ alignSelf: "flex-start", background: C.gold, color: C.navy, fontWeight: 800, fontSize: 32, padding: "8px 28px", borderRadius: 999, letterSpacing: 1.5 }}>{cible === "parents" ? "PARENTS DE LYCÉENS" : "PARCOURSUP 2027"}</div>
-    <div style={{ marginTop: 40, fontSize: 84, fontWeight: 800, lineHeight: 1.05, width: 560 }}>
+    <div style={{ marginTop: 40, fontSize: cible === "parents" ? 70 : 84, fontWeight: 800, lineHeight: 1.05, width: 500 }}>
       {cible === "parents" ? <>Votre enfant sait quoi faire <span style={{ color: C.gold }}>après le bac</span> ?</> : <>Tu sais quoi faire <span style={{ color: C.gold }}>après le bac</span> ?</>}
     </div>
     <div style={{ marginTop: 30, fontSize: 40, fontWeight: 700, color: "#D7DCEB", width: 520 }}>Quiz gratuit + plan Parcoursup dès 1 €</div>
