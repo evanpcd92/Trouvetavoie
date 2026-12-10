@@ -70,6 +70,7 @@ const Phone: React.FC<{ shots: Shot[]; len: number; x: number; y: number; tilt?:
           <Img src={staticFile(`pub/${prev.img}.png`)} style={{ position: "absolute", left: 0, top: 46 - prev.y * K, width: SCREEN_W, opacity: 1 - swapP }} />
         ) : null}
         <Img src={staticFile(`pub/${cur.img}.png`)} style={{ position: "absolute", left: 0, top: 46 - scroll * K, width: SCREEN_W, opacity: swapP, transform: `translateX(${(1 - swapP) * 60}px)` }} />
+        <div style={{ position: "absolute", left: 0, top: 0, width: SCREEN_W, height: 46, background: "#fff" }} />
         <div style={{ position: "absolute", left: "50%", top: 12, width: 120, height: 34, marginLeft: -60, borderRadius: 20, background: "#0B0F1F" }} />
       </div>
     </div>
@@ -142,7 +143,7 @@ const S0: React.FC<SP> = (p) => {
 // 1. Élèves : le quiz
 const S1E: React.FC<SP> = (p) => (
   <Frame {...p} accent={C.mint} accent2={C.blue}>
-    <Phone shots={[{ img: "quiz", y: 180, at: 0 }, { img: "quiz", y: 420, at: 0.9 }]} len={p.len} x={540} y={330} delay={2} />
+    <Phone shots={[{ img: "quiz", y: 192, at: 0 }, { img: "quiz", y: 420, at: 0.9 }]} len={p.len} x={540} y={330} delay={2} />
     <div style={{ position: "absolute", left: 64, top: 420, display: "flex", flexDirection: "column", gap: 26 }}>
       <Chip at={0.3} len={p.len} color={C.gold} dark icon="_jour">5 minutes</Chip>
       <Chip at={0.42} len={p.len} color={C.mint} dark icon="_check">Gratuit</Chip>
@@ -183,8 +184,8 @@ const Count: React.FC<{ to: number; at: number }> = ({ to, at }) => {
 const S2: React.FC<SP> = (p) => {
   const E = p.cible === "eleves";
   const shots: Shot[] = E
-    ? [{ img: "fiche", y: 180, at: 0 }, { img: "fiche", y: 2050, at: 0.14 }, { img: "fiche", y: 2700, at: 0.32 }, { img: "fiche", y: 4550, at: 0.48 }, { img: "fiche", y: 7300, at: 0.66 }]
-    : [{ img: "quiz", y: 180, at: 0 }, { img: "fiche", y: 180, at: 0.45 }, { img: "fiche", y: 2050, at: 0.95 }];
+    ? [{ img: "fiche", y: 192, at: 0 }, { img: "fiche", y: 2050, at: 0.14 }, { img: "fiche", y: 2700, at: 0.32 }, { img: "fiche", y: 4550, at: 0.48 }, { img: "fiche", y: 7300, at: 0.66 }]
+    : [{ img: "quiz", y: 192, at: 0 }, { img: "fiche", y: 192, at: 0.45 }, { img: "fiche", y: 2050, at: 0.95 }];
   return (
     <Frame {...p} accent={C.gold} accent2={C.blue}>
       <Phone shots={shots} len={p.len} x={540} y={300} delay={0} tilt={3} />
@@ -215,8 +216,8 @@ const S2: React.FC<SP> = (p) => {
 const S3: React.FC<SP> = (p) => {
   const E = p.cible === "eleves";
   const shots: Shot[] = E
-    ? [{ img: "plan", y: 180, at: 0 }, { img: "plan", y: 10000, at: 0.32 }, { img: "plan", y: 15700, at: 0.6 }, { img: "plan", y: 13450, at: 0.86 }]
-    : [{ img: "plan", y: 180, at: 0 }, { img: "plan", y: 10000, at: 0.38 }, { img: "plan", y: 10950, at: 0.5 }, { img: "plan", y: 11650, at: 0.62 }, { img: "plan", y: 15700, at: 0.85 }];
+    ? [{ img: "plan", y: 192, at: 0 }, { img: "plan", y: 10000, at: 0.32 }, { img: "plan", y: 15700, at: 0.6 }, { img: "plan", y: 13450, at: 0.86 }]
+    : [{ img: "plan", y: 192, at: 0 }, { img: "plan", y: 10000, at: 0.38 }, { img: "plan", y: 10950, at: 0.5 }, { img: "plan", y: 11650, at: 0.62 }, { img: "plan", y: 15700, at: 0.85 }];
   const chips: [string, string, boolean, string, number][] = E
     ? [["Tes vœux", C.gold, true, "_but", 0.3], ["Ton calendrier", C.mint, true, "_jour", 0.6], ["Ton projet motivé", C.pink, false, "_book", 0.85]]
     : [["Ambitieux", C.pink, false, "_fire", 0.38], ["Réalistes", C.gold, true, "_check", 0.5], ["Plan B", C.white, true, "_star", 0.62], ["Calendrier", C.mint, true, "_jour", 0.85]];
@@ -269,7 +270,7 @@ const S5: React.FC<SP> = (p) => {
   const pulse = 1 + Math.sin(frame / 5) * 0.035;
   return (
     <Frame {...p} accent={C.gold} accent2={C.blue} textW={560}>
-      <Phone shots={[{ img: "accueil", y: 180, at: 0 }]} len={p.len} x={560} y={260} tilt={4} />
+      <Phone shots={[{ img: "accueil", y: 192, at: 0 }]} len={p.len} x={560} y={260} tilt={4} />
       <div style={{ position: "absolute", left: 64, top: 520, display: "flex", flexDirection: "column", gap: 30, alignItems: "flex-start" }}>
         <div style={{ background: C.mint, color: C.navy, fontFamily: TITLE, fontWeight: 800, fontSize: 40, padding: "16px 30px", borderRadius: 999, transform: `scale(${btn})`, transformOrigin: "left center" }}>Quiz gratuit · 5 min</div>
         <div style={{ background: C.gold, color: C.navy, fontFamily: TITLE, fontWeight: 800, fontSize: 40, padding: "22px 30px", borderRadius: 28, transform: `scale(${pill * pulse})`, transformOrigin: "left center", boxShadow: "0 0 80px rgba(255,201,60,0.5)" }}>trouvetavoie.pages.dev</div>
@@ -331,7 +332,7 @@ export const MiniPub: React.FC<{ cible: Cible }> = ({ cible }) => (
     <div style={{ marginTop: 30, fontSize: 40, fontWeight: 700, color: "#D7DCEB", width: 520 }}>Quiz gratuit + plan Parcoursup dès 1 €</div>
     <div style={{ position: "absolute", right: 50, top: 170, width: 470, height: 1020, borderRadius: 60, background: "#0B0F1F", padding: 14, transform: "rotate(5deg)", boxShadow: "0 40px 90px rgba(0,0,0,0.55)" }}>
       <div style={{ width: "100%", height: "100%", borderRadius: 48, overflow: "hidden" }}>
-        <Img src={staticFile("pub/accueil.png")} style={{ width: "100%", marginTop: 46 - 180 * (442 / 1170) }} />
+        <Img src={staticFile("pub/accueil.png")} style={{ width: "100%", marginTop: -150 * (442 / 1170), clipPath: "inset(30px 0 0 0)" }} />
       </div>
     </div>
     <div style={{ position: "absolute", left: 64, bottom: 64 }}><Logo size={42} /></div>
