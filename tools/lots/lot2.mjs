@@ -177,7 +177,7 @@ export const LOT = [
     chemins: [
       { nom: "Le CAP", sous: "Le plus rapide", steps: [["CAP Carrossier automobile ou CAP Peinture en carrosserie", "2 ans", "En lycée pro ou en apprentissage."], ["Carrossier", "—", "En garage ou en carrosserie."]] },
       { nom: "Le bac pro", sous: "Plus de responsabilités", steps: [["Bac pro Carrossier peintre automobile", "3 ans", "Souvent en apprentissage."], ["Carrossier-peintre qualifié", "—", "Diagnostic, réparation et peinture."]] },
-      { nom: "Le BTS", sous: "Pour encadrer ou devenir expert", steps: [["BTS Conception et réalisation de carrosseries", "2 ans", "Sur Parcoursup."], ["Chef d’atelier ou expert automobile", "—", "Avec de l’expérience et une formation complémentaire."]] },
+      { nom: "Le BTS", sous: "Pour encadrer ou devenir expert", steps: [["BTS Conception et réalisation de carrosseries", "2 ans", "Rare, surtout en apprentissage (candidature auprès du CFA)."], ["Chef d’atelier ou expert automobile", "—", "Avec de l’expérience et une formation complémentaire."]] },
     ],
     m: { quotidien: "Examiner le véhicule abîmé, faire le devis, démonter les pièces, redresser la tôle, remplacer les éléments, préparer et peindre la carrosserie, puis remonter le tout.", qualites: ["Habileté manuelle", "Minutie", "Patience"], evol: "Chef d’atelier, expert automobile, création de ta carrosserie." },
     c: [

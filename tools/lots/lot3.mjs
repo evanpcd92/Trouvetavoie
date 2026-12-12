@@ -28,7 +28,7 @@ export const LOT = [
     infos: [["Durée de formation", "2 à 5 ans"], ["Diplôme", "CAP, bac pro ou BTS Fluides énergies domotique"], ["Ce qui compte", "Ton goût pour la technique et le dépannage"], ["Statut", "Salarié ou artisan"]],
     chemins: [
       { nom: "Le CAP puis le bac pro", sous: "Après la 3e", steps: [["CAP Monteur en installations thermiques", "2 ans", "En lycée pro ou en apprentissage."], ["Bac pro Installateur en froid et conditionnement d’air", "2 à 3 ans", "Souvent en apprentissage."], ["Frigoriste", "—", "Installation et dépannage."]] },
-      { nom: "Le BTS", sous: "Technicien en 2 ans", steps: [["BTS Fluides énergies domotique, option génie frigorifique", "2 ans", "Sur Parcoursup, souvent en alternance."], ["Technicien frigoriste", "—", "Mise en service, maintenance, chef de chantier."]] },
+      { nom: "Le BTS", sous: "Technicien en 2 ans", steps: [["BTS Fluide, énergie, domotique, option froid et conditionnement d’air", "2 ans", "Sur Parcoursup, souvent en alternance."], ["Technicien frigoriste", "—", "Mise en service, maintenance, chef de chantier."]] },
       { nom: "Vers l’ingénieur", sous: "Concevoir les installations", steps: [["BTS ou BUT Génie thermique et énergie", "2 à 3 ans", "Sur Parcoursup."], ["École d’ingénieurs en énergétique", "3 ans", "Admission parallèle."]] },
     ],
     m: { quotidien: "Installer des climatisations et des pompes à chaleur, mettre en service les chambres froides des supermarchés, manipuler les fluides frigorigènes avec une attestation, dépanner les pannes en urgence.", qualites: ["Sens de la technique", "Autonomie", "Rigueur"], evol: "Chef d’équipe, responsable de maintenance, ingénieur frigoriste, artisan." },
