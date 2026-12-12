@@ -415,6 +415,46 @@
   "macon": {
    "nom": "Maçon",
    "resume": "Construire les murs, les fondations et les dalles des maisons et des bâtiments."
+  },
+  "charpentier": {
+   "nom": "Charpentier",
+   "resume": "Fabriquer et poser les charpentes en bois des maisons, des bâtiments et des maisons à ossature bois."
+  },
+  "frigoriste": {
+   "nom": "Technicien frigoriste",
+   "resume": "Installer et réparer les climatisations, les pompes à chaleur et les installations de froid des magasins et des usines."
+  },
+  "eolien": {
+   "nom": "Technicien de maintenance éolienne",
+   "resume": "Grimper dans les éoliennes pour les entretenir et les réparer, afin qu’elles produisent de l’électricité verte."
+  },
+  "environnement": {
+   "nom": "Ingénieur environnement",
+   "resume": "Protéger la nature et réduire la pollution : études d’impact, gestion de l’eau, des déchets, de la biodiversité."
+  },
+  "controleurgestion": {
+   "nom": "Contrôleur de gestion",
+   "resume": "Surveiller les dépenses et les résultats d’une entreprise et aider la direction à prendre les bonnes décisions."
+  },
+  "acheteur": {
+   "nom": "Acheteur",
+   "resume": "Trouver les meilleurs fournisseurs et négocier les prix des produits et services dont l’entreprise a besoin."
+  },
+  "assistantdir": {
+   "nom": "Assistant de direction",
+   "resume": "Organiser l’agenda, les réunions et les dossiers d’un dirigeant, et faire le lien avec tous les services de l’entreprise."
+  },
+  "assurance": {
+   "nom": "Conseiller en assurances",
+   "resume": "Conseiller les particuliers et les entreprises pour les assurer (voiture, maison, santé) et les aider en cas de sinistre."
+  },
+  "receptionniste": {
+   "nom": "Réceptionniste en hôtel",
+   "resume": "Accueillir les clients d’un hôtel, gérer les réservations et les arrivées, et répondre à toutes leurs demandes, souvent en anglais."
+  },
+  "serveur": {
+   "nom": "Serveur",
+   "resume": "Accueillir les clients d’un restaurant ou d’un café, prendre les commandes, servir et conseiller les plats et les boissons."
   }
  },
  "EXTRA": {
@@ -1491,6 +1531,106 @@
      "Précision"
     ]
    }
+  },
+  "charpentier": {
+   "m": {
+    "quotidien": "Lire les plans, tracer et tailler les pièces de bois en atelier (souvent avec des machines numériques), les transporter sur le chantier, les assembler et les poser sur les toits, en équipe et en hauteur.",
+    "qualites": [
+     "Habileté manuelle",
+     "Pas le vertige",
+     "Esprit d’équipe"
+    ]
+   }
+  },
+  "frigoriste": {
+   "m": {
+    "quotidien": "Installer des climatisations et des pompes à chaleur, mettre en service les chambres froides des supermarchés, manipuler les fluides frigorigènes avec une attestation, dépanner les pannes en urgence.",
+    "qualites": [
+     "Sens de la technique",
+     "Autonomie",
+     "Rigueur"
+    ]
+   }
+  },
+  "eolien": {
+   "m": {
+    "quotidien": "Monter à plus de 100 mètres dans la nacelle, contrôler et réparer les parties mécaniques, électriques et hydrauliques, faire des diagnostics à distance par ordinateur, toujours en binôme et avec un harnais.",
+    "qualites": [
+     "Pas le vertige",
+     "Bonne condition physique",
+     "Sens de la technique"
+    ]
+   }
+  },
+  "environnement": {
+   "m": {
+    "quotidien": "Faire des relevés sur le terrain (eau, air, sols, espèces), analyser les données, rédiger des études d’impact pour les projets de construction, conseiller les élus et les entreprises pour réduire leur empreinte écologique.",
+    "qualites": [
+     "Esprit scientifique",
+     "Sens du terrain",
+     "Capacité à convaincre"
+    ]
+   }
+  },
+  "controleurgestion": {
+   "m": {
+    "quotidien": "Construire les budgets, suivre chaque mois les coûts et les ventes, créer des tableaux de bord, analyser les écarts et expliquer aux managers ce qui marche et ce qui coûte trop cher.",
+    "qualites": [
+     "Aisance avec les chiffres",
+     "Esprit d’analyse",
+     "Communication"
+    ]
+   }
+  },
+  "acheteur": {
+   "m": {
+    "quotidien": "Analyser les besoins de l’entreprise, chercher et comparer les fournisseurs (en France et à l’étranger), négocier les prix et les délais, rédiger les contrats et suivre la qualité des livraisons.",
+    "qualites": [
+     "Sens de la négociation",
+     "Anglais",
+     "Rigueur"
+    ]
+   }
+  },
+  "assistantdir": {
+   "m": {
+    "quotidien": "Gérer l’agenda et les déplacements du dirigeant, filtrer les appels et les mails, préparer les réunions et rédiger les comptes rendus, suivre des dossiers et accueillir les clients, souvent en anglais.",
+    "qualites": [
+     "Organisation",
+     "Discrétion",
+     "Aisance à l’écrit"
+    ]
+   }
+  },
+  "assurance": {
+   "m": {
+    "quotidien": "Recevoir les clients, analyser leurs besoins, proposer les bons contrats, faire des devis, prospecter de nouveaux clients et accompagner les assurés quand ils ont un accident ou un dégât.",
+    "qualites": [
+     "Sens du contact",
+     "Capacité à convaincre",
+     "Rigueur"
+    ]
+   }
+  },
+  "receptionniste": {
+   "m": {
+    "quotidien": "Accueillir les clients, faire les arrivées et les départs, gérer les réservations sur ordinateur, encaisser, renseigner sur la ville, régler les petits problèmes, de jour comme de nuit.",
+    "qualites": [
+     "Sens de l’accueil",
+     "Langues étrangères",
+     "Calme"
+    ]
+   }
+  },
+  "serveur": {
+   "m": {
+    "quotidien": "Mettre en place la salle, accueillir les clients, présenter la carte et conseiller, prendre les commandes, servir, encaisser, et garder le sourire dans le rush.",
+    "qualites": [
+     "Énergie",
+     "Sens du contact",
+     "Mémoire"
+    ]
+   }
   }
  },
  "SALAIRES": {
@@ -2559,6 +2699,76 @@
    [
     "À partir de 1 897 € brut/mois",
     "Maçon débutant, variable selon la région et le statut.",
+    "Onisep"
+   ]
+  ],
+  "charpentier": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Charpentier débutant, variable selon la région et le statut.",
+    "Onisep"
+   ]
+  ],
+  "frigoriste": [
+   [
+    "À partir de 1 910 € brut/mois",
+    "Monteur en installations thermiques et climatiques (CAP).",
+    "Onisep"
+   ]
+  ],
+  "eolien": [
+   [
+    "À partir de 2 000 € brut/mois",
+    "Technicien de maintenance industrielle débutant (référence Onisep la plus proche), hors primes de déplacement.",
+    "Onisep"
+   ]
+  ],
+  "environnement": [
+   [
+    "À partir de 2 400 € brut/mois",
+    "Ingénieur environnement débutant.",
+    "Onisep"
+   ]
+  ],
+  "controleurgestion": [
+   [
+    "À partir de 2 750 € brut/mois",
+    "Contrôleur de gestion débutant, hors primes (entre 2 750 et 3 500 €).",
+    "Onisep"
+   ]
+  ],
+  "acheteur": [
+   [
+    "À partir de 2 083 € brut/mois",
+    "Acheteur débutant (entre 2 083 et 2 830 € selon l’entreprise).",
+    "Onisep"
+   ]
+  ],
+  "assistantdir": [
+   [
+    "À partir de 2 200 € brut/mois",
+    "Assistant de direction débutant, variable selon le lieu et le statut.",
+    "Onisep"
+   ]
+  ],
+  "assurance": [
+   [
+    "À partir de 2 200 € brut/mois",
+    "Conseiller en assurances débutant, plus des primes sur objectifs.",
+    "Onisep"
+   ]
+  ],
+  "receptionniste": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Réceptionniste débutant, variable selon l’hôtel et la région.",
+    "Onisep"
+   ]
+  ],
+  "serveur": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Serveur débutant, hors pourboires, repas et heures supplémentaires.",
     "Onisep"
    ]
   ]
