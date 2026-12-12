@@ -44,7 +44,7 @@ export const PUB: Record<Cible, { lu: string[]; ecrit: string[]; hl: string[] }>
   },
   tiktok: {
     lu: [
-      "Tu ne sais pas quoi faire après le bac ? Ce compte est fait pour toi.",
+      "Tu ne sais pas quoi faire après le bac ? Alors reste avec moi.",
       "Je te présente trouve ta voie : le site qui t’aide à choisir ton métier, et à savoir comment y arriver.",
       "Commence par le quiz : cinq minutes, gratuit, et il te propose des métiers qui te ressemblent.",
       "Pour chacun des quatre-vingt-quatre métiers : le salaire, les études, les matières, et tous les chemins possibles.",
