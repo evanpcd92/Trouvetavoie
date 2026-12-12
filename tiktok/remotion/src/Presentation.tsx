@@ -1,6 +1,6 @@
 // Vidéo de présentation du site (TikTok, 1080×1920), en motion design, avec de vraies captures du site.
 // Zones laissées libres pour TikTok : en haut (~170 px), en bas (légende, ~380 px) et à droite (boutons, ~150 px).
-// Uniquement des faits vrais : 84 métiers, quiz gratuit sans inscription, chemins, écoles, plan Parcoursup, calendrier, comparateur, lettres.
+// Uniquement des faits vrais : plus de 140 métiers, quiz gratuit sans inscription, chemins, écoles, plan Parcoursup, calendrier, comparateur, lettres.
 import React from "react";
 import { AbsoluteFill, Audio, Easing, interpolate, random, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { TransitionSeries, linearTiming } from "@remotion/transitions";
@@ -12,7 +12,7 @@ import { pushCut } from "@remotion/transitions/push-cut";
 import { clockWipe } from "@remotion/transitions/clock-wipe";
 import { Mascot, Pose } from "./Mascot";
 import { Background, BODY, C, Emoji, Logo, TITLE, useIn } from "./ui";
-import { Burst, Chip, clamp, Confetti, ease, Phone, Roller, shake, Title } from "./fx";
+import { Burst, Chip, clamp, Confetti, ease, Phone, shake, Title } from "./fx";
 import { PRESENTATION } from "./presentation-texte";
 
 export { PRESENTATION };
@@ -204,7 +204,7 @@ const S2: React.FC<SP> = ({ v, len }) => {
   );
 };
 
-// 3. 84 métiers
+// 3. Plus de 140 métiers (arrondi voulu par le propriétaire)
 const KEYS = ["infirmier", "developpeur", "medecin", "avocat", "pilote", "architecte", "psychologue", "cuisinier", "kine", "pompier", "graphiste", "veterinaire", "journaliste", "policier", "comptable", "ingenieur", "photographe", "electricien", "sagefemme", "jeuxvideo", "boulanger", "sport", "prof", "marketing", "cyber", "coiffeur", "pharmacien", "styliste", "dentiste", "osteo", "pnc", "uxdesigner"];
 const S3: React.FC<SP> = ({ v, len }) => {
   const frame = useCurrentFrame();
@@ -232,7 +232,7 @@ const S3: React.FC<SP> = ({ v, len }) => {
       </div>
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(11,17,40,0.92) 0%, rgba(11,17,40,0.35) 40%, rgba(11,17,40,0.35) 62%, rgba(11,17,40,0.95) 100%)" }} />
       <div style={{ position: "absolute", left: 70, top: 230, transform: `scale(${big})`, transformOrigin: "left top" }}>
-        <Roller value={84} at={LEAD} size={300} />
+        <div style={{ fontFamily: TITLE, fontWeight: 800, fontSize: 300, lineHeight: "315px", color: C.gold }}>+{Math.round(interpolate(frame, [LEAD, LEAD + 40], [0, 140], { ...clamp, easing: Easing.out(Easing.cubic) }))}</div>
         <div style={{ fontFamily: TITLE, fontWeight: 800, fontSize: 86, color: C.white, marginTop: -10 }}>MÉTIERS</div>
         <div style={{ fontFamily: TITLE, fontWeight: 700, fontSize: 52, color: "#D7DCEB" }}>expliqués simplement</div>
       </div>
@@ -451,6 +451,6 @@ export const MiniPresentation: React.FC = () => (
       <Phone src="resultats" width={400} style={{ left: 560, top: 860, transform: "rotateY(-16deg) rotateZ(4deg)" }} />
     </div>
     <div style={{ position: "absolute", left: 60, top: 1080 }}><Mascot pose="point" size={460} lookX={0.7} /></div>
-    <div style={{ position: "absolute", left: 70, top: 900, background: C.gold, color: C.navy, fontWeight: 800, fontSize: 46, padding: "16px 32px", borderRadius: 999, transform: "rotate(-3deg)" }}>Quiz gratuit · 84 métiers</div>
+    <div style={{ position: "absolute", left: 70, top: 900, background: C.gold, color: C.navy, fontWeight: 800, fontSize: 46, padding: "16px 32px", borderRadius: 999, transform: "rotate(-3deg)" }}>Quiz gratuit · +140 métiers</div>
   </AbsoluteFill>
 );
