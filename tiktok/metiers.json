@@ -495,6 +495,46 @@
   "libraire": {
    "nom": "Libraire",
    "resume": "Choisir les livres, conseiller les lecteurs et faire vivre une librairie avec des rencontres et des animations."
+  },
+  "illustrateur": {
+   "nom": "Illustrateur",
+   "resume": "Dessiner des images pour des livres, des BD, des affiches, des jeux ou des marques, à la main ou sur tablette."
+  },
+  "realisateur": {
+   "nom": "Réalisateur",
+   "resume": "Diriger le tournage d’un film, d’une série, d’un clip ou d’une pub : les acteurs, l’image, le son et le montage."
+  },
+  "musicien": {
+   "nom": "Musicien",
+   "resume": "Jouer d’un instrument ou chanter, en concert, en studio, dans un orchestre, ou enseigner la musique."
+  },
+  "danseur": {
+   "nom": "Danseur",
+   "resume": "Danser sur scène, dans des spectacles, des clips ou des comédies musicales, en classique, contemporain ou hip-hop."
+  },
+  "techinfo": {
+   "nom": "Technicien informatique",
+   "resume": "Installer, réparer et dépanner les ordinateurs, les logiciels et le matériel des utilisateurs d’une entreprise."
+  },
+  "agronome": {
+   "nom": "Ingénieur agronome",
+   "resume": "Améliorer la façon de produire notre nourriture : cultures, élevage, environnement, en aidant les agriculteurs et les entreprises."
+  },
+  "viticulteur": {
+   "nom": "Viticulteur",
+   "resume": "Cultiver la vigne, récolter le raisin et souvent faire son propre vin, du travail dans les vignes à la vente."
+  },
+  "forestier": {
+   "nom": "Technicien forestier",
+   "resume": "Gérer et protéger les forêts : repérer les arbres à couper, planter, suivre la santé de la forêt et accueillir le public."
+  },
+  "urbaniste": {
+   "nom": "Urbaniste",
+   "resume": "Imaginer et organiser la ville de demain : quartiers, logements, transports, espaces verts, avec les élus et les habitants."
+  },
+  "archeologue": {
+   "nom": "Archéologue",
+   "resume": "Fouiller le sol pour retrouver les traces du passé et les étudier pour comprendre comment vivaient les hommes autrefois."
   }
  },
  "EXTRA": {
@@ -1771,6 +1811,106 @@
      "Organisation"
     ]
    }
+  },
+  "illustrateur": {
+   "m": {
+    "quotidien": "Lire le texte ou la demande du client, faire des croquis, proposer des pistes, réaliser les illustrations finales (crayon, peinture, tablette graphique), gérer les retours et démarcher de nouveaux clients.",
+    "qualites": [
+     "Talent en dessin",
+     "Créativité",
+     "Persévérance"
+    ]
+   }
+  },
+  "realisateur": {
+   "m": {
+    "quotidien": "Écrire ou adapter le scénario, préparer le découpage, choisir les acteurs et les lieux, diriger l’équipe pendant le tournage, puis superviser le montage et le son jusqu’au film final.",
+    "qualites": [
+     "Créativité",
+     "Leadership",
+     "Persévérance"
+    ]
+   }
+  },
+  "musicien": {
+   "m": {
+    "quotidien": "Travailler son instrument plusieurs heures par jour, répéter avec d’autres musiciens, donner des concerts ou enregistrer en studio, et souvent donner des cours pour compléter ses revenus.",
+    "qualites": [
+     "Discipline",
+     "Sens artistique",
+     "Persévérance"
+    ]
+   }
+  },
+  "danseur": {
+   "m": {
+    "quotidien": "S’entraîner tous les jours (cours, échauffement), apprendre les chorégraphies, répéter des heures, passer des auditions, partir en tournée et donner des représentations le soir et le week-end.",
+    "qualites": [
+     "Discipline",
+     "Condition physique",
+     "Sens artistique"
+    ]
+   }
+  },
+  "techinfo": {
+   "m": {
+    "quotidien": "Répondre aux appels des utilisateurs bloqués, diagnostiquer les pannes, installer des postes et des logiciels, gérer les comptes et les droits, mettre à jour le matériel et expliquer simplement les solutions.",
+    "qualites": [
+     "Sens du service",
+     "Logique",
+     "Patience"
+    ]
+   }
+  },
+  "agronome": {
+   "m": {
+    "quotidien": "Conseiller les agriculteurs sur leurs cultures, mener des essais dans les champs, analyser les sols et les rendements, trouver des solutions plus respectueuses de l’environnement et travailler avec des entreprises de l’agroalimentaire.",
+    "qualites": [
+     "Esprit scientifique",
+     "Sens du terrain",
+     "Pédagogie"
+    ]
+   }
+  },
+  "viticulteur": {
+   "m": {
+    "quotidien": "Tailler et entretenir la vigne, surveiller les maladies, organiser les vendanges, suivre la vinification en cave, puis vendre le vin aux clients et aux professionnels.",
+    "qualites": [
+     "Amour de la nature",
+     "Endurance",
+     "Sens commercial"
+    ]
+   }
+  },
+  "forestier": {
+   "m": {
+    "quotidien": "Parcourir la forêt pour mesurer les arbres, choisir ceux à couper, organiser les chantiers de coupe et de plantation, surveiller les maladies et les incendies, et informer les promeneurs.",
+    "qualites": [
+     "Amour de la nature",
+     "Endurance",
+     "Autonomie"
+    ]
+   }
+  },
+  "urbaniste": {
+   "m": {
+    "quotidien": "Étudier un territoire (population, transports, environnement), rédiger les plans d’urbanisme, concevoir des projets de quartiers, organiser des réunions avec les élus et les habitants, et suivre les projets sur plusieurs années.",
+    "qualites": [
+     "Vision d’ensemble",
+     "Sens du dialogue",
+     "Esprit d’analyse"
+    ]
+   }
+  },
+  "archeologue": {
+   "m": {
+    "quotidien": "Participer à des fouilles sur des chantiers avant construction, dégager et relever les objets, prendre des photos et faire des plans, puis analyser les découvertes en laboratoire et rédiger des rapports.",
+    "qualites": [
+     "Patience",
+     "Curiosité",
+     "Rigueur"
+    ]
+   }
   }
  },
  "SALAIRES": {
@@ -2979,6 +3119,76 @@
    [
     "À partir de 1 897 € brut/mois",
     "Libraire débutant, variable selon le lieu et le statut.",
+    "Onisep"
+   ]
+  ],
+  "illustrateur": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Graphiste-illustrateur salarié débutant ; en indépendant, selon les commandes.",
+    "Onisep"
+   ]
+  ],
+  "realisateur": [
+   [
+    "Payé au projet",
+    "Ex. : environ 3 000 € pour un petit projet, 10 000 à 15 000 € pour un projet moyen de 1 à 2 mois.",
+    "Onisep"
+   ]
+  ],
+  "musicien": [
+   [
+    "Payé au cachet",
+    "Variable selon la notoriété et le type de spectacle (intermittent du spectacle).",
+    "Onisep"
+   ]
+  ],
+  "danseur": [
+   [
+    "À partir de 2 140 € brut/mois",
+    "En création mensualisée ; sinon au cachet (61 € en répétition, 162 € en représentation).",
+    "Onisep"
+   ]
+  ],
+  "techinfo": [
+   [
+    "À partir de 1 867 € brut/mois",
+    "Technicien télécoms et réseaux débutant (bas de la fourchette Onisep).",
+    "Onisep"
+   ]
+  ],
+  "agronome": [
+   [
+    "À partir de 2 800 € brut/mois",
+    "Agronome débutant (entre 2 800 et 3 300 €).",
+    "Onisep"
+   ]
+  ],
+  "viticulteur": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Ouvrier agricole salarié débutant (la viticulture est le premier employeur agricole).",
+    "Onisep"
+   ]
+  ],
+  "forestier": [
+   [
+    "À partir de 2 000 € brut/mois",
+    "Technicien forestier débutant, variable selon le lieu et le statut.",
+    "Onisep"
+   ]
+  ],
+  "urbaniste": [
+   [
+    "À partir de 2 500 à 3 000 € brut/mois",
+    "Urbaniste débutant, selon le public ou le privé et la région.",
+    "Onisep"
+   ]
+  ],
+  "archeologue": [
+   [
+    "Variable selon le lieu et le statut",
+    "Archéologue (bac+5) ; environ 3 000 archéologues professionnels en France, dont près de la moitié à l’Inrap.",
     "Onisep"
    ]
   ]

@@ -124,6 +124,16 @@
   "marin",
   "prepaphys",
   "moniteurski",
-  "libraire"
+  "libraire",
+  "illustrateur",
+  "realisateur",
+  "musicien",
+  "danseur",
+  "techinfo",
+  "agronome",
+  "viticulteur",
+  "forestier",
+  "urbaniste",
+  "archeologue"
  ]
 }
