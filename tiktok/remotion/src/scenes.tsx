@@ -3,7 +3,7 @@
 // Zones laissées libres pour TikTok : en haut (~170 px), en bas (légende, ~380 px) et à droite (boutons, ~150 px).
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, random, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { MetierProps } from "./data";
+import { MetierProps, ORDER } from "./data";
 import { Mascot, Pose } from "./Mascot";
 import { mouthAt, SceneVoice } from "./timing";
 import { Background, BODY, Bubble, C, Emoji, Logo, TITLE, useIn } from "./ui";
@@ -63,7 +63,7 @@ export const Hook: React.FC<P> = ({ m, v }) => {
       <AbsoluteFill style={{ transform: shake(frame, [reveal], 26) }}>
         <div style={{ position: "absolute", left: 0, right: 0, top: 210, display: "flex", justifyContent: "center", gap: 14 }}>
           <div style={{ background: C.gold, color: C.navy, fontFamily: TITLE, fontWeight: 800, fontSize: 40, padding: "14px 32px", borderRadius: 999, transform: `scale(${badge}) rotate(${(1 - badge) * -14}deg)`, letterSpacing: 1 }}>LE MÉTIER DU JOUR</div>
-          <div style={{ background: "rgba(255,255,255,0.12)", border: "2px solid rgba(255,255,255,0.2)", color: C.white, fontFamily: TITLE, fontWeight: 700, fontSize: 36, padding: "14px 24px", borderRadius: 999, transform: `scale(${badge})` }}>N° {m.numero}/84</div>
+          <div style={{ background: "rgba(255,255,255,0.12)", border: "2px solid rgba(255,255,255,0.2)", color: C.white, fontFamily: TITLE, fontWeight: 700, fontSize: 36, padding: "14px 24px", borderRadius: 999, transform: `scale(${badge})` }}>N° {m.numero}/{ORDER.length}</div>
         </div>
         <div style={{ position: "absolute", left: cx - 190, top: cy - 230, width: 380, height: 460, perspective: 1400 }}>
           <div style={{ width: "100%", height: "100%", transform: `scale(${card}) rotateY(${rot}deg)`, transformStyle: "preserve-3d", position: "relative" }}>
