@@ -335,6 +335,46 @@
   "styliste": {
    "nom": "Styliste",
    "resume": "Imaginer les vêtements et les accessoires des prochaines collections : chercher les tendances, dessiner les modèles et choisir les tissus et les couleurs."
+  },
+  "assistantdentaire": {
+   "nom": "Assistant dentaire",
+   "resume": "Aider le dentiste pendant les soins, préparer le matériel, accueillir les patients et gérer le cabinet."
+  },
+  "secretairemed": {
+   "nom": "Secrétaire médical",
+   "resume": "Accueillir les patients, gérer les rendez-vous et les dossiers médicaux dans un cabinet, une clinique ou un hôpital."
+  },
+  "audioprothesiste": {
+   "nom": "Audioprothésiste",
+   "resume": "Tester l’audition des personnes qui entendent mal et choisir, régler et adapter leurs appareils auditifs."
+  },
+  "prothesiste": {
+   "nom": "Prothésiste dentaire",
+   "resume": "Fabriquer à la main et sur ordinateur les couronnes, bridges et appareils dentaires commandés par les dentistes."
+  },
+  "greffier": {
+   "nom": "Greffier",
+   "resume": "Assister les juges pendant les audiences, rédiger les actes et garantir que la procédure est respectée."
+  },
+  "surveillant": {
+   "nom": "Surveillant pénitentiaire",
+   "resume": "Assurer la sécurité dans une prison et accompagner les personnes détenues au quotidien."
+  },
+  "agentsecu": {
+   "nom": "Agent de sécurité",
+   "resume": "Surveiller des magasins, des bâtiments ou des événements pour prévenir les vols, les incendies et les incidents."
+  },
+  "diplomate": {
+   "nom": "Diplomate",
+   "resume": "Représenter la France à l’étranger, négocier avec les autres pays et aider les Français qui vivent hors de France."
+  },
+  "cpe": {
+   "nom": "Conseiller principal d’éducation (CPE)",
+   "resume": "Suivre la vie scolaire des élèves d’un collège ou d’un lycée : absences, discipline, écoute et projets."
+  },
+  "documentaliste": {
+   "nom": "Professeur-documentaliste",
+   "resume": "Gérer le CDI d’un collège ou d’un lycée et apprendre aux élèves à chercher et vérifier l’information."
   }
  },
  "EXTRA": {
@@ -1210,6 +1250,106 @@
      "Sens du détail"
     ],
     "evol": "Styliste principal, directeur artistique, création de ta propre marque."
+   }
+  },
+  "assistantdentaire": {
+   "m": {
+    "quotidien": "Accueillir et rassurer les patients, préparer et stériliser les instruments, passer le matériel au dentiste pendant les soins, prendre les rendez-vous et gérer les dossiers.",
+    "qualites": [
+     "Sens du contact",
+     "Rigueur (hygiène)",
+     "Discrétion"
+    ]
+   }
+  },
+  "secretairemed": {
+   "m": {
+    "quotidien": "Accueillir les patients au téléphone et au guichet, gérer l’agenda des médecins, taper les comptes rendus, tenir les dossiers à jour et s’occuper de la facturation.",
+    "qualites": [
+     "Sens de l’accueil",
+     "Organisation",
+     "Discrétion"
+    ]
+   }
+  },
+  "audioprothesiste": {
+   "m": {
+    "quotidien": "Faire passer des tests d’audition, prendre l’empreinte de l’oreille, choisir et régler l’appareil, puis suivre le patient pendant des années pour l’adapter.",
+    "qualites": [
+     "Patience",
+     "Goût des sciences",
+     "Écoute"
+    ]
+   }
+  },
+  "prothesiste": {
+   "m": {
+    "quotidien": "Lire la commande du dentiste, couler les modèles en plâtre, modeler et fabriquer les prothèses en céramique, résine ou métal, de plus en plus à l’aide de logiciels et d’imprimantes 3D.",
+    "qualites": [
+     "Habileté manuelle",
+     "Précision",
+     "Patience"
+    ]
+   }
+  },
+  "greffier": {
+   "m": {
+    "quotidien": "Préparer les dossiers des audiences, noter tout ce qui s’y passe, rédiger les jugements avec le juge, accueillir et renseigner le public, et vérifier que chaque étape de la procédure est respectée.",
+    "qualites": [
+     "Rigueur",
+     "Discrétion",
+     "Sens de l’organisation"
+    ]
+   }
+  },
+  "surveillant": {
+   "m": {
+    "quotidien": "Ouvrir et fermer les cellules, surveiller les déplacements et les promenades, faire les fouilles, écouter les détenus et prévenir les tensions, travailler en équipe jour et nuit.",
+    "qualites": [
+     "Sang-froid",
+     "Fermeté",
+     "Sens de l’écoute"
+    ]
+   }
+  },
+  "agentsecu": {
+   "m": {
+    "quotidien": "Faire des rondes, contrôler les accès et les sacs, surveiller les caméras, intervenir en cas d’incident ou de malaise et appeler les secours si besoin.",
+    "qualites": [
+     "Vigilance",
+     "Calme",
+     "Sens du contact"
+    ]
+   }
+  },
+  "diplomate": {
+   "m": {
+    "quotidien": "Suivre l’actualité d’un pays, rédiger des notes pour le gouvernement, participer à des négociations et à des réceptions officielles, et aider les Français sur place (papiers, urgences).",
+    "qualites": [
+     "Culture générale",
+     "Langues étrangères",
+     "Diplomatie"
+    ]
+   }
+  },
+  "cpe": {
+   "m": {
+    "quotidien": "Gérer les absences et les retards, recevoir les élèves et leurs parents, régler les conflits, animer le conseil de la vie lycéenne et travailler avec les profs sur le suivi des élèves.",
+    "qualites": [
+     "Écoute",
+     "Autorité bienveillante",
+     "Organisation"
+    ]
+   }
+  },
+  "documentaliste": {
+   "m": {
+    "quotidien": "Choisir et classer les livres et ressources du CDI, accueillir les élèves, leur apprendre à chercher et à repérer les fausses informations, et monter des projets avec les profs (club lecture, journal du lycée).",
+    "qualites": [
+     "Curiosité",
+     "Organisation",
+     "Pédagogie"
+    ]
    }
   }
  },
@@ -2139,6 +2279,76 @@
    [
     "À partir de 2 500 € brut/mois",
     "Même métier, mêmes salaires au début.",
+    "Onisep"
+   ]
+  ],
+  "assistantdentaire": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Assistant dentaire débutant, variable selon le cabinet.",
+    "Onisep"
+   ]
+  ],
+  "secretairemed": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Secrétaire médical débutant, variable selon l’employeur.",
+    "Onisep"
+   ]
+  ],
+  "audioprothesiste": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Audioprothésiste débutant salarié, variable selon l’enseigne et la ville.",
+    "Onisep"
+   ]
+  ],
+  "prothesiste": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Avec un bac pro, en début de carrière.",
+    "Onisep"
+   ]
+  ],
+  "greffier": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Greffier débutant, hors primes.",
+    "Onisep"
+   ]
+  ],
+  "surveillant": [
+   [
+    "À partir de 2 190 € brut/mois",
+    "Hors primes ; pendant la formation à l’ENAP, environ 1 440 € net/mois.",
+    "Onisep"
+   ]
+  ],
+  "agentsecu": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Agent de sécurité débutant, plus les primes de nuit et de dimanche.",
+    "Onisep"
+   ]
+  ],
+  "diplomate": [
+   [
+    "À partir de 1 900 € brut/mois",
+    "Secrétaire des Affaires étrangères débutant, plus des indemnités importantes à l’étranger.",
+    "Onisep"
+   ]
+  ],
+  "cpe": [
+   [
+    "À partir de 2 000 € brut/mois",
+    "L’année de titularisation ; payé pendant le master.",
+    "Onisep"
+   ]
+  ],
+  "documentaliste": [
+   [
+    "À partir de 2 181 € brut/mois",
+    "Professeur-documentaliste débutant ; payé pendant le master.",
     "Onisep"
    ]
   ]

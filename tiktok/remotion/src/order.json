@@ -84,6 +84,16 @@
   "maintenance",
   "aeronautique",
   "logistique",
-  "styliste"
+  "styliste",
+  "assistantdentaire",
+  "secretairemed",
+  "audioprothesiste",
+  "prothesiste",
+  "greffier",
+  "surveillant",
+  "agentsecu",
+  "diplomate",
+  "cpe",
+  "documentaliste"
  ]
 }

@@ -94,6 +94,16 @@ const PSY_LIC = ["Licence de psychologie", ["Psychologie du développement", "Ps
 const PSY_MASTER = ["Master de psychologie", ["Spécialité (clinique, travail, neuropsy…)", "Psychopathologie", "Entretien et tests", "Recherche", "Stage professionnel"]];
 
 export const MATIERES = {
+  documentaliste: [["Licence (lettres, info-com…)",["Littérature","Culture numérique","Sciences de l’information","Méthodologie","Langues"]],["BUT Information-communication",["Gestion de l’information","Veille et recherche documentaire","Communication","Culture numérique","Projets et stages"]],["Préparation aux concours",["Culture générale","Bibliothéconomie","Droit de l’information","Note de synthèse"]]],
+  cpe: [["Licence de sciences de l’éducation",["Psychologie de l’enfant et de l’adolescent","Sociologie de l’éducation","Histoire de l’école","Méthodologie","Stages"]],["Licence (avec expérience d’AED)",["Selon ta licence","Méthodologie","Stage en établissement scolaire"]],["Licence de psychologie",["Psychologie du développement","Psychologie sociale","Statistiques","Neurosciences","Méthodologie"]]],
+  diplomate: [["Institut d’études politiques",["Histoire","Science politique","Économie","Droit public","Relations internationales","Langues"]],["Licence de science politique ou LEA",["Science politique","Droit","Histoire contemporaine","Deux langues étrangères","Économie"]],["Préparation au concours",["Culture générale","Questions internationales","Langues","Note de synthèse"]]],
+  agentsecu: [["CQP Agent de prévention et de sécurité",["Cadre juridique","Prévention des risques","Secourisme","Gestion des conflits","Rondes et contrôle des accès"]],["Bac pro Métiers de la sécurité",["Sécurité incendie","Sûreté","Secours aux personnes","Droit","Sport","Stages"]],["BTS Management opérationnel de la sécurité",["Management d’équipe","Droit de la sécurité","Gestion des risques","Relation client","Stages ou alternance"]]],
+  surveillant: [["École nationale d’administration pénitentiaire",["Droit pénal et pénitentiaire","Sécurité et fouilles","Gestes techniques d’intervention","Communication et gestion des conflits","Secourisme","Stages en prison"]],["Bac pro Métiers de la sécurité",["Sécurité incendie","Sûreté","Secours aux personnes","Droit","Sport","Stages"]],["Préparation aux concours internes",["Encadrement","Droit","Gestion d’équipe"]]],
+  greffier: [["BUT Carrières juridiques",["Droit civil","Droit pénal","Procédure","Droit public","Expression et communication","Stages"]],["Licence de droit",["Droit civil","Droit constitutionnel","Droit pénal","Histoire du droit","Institutions juridictionnelles"]],["École nationale des greffes",["Procédure civile et pénale","Rédaction d’actes","Organisation judiciaire","Stages en juridiction"]]],
+  prothesiste: [["Bac pro Technicien en prothèse dentaire",["Technologie de la prothèse","Anatomie dentaire","Matériaux","Atelier","Maths et sciences","Stages en laboratoire"]],["BTS Prothésiste dentaire",["Prothèse fixe et amovible","Orthodontie","Biomatériaux","CFAO (conception par ordinateur)","Gestion du laboratoire","Stages"]],["Spécialisations",["Céramique","Orthodontie","Implantologie","Impression 3D"]]],
+  audioprothesiste: [["Diplôme d’État d’audioprothésiste",["Acoustique","Anatomie et physiologie de l’oreille","Audiologie","Électronique","Prothèse auditive","Stages"]],["Licence de sciences",["Physique","Biologie","Maths","Chimie","Méthodologie"]],["BTS Opticien-lunetier",["Optique","Étude de la vision","Montage des lunettes","Gestion","Stages"]]],
+  secretairemed: [["Titre de secrétaire médical",["Terminologie médicale","Accueil et communication","Gestion des rendez-vous","Dossier patient et facturation","Bureautique","Stage"]],["BTS SP3S",["Institutions sanitaires et sociales","Publics et territoires","Techniques de gestion administrative","Droit","Communication","Stages"]],["Préparation au concours",["Culture générale","Organisation de l’hôpital","Rédaction","Bureautique"]]],
+  assistantdentaire: [["Titre d’assistant dentaire",["Hygiène et stérilisation","Assistance au fauteuil","Radioprotection","Accueil et secrétariat","Gestion du cabinet","Stages en cabinet"]],["Bac pro ASSP",["Biologie et microbiologie","Soins et hygiène","Animation","Ergonomie","Économie-gestion","Stages"]],["Formations complémentaires",["Orthodontie","Chirurgie dentaire","Imagerie","Gestion administrative"]]],
   avocat: [DROIT, IEP, MASTER_DROIT],
   infirmier: [IFSI, IFAS, IFSI],
   electricien: [CAP("électricien", ["Installations électriques", "Lecture de schémas", "Normes et sécurité électrique"]), BACPRO("métiers de l’électricité", ["Électrotechnique", "Installations électriques et domotique", "Réseaux"]), ["BTS électrotechnique", ["Électrotechnique", "Automatismes", "Énergie", "Mathématiques et physique", "Gestion de chantier", "Anglais"]]],
@@ -210,6 +220,16 @@ const L = {
   eco: ["Maths", "SES", "Français", "Anglais"],
 };
 export const LYCEE = {
+  documentaliste: [["Français","HLP","Histoire-géo"],["Français","Anglais","Histoire-géo"],["Français","Histoire-géo","Philosophie"]],
+  cpe: [["Français","SES","Philosophie"],["Français","Histoire-géo","Philosophie"],["SES","SVT","Français"]],
+  diplomate: [["HGGSP","Langues","Français (écrit)"],["Histoire-géo","Langues","Philosophie"],["Langues","Histoire-géo","Français"]],
+  agentsecu: [["Français","EPS","Anglais"],["EPS","Français","Prévention-santé-environnement"],["Français","Économie-gestion","Anglais"]],
+  surveillant: [["Français","EPS","Histoire-géo"],["EPS","Français","Prévention-santé-environnement"],["Français","Histoire-géo","EPS"]],
+  greffier: [["Français (écrit)","Histoire-géo","Philosophie"],["Français (écrit)","Philosophie","Histoire-géo"],["Français (écrit)","Histoire-géo","Anglais"]],
+  prothesiste: [["Arts plastiques ou travaux manuels","SVT","Maths"],["SVT","Physique-chimie","Maths"],["SVT","Arts plastiques","Maths"]],
+  audioprothesiste: [["Physique-chimie","SVT","Maths"],["Physique-chimie","Maths","SVT"],["Physique-chimie","Maths","SVT"]],
+  secretairemed: [["Français","SVT","Anglais"],["Français","Sciences et techniques sanitaires et sociales","Économie"],["Français","Histoire-géo","Maths"]],
+  assistantdentaire: [["SVT","Français (oral)","Anglais"],["SVT","Français","Biologie"],["SVT","Français","Anglais"]],
   avocat: [L.droit, L.droit, L.droit], infirmier: [L.paramed, L.paramed, L.paramed], electricien: [L.manuel, L.pro, L.techno],
   medecin: [L.sante, L.sante, L.sante], ingenieur: [L.sciences, L.sciences, L.techno], psychologue: [L.psy, L.psy, L.psy],
   sport: [L.sport, L.sport, L.sport], kine: [L.sante, L.sport, L.sante], commercial: [L.commerce, L.commerce, L.commerce],
