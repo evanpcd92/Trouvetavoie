@@ -455,6 +455,46 @@
   "serveur": {
    "nom": "Serveur",
    "resume": "Accueillir les clients d’un restaurant ou d’un café, prendre les commandes, servir et conseiller les plats et les boissons."
+  },
+  "vendeur": {
+   "nom": "Vendeur conseil",
+   "resume": "Accueillir et conseiller les clients d’un magasin, présenter les produits et conclure les ventes."
+  },
+  "managerrayon": {
+   "nom": "Manager de rayon",
+   "resume": "Gérer un rayon de supermarché ou de grand magasin : l’équipe, les stocks, les commandes et le chiffre d’affaires."
+  },
+  "agentvoyage": {
+   "nom": "Conseiller en voyages",
+   "resume": "Organiser les voyages des clients : choisir les destinations, réserver vols, hôtels et activités, et conseiller sur place ou en ligne."
+  },
+  "agentescale": {
+   "nom": "Agent d’escale",
+   "resume": "Accueillir les passagers à l’aéroport : enregistrement, embarquement, bagages, et aide en cas de retard ou d’annulation."
+  },
+  "conducteurtrain": {
+   "nom": "Conducteur de train",
+   "resume": "Conduire des trains de voyageurs ou de marchandises en respectant la sécurité et les horaires."
+  },
+  "routier": {
+   "nom": "Conducteur routier",
+   "resume": "Conduire des poids lourds pour transporter des marchandises partout en France ou en Europe."
+  },
+  "marin": {
+   "nom": "Officier de la marine marchande",
+   "resume": "Naviguer sur des navires de commerce (porte-conteneurs, ferries, pétroliers) pour diriger la navigation ou les machines."
+  },
+  "prepaphys": {
+   "nom": "Préparateur physique",
+   "resume": "Entraîner les sportifs pour qu’ils soient au top physiquement : force, endurance, vitesse et prévention des blessures."
+  },
+  "moniteurski": {
+   "nom": "Moniteur de ski",
+   "resume": "Apprendre à skier aux enfants et aux adultes, du débutant au champion, et les accompagner en toute sécurité sur les pistes."
+  },
+  "libraire": {
+   "nom": "Libraire",
+   "resume": "Choisir les livres, conseiller les lecteurs et faire vivre une librairie avec des rencontres et des animations."
   }
  },
  "EXTRA": {
@@ -1631,6 +1671,106 @@
      "Mémoire"
     ]
    }
+  },
+  "vendeur": {
+   "m": {
+    "quotidien": "Accueillir les clients, écouter ce qu’ils cherchent, présenter les produits, conseiller, encaisser, mettre en rayon et soigner la vitrine, avec parfois des objectifs de vente.",
+    "qualites": [
+     "Sens du contact",
+     "Capacité à convaincre",
+     "Dynamisme"
+    ]
+   }
+  },
+  "managerrayon": {
+   "m": {
+    "quotidien": "Organiser le planning de l’équipe, passer les commandes, vérifier les livraisons, mettre en avant les promotions, suivre les ventes et les marges de ton rayon, et résoudre les problèmes des clients.",
+    "qualites": [
+     "Leadership",
+     "Organisation",
+     "Réactivité"
+    ]
+   }
+  },
+  "agentvoyage": {
+   "m": {
+    "quotidien": "Accueillir les clients, comprendre leurs envies et leur budget, construire et réserver leur voyage, gérer les changements et les imprévus (vols annulés), suivre les promotions et les nouvelles destinations.",
+    "qualites": [
+     "Sens du contact",
+     "Langues étrangères",
+     "Organisation"
+    ]
+   }
+  },
+  "agentescale": {
+   "m": {
+    "quotidien": "Enregistrer les passagers et leurs bagages, vérifier les papiers, gérer l’embarquement, annoncer les retards, aider les passagers à mobilité réduite et trouver des solutions quand un vol est annulé.",
+    "qualites": [
+     "Anglais",
+     "Calme",
+     "Sens du service"
+    ]
+   }
+  },
+  "conducteurtrain": {
+   "m": {
+    "quotidien": "Vérifier la machine avant le départ, conduire en respectant la signalisation et les horaires, rester concentré pendant des heures, réagir en cas d’incident et faire des annonces aux voyageurs.",
+    "qualites": [
+     "Concentration",
+     "Sens des responsabilités",
+     "Calme"
+    ]
+   }
+  },
+  "routier": {
+   "m": {
+    "quotidien": "Vérifier son camion, charger ou surveiller le chargement, conduire en respectant les temps de repos, livrer les clients, remplir les documents, et parfois dormir dans la cabine pendant les longs trajets.",
+    "qualites": [
+     "Autonomie",
+     "Vigilance",
+     "Sens des responsabilités"
+    ]
+   }
+  },
+  "marin": {
+   "m": {
+    "quotidien": "Assurer les quarts de navigation sur la passerelle, surveiller les instruments, gérer la cargaison et la sécurité, ou faire tourner les machines, pendant des embarquements de plusieurs semaines suivis de longs congés.",
+    "qualites": [
+     "Sens des responsabilités",
+     "Esprit d’équipe",
+     "Goût de l’aventure"
+    ]
+   }
+  },
+  "prepaphys": {
+   "m": {
+    "quotidien": "Faire passer des tests physiques, construire les programmes d’entraînement, encadrer les séances (muscu, sprint, cardio), suivre les données (GPS, fréquence cardiaque) et travailler avec le coach et le kiné.",
+    "qualites": [
+     "Passion du sport",
+     "Rigueur scientifique",
+     "Pédagogie"
+    ]
+   }
+  },
+  "moniteurski": {
+   "m": {
+    "quotidien": "Donner des cours collectifs ou particuliers, adapter les exercices au niveau de chacun, faire passer les étoiles aux enfants, assurer la sécurité sur les pistes, par tous les temps et pendant les vacances scolaires.",
+    "qualites": [
+     "Excellent niveau de ski",
+     "Pédagogie",
+     "Sens de la sécurité"
+    ]
+   }
+  },
+  "libraire": {
+   "m": {
+    "quotidien": "Recevoir et ranger les livres, choisir ce qu’on met en avant, conseiller les clients, commander les titres demandés, organiser des dédicaces et des clubs de lecture, gérer les stocks et la caisse.",
+    "qualites": [
+     "Passion de la lecture",
+     "Sens du conseil",
+     "Organisation"
+    ]
+   }
   }
  },
  "SALAIRES": {
@@ -2769,6 +2909,76 @@
    [
     "À partir de 1 897 € brut/mois",
     "Serveur débutant, hors pourboires, repas et heures supplémentaires.",
+    "Onisep"
+   ]
+  ],
+  "vendeur": [
+   [
+    "À partir de 1 867 € brut/mois",
+    "Vendeur débutant, plus des primes sur les ventes.",
+    "Onisep"
+   ]
+  ],
+  "managerrayon": [
+   [
+    "À partir de 2 416 € brut/mois",
+    "Chef de rayon débutant (entre 2 416 et 2 666 € selon l’entreprise).",
+    "Onisep"
+   ]
+  ],
+  "agentvoyage": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Conseiller en voyages débutant (jusqu’à 2 167 € en fin de carrière selon Onisep).",
+    "Onisep"
+   ]
+  ],
+  "agentescale": [
+   [
+    "À partir de 2 000 € brut/mois",
+    "Agent d’escale débutant, plus des primes d’horaires décalés.",
+    "Onisep"
+   ]
+  ],
+  "conducteurtrain": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Conducteur débutant, jusqu’à 2 800 € avec l’expérience, plus des primes.",
+    "Onisep"
+   ]
+  ],
+  "routier": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Conducteur routier débutant, hors frais de déplacement.",
+    "Onisep"
+   ]
+  ],
+  "marin": [
+   [
+    "À partir de 2 800 € brut/mois",
+    "Lieutenant débutant, jusqu’à 4 500 € pour un commandant.",
+    "Onisep"
+   ]
+  ],
+  "prepaphys": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Référence : éducateur sportif débutant ; très variable selon le club.",
+    "Onisep"
+   ]
+  ],
+  "moniteurski": [
+   [
+    "À partir de 2 250 € brut/mois pendant la saison",
+    "La saison dure 2 à 5 mois : la plupart ont un autre métier le reste de l’année.",
+    "Onisep"
+   ]
+  ],
+  "libraire": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Libraire débutant, variable selon le lieu et le statut.",
     "Onisep"
    ]
   ]

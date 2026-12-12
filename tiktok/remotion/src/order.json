@@ -114,6 +114,16 @@
   "assistantdir",
   "assurance",
   "receptionniste",
-  "serveur"
+  "serveur",
+  "vendeur",
+  "managerrayon",
+  "agentvoyage",
+  "agentescale",
+  "conducteurtrain",
+  "routier",
+  "marin",
+  "prepaphys",
+  "moniteurski",
+  "libraire"
  ]
 }
