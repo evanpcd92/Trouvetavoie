@@ -1,7 +1,7 @@
 // Pubs Facebook (1080×1350) : une pour les lycéens (tutoiement), une pour les parents (vouvoiement).
 // Texte lu par la voix (écrit pour être prononcé) + sous-titres affichés (plus courts).
 // Chiffres réels uniquement : 84 métiers (compteur du site), prix des offres (OFFERS / checkout.js).
-export type Cible = "eleves" | "parents";
+export type Cible = "eleves" | "parents" | "tiktok";
 
 export const PUB: Record<Cible, { lu: string[]; ecrit: string[]; hl: string[] }> = {
   eleves: {
@@ -41,5 +41,24 @@ export const PUB: Record<Cible, { lu: string[]; ecrit: string[]; hl: string[] }>
       "Faites le quiz ensemble ce soir.",
     ],
     hl: ["Parcoursup", "18", "janvier.", "demander", "perd", "vite.", "gratuit", "84", "plan", "personnalisé.", "1", "€.", "fois.", "ensemble", "soir."],
+  },
+  tiktok: {
+    lu: [
+      "Tu ne sais pas quoi faire après le bac ? Ce compte est fait pour toi.",
+      "Je te présente trouve ta voie : le site qui t’aide à choisir ton métier, et à savoir comment y arriver.",
+      "Commence par le quiz : cinq minutes, gratuit, et il te propose des métiers qui te ressemblent.",
+      "Pour chacun des quatre-vingt-quatre métiers : le salaire, les études, les matières, et tous les chemins possibles.",
+      "Et quand tu as choisi, ton plan Parcoursup perso : tes vœux, ton calendrier, et ton projet motivé déjà commencé. Dès un euro.",
+      "Et ici, chaque jour, un nouveau métier expliqué. Abonne-toi, et fais le quiz : le lien est dans ma bio.",
+    ],
+    ecrit: [
+      "Tu sais pas quoi faire après le bac ?",
+      "Voici trouvetavoie.",
+      "Le quiz : 5 min, gratuit.",
+      "84 métiers expliqués.",
+      "Ton plan Parcoursup perso.",
+      "Un métier par jour, ici.",
+    ],
+    hl: ["bac", "trouvetavoie.", "5", "gratuit.", "84", "plan", "perso.", "jour,", "ici."],
   },
 };

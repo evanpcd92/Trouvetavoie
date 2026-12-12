@@ -14,7 +14,7 @@ import { Cible, PUB } from "./pub-texte";
 export type PubVoice = { key: string; segs: Record<string, { dur: number; env: number[] }> };
 export type PubProps = { cible: Cible; voice?: PubVoice | null };
 
-const FPS = 30, T = 12, LEAD = 8;
+export const FPS = 30, T = 12, LEAD = 8;
 const TAIL = [22, 18, 22, 24, 30, 75];
 
 export function pubTimeline(cible: Cible, v?: PubVoice | null) {
@@ -29,7 +29,7 @@ export function pubTimeline(cible: Cible, v?: PubVoice | null) {
 
 type SP = { cible: Cible; v: PubVoice | null; len: number; i: number };
 
-const mouth = (v: PubVoice | null, i: number, f: number) => {
+export const mouth = (v: PubVoice | null, i: number, f: number) => {
   const e = v?.segs[`p${i}`]?.env;
   const k = f - LEAD;
   if (!e) return k >= 0 && k < 60 ? 0.5 + 0.5 * Math.abs(Math.sin(k * 0.9)) : 0;
@@ -39,9 +39,9 @@ const mouth = (v: PubVoice | null, i: number, f: number) => {
 // ---------- téléphone ----------
 const SCREEN_W = 470;
 const K = SCREEN_W / 1170; // échelle des captures (1170 px de large)
-type Shot = { img: string; y: number; at: number }; // à la fraction `at` de la scène, montrer `img` à la hauteur `y` (px de la capture)
+export type Shot = { img: string; y: number; at: number }; // à la fraction `at` de la scène, montrer `img` à la hauteur `y` (px de la capture)
 
-const Phone: React.FC<{ shots: Shot[]; len: number; x: number; y: number; tilt?: number; delay?: number }> = ({ shots, len, x, y, tilt = -4, delay = 0 }) => {
+export const Phone: React.FC<{ shots: Shot[]; len: number; x: number; y: number; tilt?: number; delay?: number; scale?: number }> = ({ shots, len, x, y, tilt = -4, delay = 0, scale = 1 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const inP = spring({ frame: frame - delay, fps, config: { damping: 14, mass: 0.9 } });
@@ -63,7 +63,7 @@ const Phone: React.FC<{ shots: Shot[]; len: number; x: number; y: number; tilt?:
   const float = Math.sin(frame / 22) * 8;
   const H = 1060;
   return (
-    <div style={{ position: "absolute", left: x, top: y + (1 - inP) * 700 + float, width: SCREEN_W + 28, height: H, transform: `rotate(${tilt + (1 - inP) * 8}deg)`, transformOrigin: "50% 100%" }}>
+    <div style={{ position: "absolute", left: x, top: y + (1 - inP) * 700 + float, width: SCREEN_W + 28, height: H, transform: `rotate(${tilt + (1 - inP) * 8}deg) scale(${scale})`, transformOrigin: scale === 1 ? "50% 100%" : "50% 0%" }}>
       <div style={{ position: "absolute", inset: 0, borderRadius: 64, background: "#0B0F1F", boxShadow: "0 40px 90px rgba(0,0,0,0.55), inset 0 0 0 3px #3A4266" }} />
       <div style={{ position: "absolute", left: 14, top: 14, width: SCREEN_W, height: H - 28, borderRadius: 52, overflow: "hidden", background: "#fff" }}>
         {prev ? (
@@ -78,7 +78,7 @@ const Phone: React.FC<{ shots: Shot[]; len: number; x: number; y: number; tilt?:
 };
 
 /** étiquette qui surgit à côté du téléphone */
-const Chip: React.FC<{ at: number; len: number; color: string; dark?: boolean; icon?: string; children: React.ReactNode; size?: number }> = ({ at, len, color, dark, icon, children, size = 44 }) => {
+export const Chip: React.FC<{ at: number; len: number; color: string; dark?: boolean; icon?: string; children: React.ReactNode; size?: number }> = ({ at, len, color, dark, icon, children, size = 44 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = spring({ frame: frame - (LEAD + Math.round(len * at)), fps, config: { damping: 11, mass: 0.6 } });
@@ -174,7 +174,7 @@ const S1P: React.FC<SP> = (p) => {
   );
 };
 
-const Count: React.FC<{ to: number; at: number }> = ({ to, at }) => {
+export const Count: React.FC<{ to: number; at: number }> = ({ to, at }) => {
   const frame = useCurrentFrame();
   const k = interpolate(frame, [at, at + 30], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return <>{Math.round(to * (1 - Math.pow(1 - k, 3)))}</>;
