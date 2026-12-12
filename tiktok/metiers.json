@@ -535,6 +535,42 @@
   "archeologue": {
    "nom": "Archéologue",
    "resume": "Fouiller le sol pour retrouver les traces du passé et les étudier pour comprendre comment vivaient les hommes autrefois."
+  },
+  "meteorologue": {
+   "nom": "Météorologue",
+   "resume": "Observer l’atmosphère, analyser les données et prévoir le temps, les tempêtes et l’évolution du climat."
+  },
+  "chercheur": {
+   "nom": "Chercheur en biologie",
+   "resume": "Faire des expériences en laboratoire pour découvrir comment fonctionne le vivant et trouver de nouveaux traitements."
+  },
+  "actuaire": {
+   "nom": "Actuaire",
+   "resume": "Calculer les risques avec les maths et les statistiques pour fixer les prix des assurances et des retraites."
+  },
+  "analystefin": {
+   "nom": "Analyste financier",
+   "resume": "Étudier les entreprises et les marchés pour conseiller où investir l’argent des banques, des fonds et des clients."
+  },
+  "bijoutier": {
+   "nom": "Bijoutier-joaillier",
+   "resume": "Créer et fabriquer à la main des bijoux en or, en argent et en pierres précieuses, ou les réparer."
+  },
+  "boucher": {
+   "nom": "Boucher",
+   "resume": "Découper, préparer et vendre la viande, conseiller les clients et préparer des plats, en boutique ou en grande surface."
+  },
+  "insertion": {
+   "nom": "Conseiller en insertion professionnelle",
+   "resume": "Aider les jeunes et les adultes à trouver une formation ou un emploi, et à lever leurs difficultés (logement, mobilité)."
+  },
+  "peintrebat": {
+   "nom": "Peintre en bâtiment",
+   "resume": "Préparer et peindre les murs, poser les revêtements et donner leur finition aux maisons et aux bâtiments."
+  },
+  "electronicien": {
+   "nom": "Technicien en électronique",
+   "resume": "Concevoir, tester et réparer les cartes électroniques qu’on trouve dans les téléphones, les voitures, les avions ou les objets connectés."
   }
  },
  "EXTRA": {
@@ -1911,6 +1947,96 @@
      "Rigueur"
     ]
    }
+  },
+  "meteorologue": {
+   "m": {
+    "quotidien": "Analyser les images satellites et les modèles numériques, rédiger les prévisions et les bulletins d’alerte (vigilance orange, rouge), conseiller les pilotes ou les collectivités, et étudier le changement climatique.",
+    "qualites": [
+     "Goût des sciences",
+     "Rigueur",
+     "Réactivité"
+    ]
+   }
+  },
+  "chercheur": {
+   "m": {
+    "quotidien": "Imaginer des expériences, manipuler en laboratoire (cellules, ADN, microscopes), analyser les résultats, lire les travaux des autres équipes, écrire des articles scientifiques, présenter ses découvertes et chercher des financements.",
+    "qualites": [
+     "Curiosité",
+     "Persévérance",
+     "Rigueur"
+    ]
+   }
+  },
+  "actuaire": {
+   "m": {
+    "quotidien": "Analyser de grandes bases de données, construire des modèles statistiques, calculer le prix des contrats d’assurance, vérifier que l’entreprise a assez d’argent pour payer ses clients, et présenter ses résultats à la direction.",
+    "qualites": [
+     "Excellent niveau en maths",
+     "Esprit d’analyse",
+     "Rigueur"
+    ]
+   }
+  },
+  "analystefin": {
+   "m": {
+    "quotidien": "Lire les comptes des entreprises, suivre l’actualité économique, construire des modèles sur Excel, rédiger des notes de recommandation (acheter, vendre), et intégrer de plus en plus les critères environnementaux et sociaux (ESG).",
+    "qualites": [
+     "Esprit d’analyse",
+     "Aisance avec les chiffres",
+     "Anglais"
+    ]
+   }
+  },
+  "bijoutier": {
+   "m": {
+    "quotidien": "Dessiner ou lire un modèle, fondre et façonner le métal, souder, sertir les pierres, polir, réparer les bijoux des clients et parfois les vendre en boutique.",
+    "qualites": [
+     "Minutie",
+     "Sens artistique",
+     "Patience"
+    ]
+   }
+  },
+  "boucher": {
+   "m": {
+    "quotidien": "Recevoir les carcasses, découper et désosser la viande, préparer les morceaux et les plats (rôtis, brochettes, farces), conseiller les clients sur la cuisson, et respecter des règles d’hygiène strictes.",
+    "qualites": [
+     "Dextérité",
+     "Sens du contact",
+     "Résistance physique"
+    ]
+   }
+  },
+  "insertion": {
+   "m": {
+    "quotidien": "Recevoir des jeunes en entretien, faire le point sur leur parcours, les aider à construire un projet, rédiger un CV, préparer un entretien, et travailler avec les entreprises, les centres de formation et les services sociaux.",
+    "qualites": [
+     "Écoute",
+     "Patience",
+     "Réseau"
+    ]
+   }
+  },
+  "peintrebat": {
+   "m": {
+    "quotidien": "Protéger les sols et les meubles, préparer les surfaces (reboucher, poncer), appliquer les sous-couches et les peintures, poser du papier peint ou des revêtements, et conseiller les clients sur les couleurs.",
+    "qualites": [
+     "Minutie",
+     "Goût des couleurs",
+     "Patience"
+    ]
+   }
+  },
+  "electronicien": {
+   "m": {
+    "quotidien": "Lire des schémas électroniques, monter et souder des composants, tester les cartes avec des appareils de mesure, chercher l’origine des pannes, programmer des microcontrôleurs et rédiger des rapports de tests.",
+    "qualites": [
+     "Précision",
+     "Logique",
+     "Curiosité technique"
+    ]
+   }
   }
  },
  "SALAIRES": {
@@ -3189,6 +3315,69 @@
    [
     "Variable selon le lieu et le statut",
     "Archéologue (bac+5) ; environ 3 000 archéologues professionnels en France, dont près de la moitié à l’Inrap.",
+    "Onisep"
+   ]
+  ],
+  "meteorologue": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Ingénieur de Météo-France débutant, hors indemnités ; l’ENM annonce 38 000 € brut/an en moyenne à l’embauche (2025).",
+    "Onisep"
+   ]
+  ],
+  "chercheur": [
+   [
+    "À partir de 2 358 € brut/mois",
+    "Chargé de recherche débutant dans un établissement public.",
+    "Onisep"
+   ]
+  ],
+  "actuaire": [
+   [
+    "À partir de 3 300 € brut/mois",
+    "Actuaire débutant salarié.",
+    "Onisep"
+   ]
+  ],
+  "analystefin": [
+   [
+    "À partir de 2 750 € brut/mois",
+    "Analyste financier et ESG débutant.",
+    "Onisep"
+   ]
+  ],
+  "bijoutier": [
+   [
+    "À partir du Smic",
+    "Bijoutier-joaillier débutant ; environ 2 500 € brut confirmé.",
+    "Onisep"
+   ]
+  ],
+  "boucher": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Boucher salarié débutant, variable selon le lieu et le statut.",
+    "Onisep"
+   ]
+  ],
+  "insertion": [
+   [
+    "À partir de 1 920 € brut/mois",
+    "Conseiller en insertion sociale et professionnelle débutant.",
+    "Onisep"
+   ]
+  ],
+  "peintrebat": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Peintre en bâtiment débutant, variable selon la région et le statut.",
+    "Onisep"
+   ]
+  ],
+  "electronicien": [
+   [
+    "À partir de 1 950 € brut/mois",
+    "Technicien intégrateur électronique débutant (entre 1 950 et 2 500 €).",
     "Onisep"
    ]
   ]
