@@ -375,6 +375,46 @@
   "documentaliste": {
    "nom": "Professeur-documentaliste",
    "resume": "Gérer le CDI d’un collège ou d’un lycée et apprendre aux élèves à chercher et vérifier l’information."
+  },
+  "traducteur": {
+   "nom": "Traducteur-interprète",
+   "resume": "Traduire des textes ou interpréter des discours d’une langue à une autre, pour des entreprises, des institutions ou des particuliers."
+  },
+  "comedien": {
+   "nom": "Comédien",
+   "resume": "Jouer des rôles au théâtre, au cinéma, à la télé ou en doublage, en donnant vie à des personnages."
+  },
+  "fleuriste": {
+   "nom": "Fleuriste",
+   "resume": "Composer des bouquets et des décorations florales, conseiller les clients et faire vivre une boutique de fleurs."
+  },
+  "toiletteur": {
+   "nom": "Toiletteur d’animaux",
+   "resume": "Laver, tondre, coiffer et prendre soin du pelage des chiens et des chats, en salon ou à domicile."
+  },
+  "educcanin": {
+   "nom": "Éducateur canin",
+   "resume": "Éduquer les chiens et conseiller leurs maîtres pour que tout se passe bien au quotidien."
+  },
+  "geometre": {
+   "nom": "Géomètre",
+   "resume": "Mesurer les terrains et les bâtiments, fixer les limites des propriétés et préparer les plans des projets de construction."
+  },
+  "chimiste": {
+   "nom": "Chimiste",
+   "resume": "Analyser et créer des molécules et des produits (médicaments, cosmétiques, matériaux) en laboratoire ou dans l’industrie."
+  },
+  "carrossier": {
+   "nom": "Carrossier",
+   "resume": "Réparer la carrosserie des voitures accidentées : redresser, remplacer les pièces et repeindre."
+  },
+  "soudeur": {
+   "nom": "Soudeur",
+   "resume": "Assembler des pièces de métal par soudure pour fabriquer des navires, des ponts, des pipelines ou des machines."
+  },
+  "macon": {
+   "nom": "Maçon",
+   "resume": "Construire les murs, les fondations et les dalles des maisons et des bâtiments."
   }
  },
  "EXTRA": {
@@ -1349,6 +1389,106 @@
      "Curiosité",
      "Organisation",
      "Pédagogie"
+    ]
+   }
+  },
+  "traducteur": {
+   "m": {
+    "quotidien": "Recevoir un document (contrat, notice, site web, sous-titres), chercher la bonne terminologie, traduire en restant fidèle au sens, relire, et parfois interpréter en direct lors de réunions.",
+    "qualites": [
+     "Maîtrise des langues",
+     "Rigueur",
+     "Curiosité"
+    ]
+   }
+  },
+  "comedien": {
+   "m": {
+    "quotidien": "Apprendre ses textes, répéter avec le metteur en scène, jouer devant un public ou une caméra, passer des castings et des auditions, et chercher de nouveaux contrats entre deux projets.",
+    "qualites": [
+     "Expression et présence",
+     "Persévérance",
+     "Mémoire"
+    ]
+   }
+  },
+  "fleuriste": {
+   "m": {
+    "quotidien": "Recevoir et préparer les fleurs, composer des bouquets, décorer des mariages et des événements, conseiller les clients, gérer la vitrine et parfois livrer.",
+    "qualites": [
+     "Sens artistique",
+     "Sens du contact",
+     "Résistance (debout, au froid)"
+    ]
+   }
+  },
+  "toiletteur": {
+   "m": {
+    "quotidien": "Accueillir l’animal et son maître, le brosser, le laver, le sécher, le tondre selon la race, couper les griffes, repérer les problèmes de peau et conseiller les propriétaires.",
+    "qualites": [
+     "Amour des animaux",
+     "Patience",
+     "Habileté manuelle"
+    ]
+   }
+  },
+  "educcanin": {
+   "m": {
+    "quotidien": "Observer le chien, donner des cours individuels ou collectifs, apprendre aux maîtres les bons gestes, corriger les comportements gênants (aboiements, agressivité) et parfois préparer des chiens à des concours.",
+    "qualites": [
+     "Patience",
+     "Pédagogie",
+     "Calme"
+    ]
+   }
+  },
+  "geometre": {
+   "m": {
+    "quotidien": "Aller sur le terrain avec des appareils de mesure (GPS, drones, scanners 3D), relever les mesures, dessiner les plans sur ordinateur, délimiter les terrains et conseiller les communes et les particuliers.",
+    "qualites": [
+     "Précision",
+     "Goût des maths",
+     "Aimer le terrain"
+    ]
+   }
+  },
+  "chimiste": {
+   "m": {
+    "quotidien": "Préparer des échantillons, faire des analyses avec des appareils, mettre au point de nouvelles formules, noter les résultats, respecter des règles de sécurité strictes et travailler en équipe.",
+    "qualites": [
+     "Rigueur",
+     "Curiosité scientifique",
+     "Sens de la sécurité"
+    ]
+   }
+  },
+  "carrossier": {
+   "m": {
+    "quotidien": "Examiner le véhicule abîmé, faire le devis, démonter les pièces, redresser la tôle, remplacer les éléments, préparer et peindre la carrosserie, puis remonter le tout.",
+    "qualites": [
+     "Habileté manuelle",
+     "Minutie",
+     "Patience"
+    ]
+   }
+  },
+  "soudeur": {
+   "m": {
+    "quotidien": "Lire les plans, préparer et ajuster les pièces, choisir le bon procédé de soudure, souder en atelier ou sur chantier, puis contrôler la qualité de l’assemblage, avec des équipements de protection.",
+    "qualites": [
+     "Précision",
+     "Concentration",
+     "Résistance physique"
+    ]
+   }
+  },
+  "macon": {
+   "m": {
+    "quotidien": "Lire les plans, préparer le béton et le mortier, monter les murs en briques ou en parpaings, couler les dalles et les fondations, poser les linteaux et travailler en équipe sur le chantier par tous les temps.",
+    "qualites": [
+     "Résistance physique",
+     "Esprit d’équipe",
+     "Précision"
     ]
    }
   }
@@ -2349,6 +2489,76 @@
    [
     "À partir de 2 181 € brut/mois",
     "Professeur-documentaliste débutant ; payé pendant le master.",
+    "Onisep"
+   ]
+  ],
+  "traducteur": [
+   [
+    "Variable selon le statut",
+    "Très souvent indépendant : les revenus dépendent du nombre de clients.",
+    "Onisep"
+   ]
+  ],
+  "comedien": [
+   [
+    "1 800 à 2 000 € brut/mois quand on travaille",
+    "Payé au cachet ou au contrat : très peu ont un salaire fixe.",
+    "Onisep"
+   ]
+  ],
+  "fleuriste": [
+   [
+    "À partir de 1 867 € brut/mois",
+    "Fleuriste débutant, variable selon le lieu et le statut.",
+    "Onisep"
+   ]
+  ],
+  "toiletteur": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Toiletteur salarié débutant, variable selon le lieu.",
+    "Onisep"
+   ]
+  ],
+  "educcanin": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Salarié (par exemple dans une association) ; en indépendant, le Smic n’est pas toujours atteint au début.",
+    "Onisep"
+   ]
+  ],
+  "geometre": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Technicien géomètre débutant.",
+    "Onisep"
+   ]
+  ],
+  "chimiste": [
+   [
+    "À partir de 1 930 € brut/mois",
+    "Technicien chimiste débutant, hors primes.",
+    "Onisep"
+   ]
+  ],
+  "carrossier": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Carrossier débutant, variable selon le lieu et le statut.",
+    "Onisep"
+   ]
+  ],
+  "soudeur": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Soudeur débutant, variable selon le lieu et le statut.",
+    "Onisep"
+   ]
+  ],
+  "macon": [
+   [
+    "À partir de 1 897 € brut/mois",
+    "Maçon débutant, variable selon la région et le statut.",
     "Onisep"
    ]
   ]
