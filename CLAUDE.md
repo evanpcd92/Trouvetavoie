@@ -49,6 +49,7 @@ Le propriétaire écrit en français, souvent en langage oral (dictée). Répond
 - Réseau nécessaire pour la voix : huggingface.co et ses serveurs de fichiers (autorisés sur l'environnement « Trouvetavoie »).
 - Rappel quotidien vers 17 h pour poster le TikTok (tâche programmée « Rappel TikTok »).
 - Une tâche programmée envoie chaque matin (7 h 39, heure de Paris) la vidéo, la miniature et la description, l'ajoute à la galerie et sur la fiche du métier.
+- Exception à la règle 1 (accord du propriétaire, 16/12/2026 : « tu n'as pas besoin de me demander de poster la vidéo sur le site, fais-le automatiquement ») : la vidéo du jour est publiée directement sur `main` (commit « Vidéo du métier : … », seulement `index.html` + `videos/<cle>.mp4|.jpg` via `tools/ajouter-video.mjs`), sans attendre « publie ».
 - TikTok : @trouvetavoie.com
 
 ## Où on en est (à mettre à jour)
