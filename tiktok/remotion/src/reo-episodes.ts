@@ -86,7 +86,7 @@ export const EPISODES: Episode[] = [
     verdictVoix: "Oui, pour entrer en première année d'une autre formation.",
     couleur: "blue",
     points: [
-      { icone: "📅", titre: "Mêmes dates que les lycéens", ecran: "Inscription et vœux du 18 janvier au 11 mars 2027.", voix: "Tu t'inscris aux mêmes dates que les lycéens, du dix-huit janvier au onze mars." },
+      { icone: "📅", titre: "Mêmes dates que les lycéens", ecran: "Inscription et vœux du 18 janvier au 11 mars 2027.", voix: "Tu t'inscris en même temps que les élèves de terminale, du dix-huit janvier au onze mars." },
       { icone: "🛟", titre: "Tu continues ta formation", ecran: "Tu restes inscrit dans ta formation actuelle pendant toute la procédure.", voix: "Pendant ce temps, tu continues ta formation actuelle." },
       { icone: "✍️", titre: "Explique ton changement", ecran: "Dans tes projets motivés : ce que tu as appris et pourquoi tu changes.", voix: "Et dans tes projets motivés, explique ce que tu as appris et pourquoi tu changes." },
     ],
