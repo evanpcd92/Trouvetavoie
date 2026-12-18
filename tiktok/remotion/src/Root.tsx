@@ -8,6 +8,8 @@ import { MiniParents, ParentsProps, ParentsVideo, parentsTimeline, PVoice } from
 import { MiniHistoire, Miniature, MiniatureProps, OgImage } from "./Miniature";
 import { MiniReorientation2, R2Props, R2Voice, Reorientation2Video, reo2Timeline } from "./Reorientation2";
 import { MiniReoQuestion, QProps, QVoice, ReoQuestionVideo, reoQTimeline, episodeDe } from "./ReoQuestion";
+import { MiniPubTikTok, PubTikTokVideo, TikTokProps } from "./PubTikTok";
+import { MiniPub, PubProps, PubVideo, PubVoice, pubTimeline } from "./Pub";
 import { MiniPresentation, PresentationVideo, PresProps, presTimeline, PVoice as PresVoice } from "./Presentation";
 
 /** charge la voix générée par scripts/make_voice.py (public/voice/voice.json) si elle correspond au métier */
@@ -172,5 +174,53 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="Miniature" component={Miniature} width={1080} height={1920} fps={FPS} durationInFrames={1} defaultProps={{ metier: "infirmier" } as MiniatureProps} />
   <Composition id="MiniHistoire" component={MiniHistoire} width={1080} height={1920} fps={FPS} durationInFrames={1} />
   <Composition id="OgImage" component={OgImage} width={1200} height={630} fps={FPS} durationInFrames={1} />
+  {(["eleves", "parents"] as const).map((cible) => (
+    <React.Fragment key={cible}>
+      <Composition
+        id={cible === "eleves" ? "PubEleves" : "PubParents"}
+        component={PubVideo}
+        width={1080}
+        height={1350}
+        fps={FPS}
+        durationInFrames={pubTimeline(cible, null).total}
+        defaultProps={{ cible, voice: null } as PubProps}
+        calculateMetadata={async ({ props }) => {
+          let voice: PubVoice | null = (props.voice as PubVoice | null) ?? null;
+          if (!voice) {
+            try {
+              const r = await fetch(staticFile(`voice-pub-${props.cible}/voice.json`));
+              if (r.ok) voice = (await r.json()) as PubVoice;
+            } catch {
+              voice = null;
+            }
+          }
+          return { durationInFrames: pubTimeline(props.cible, voice).total, props: { ...props, voice } };
+        }}
+      />
+      <Composition id={cible === "eleves" ? "MiniPubEleves" : "MiniPubParents"} component={MiniPub} width={1080} height={1350} fps={FPS} durationInFrames={1} defaultProps={{ cible }} />
+    </React.Fragment>
+  ))}
+  <Composition
+    id="PubTikTok"
+    component={PubTikTokVideo}
+    width={1080}
+    height={1920}
+    fps={FPS}
+    durationInFrames={pubTimeline("tiktok", null).total}
+    defaultProps={{ voice: null } as TikTokProps}
+    calculateMetadata={async ({ props }) => {
+      let voice: PubVoice | null = (props.voice as PubVoice | null) ?? null;
+      if (!voice) {
+        try {
+          const r = await fetch(staticFile("voice-pub-tiktok/voice.json"));
+          if (r.ok) voice = (await r.json()) as PubVoice;
+        } catch {
+          voice = null;
+        }
+      }
+      return { durationInFrames: pubTimeline("tiktok", voice).total, props: { ...props, voice } };
+    }}
+  />
+  <Composition id="MiniPubTikTok" component={MiniPubTikTok} width={1080} height={1920} fps={FPS} durationInFrames={1} />
   </>
 );
