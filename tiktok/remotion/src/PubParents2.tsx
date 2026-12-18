@@ -22,7 +22,7 @@ const S0: React.FC<SP> = (p) => {
   const q = spring({ frame: frame - (LEAD + Math.round(p.len * 0.62)), fps, config: { damping: 7, mass: 0.8 } });
   const shake = Math.sin(frame / 3) * 3 * Math.min(1, q);
   return (
-    <Frame {...p} accent={C.pink} accent2={C.blue} pose="think" mascot={470}>
+    <Frame {...p} accent={C.pink} accent2={C.blue} pose="think" mascot={470} perK={0.12}>
       <div style={{ position: "absolute", left: 64, top: 32, background: C.gold, color: C.navy, fontFamily: TITLE, fontWeight: 800, fontSize: 30, letterSpacing: 2, padding: "6px 24px", borderRadius: 999 }}>PARENTS DE LYCÉENS</div>
       <div style={{ position: "absolute", left: 64, top: 430, width: 600, transform: `scale(${0.6 + 0.4 * cal}) rotate(${(1 - cal) * -10 - 3}deg)`, transformOrigin: "left top", background: C.white, borderRadius: 34, overflow: "hidden", boxShadow: "0 26px 70px rgba(0,0,0,0.45)" }}>
         <div style={{ background: C.pink, color: C.white, fontFamily: TITLE, fontWeight: 800, fontSize: 36, padding: "16px 32px" }}>Parcoursup 2027</div>
@@ -45,7 +45,7 @@ const S1: React.FC<SP> = (p) => {
   const pos = [[64, 360], [430, 330], [740, 430], [64, 520], [420, 620], [64, 760], [120, 920]];
   const fog = interpolate(frame, [LEAD + p.len * 0.6, LEAD + p.len * 0.95], [0, 0.6], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <Frame {...p} accent={C.blue} accent2={C.pink} pose="think" mascot={380}>
+    <Frame {...p} perK={0.3} accent={C.blue} accent2={C.pink} pose="think" mascot={380}>
       {qs.map((t, k) => {
         const s = spring({ frame: frame - (LEAD + 3 + k * 5), fps, config: { damping: 9, mass: 0.6 } });
         const dx = Math.sin(frame / 14 + k) * 14, dy = Math.cos(frame / 17 + k * 2) * 12;
@@ -60,7 +60,7 @@ const S1: React.FC<SP> = (p) => {
 
 // 2. Le quiz (vraies captures, version gratuite)
 const S2: React.FC<SP> = (p) => (
-  <Frame {...p} accent={C.mint} accent2={C.blue}>
+  <Frame {...p} perK={0.3} accent={C.mint} accent2={C.blue}>
     <Phone shots={[{ img: "p2_quiz", y: 0, at: 0 }, { img: "p2_quiz2", y: 0, at: 0.55 }]} len={p.len} x={540} y={300} delay={0} tilt={3} />
     <div style={{ position: "absolute", left: 64, top: 420, display: "flex", flexDirection: "column", gap: 26 }}>
       <Chip at={0.42} len={p.len} color={C.gold} dark icon="_jour">5 minutes</Chip>
@@ -76,7 +76,7 @@ const S3: React.FC<SP> = (p) => {
   const { fps } = useVideoConfig();
   const n = spring({ frame: frame - (LEAD + Math.round(p.len * 0.2)), fps, config: { damping: 8, mass: 0.7 } });
   return (
-    <Frame {...p} accent={C.gold} accent2={C.pink}>
+    <Frame {...p} perK={0.3} accent={C.gold} accent2={C.pink}>
       <Phone shots={[{ img: "p2_resultats", y: 0, at: 0 }, { img: "p2_resultats", y: 1150, at: 0.75 }]} len={p.len} x={540} y={300} delay={0} tilt={-3} />
       <div style={{ position: "absolute", left: 64, top: 400, fontFamily: TITLE, color: C.white, transform: `scale(${n})`, transformOrigin: "left center" }}>
         <div style={{ fontSize: 230, fontWeight: 800, lineHeight: 0.9, color: C.gold }}>3</div>
@@ -96,7 +96,7 @@ const S4: React.FC<SP> = (p) => {
   const k = interpolate(frame, [LEAD + p.len * 0.12, LEAD + p.len * 0.12 + 30], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const plus = useIn(LEAD + Math.round(p.len * 0.12) + 26, 10);
   return (
-    <Frame {...p} accent={C.blue} accent2={C.gold}>
+    <Frame {...p} perK={0.3} accent={C.blue} accent2={C.gold}>
       <Phone shots={[{ img: "p2_metiers", y: 0, at: 0 }, { img: "p2_fiche", y: 0, at: 0.4 }, { img: "p2_fiche", y: 1250, at: 0.72 }]} len={p.len} x={540} y={300} delay={0} tilt={3} />
       <div style={{ position: "absolute", left: 64, top: 380, fontFamily: TITLE, color: C.white, opacity: Math.min(1, k * 3) }}>
         <div style={{ fontSize: 34, fontWeight: 700, color: "#D7DCEB" }}>plus de</div>
@@ -125,7 +125,7 @@ const S5: React.FC<SP> = (p) => {
   const btn = useIn(LEAD + 4, 12);
   const pulse = 1 + Math.sin(frame / 5) * 0.035;
   return (
-    <Frame {...p} accent={C.gold} accent2={C.blue} textW={560}>
+    <Frame {...p} perK={0.3} accent={C.gold} accent2={C.blue} textW={560}>
       <Phone shots={[{ img: "p2_accueil", y: 0, at: 0 }]} len={p.len} x={560} y={260} tilt={4} />
       <div style={{ position: "absolute", left: 64, top: 470, display: "flex", flexDirection: "column", gap: 28, alignItems: "flex-start" }}>
         <div style={{ background: C.mint, color: C.navy, fontFamily: TITLE, fontWeight: 800, fontSize: 40, padding: "16px 30px", borderRadius: 999, transform: `scale(${btn})`, transformOrigin: "left center" }}>Quiz gratuit · 5 min</div>

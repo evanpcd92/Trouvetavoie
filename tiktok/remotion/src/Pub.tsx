@@ -91,7 +91,7 @@ export const Chip: React.FC<{ at: number; len: number; color: string; dark?: boo
 };
 
 /** squelette commun : fond, sous-titre en haut, contenu, logo */
-export const Frame: React.FC<SP & { accent: string; accent2: string; pose?: Pose; mascot?: number; children?: React.ReactNode; textW?: number }> = ({ cible, v, len, i, accent, accent2, pose, mascot = 400, children, textW = 952 }) => {
+export const Frame: React.FC<SP & { accent: string; accent2: string; pose?: Pose; mascot?: number; children?: React.ReactNode; textW?: number; perK?: number }> = ({ cible, v, len, i, accent, accent2, pose, mascot = 400, children, textW = 952, perK = 0.5 }) => {
   const frame = useCurrentFrame();
   const P = PUB[cible];
   const words = P.ecrit[i].split(" ").length;
@@ -102,7 +102,7 @@ export const Frame: React.FC<SP & { accent: string; accent2: string; pose?: Pose
       <Floaters color={accent} />
       {children}
       <div style={{ position: "absolute", left: 64, top: 96, width: textW }}>
-        <Words text={P.ecrit[i]} delay={LEAD} per={Math.max(2, (len * 0.5) / words)} style={{ fontFamily: TITLE, fontWeight: 800, fontSize: 68, lineHeight: 1.1, color: C.white, textShadow: "0 6px 24px rgba(0,0,0,0.45)" }} highlight={P.hl} />
+        <Words text={P.ecrit[i]} delay={LEAD} per={Math.max(2, (len * perK) / words)} style={{ fontFamily: TITLE, fontWeight: 800, fontSize: 68, lineHeight: 1.1, color: C.white, textShadow: "0 6px 24px rgba(0,0,0,0.45)" }} highlight={P.hl} />
       </div>
       {pose ? (
         <div style={{ position: "absolute", right: 24, top: 1350 - mascot - 10, transform: `translateY(${(1 - m) * 450}px)` }}>
