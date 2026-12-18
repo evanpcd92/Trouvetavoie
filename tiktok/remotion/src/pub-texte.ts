@@ -65,8 +65,8 @@ export const PUB: Record<Cible, { lu: string[]; ecrit: string[]; hl: string[] }>
   // « plus de 140 métiers » (143 sur le site), aucun prix, aucun genre pour l'enfant.
   parents2: {
     lu: [
-      "Parents : les vœux Parcoursup ouvrent le dix-huit janvier. Et votre enfant ne sait toujours pas quoi faire après le bac ?",
-      "Licence, BTS, BUT, écoles privées… Entre les coûts et les chances d’admission, on s’y perd vite.",
+      "Chers parents, les vœux Parcoursup ouvrent le dix-huit janvier. Et votre enfant ne sait toujours pas quoi faire après le bac ?",
+      "La fac, les écoles, l’apprentissage, le public, le privé… Entre les coûts et les chances d’admission, on s’y perd vite.",
       "Sur trouve ta voie, commencez par le quiz d’orientation : cinq minutes, gratuit, et sans inscription.",
       "À la fin, les trois métiers qui lui ressemblent le plus, avec le salaire de début.",
       "Et plus de cent quarante métiers expliqués simplement : le quotidien, le salaire, et les études pour y arriver.",
@@ -74,7 +74,7 @@ export const PUB: Record<Cible, { lu: string[]; ecrit: string[]; hl: string[] }>
     ],
     ecrit: [
       "Vœux Parcoursup le 18 janvier. Votre enfant ne sait pas quoi faire ?",
-      "Licence, BTS, BUT, privé… on s’y perd vite.",
+      "La fac, les écoles, le privé… on s’y perd vite.",
       "Le quiz d’orientation : 5 min, gratuit.",
       "Les 3 métiers qui lui ressemblent.",
       "Plus de 140 métiers expliqués.",
