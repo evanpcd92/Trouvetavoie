@@ -91,7 +91,7 @@ export const Chip: React.FC<{ at: number; len: number; color: string; dark?: boo
 };
 
 /** squelette commun : fond, sous-titre en haut, contenu, logo */
-const Frame: React.FC<SP & { accent: string; accent2: string; pose?: Pose; mascot?: number; children?: React.ReactNode; textW?: number }> = ({ cible, v, len, i, accent, accent2, pose, mascot = 400, children, textW = 952 }) => {
+export const Frame: React.FC<SP & { accent: string; accent2: string; pose?: Pose; mascot?: number; children?: React.ReactNode; textW?: number }> = ({ cible, v, len, i, accent, accent2, pose, mascot = 400, children, textW = 952 }) => {
   const frame = useCurrentFrame();
   const P = PUB[cible];
   const words = P.ecrit[i].split(" ").length;

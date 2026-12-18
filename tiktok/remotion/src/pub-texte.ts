@@ -1,7 +1,7 @@
 // Pubs Facebook (1080×1350) : une pour les lycéens (tutoiement), une pour les parents (vouvoiement).
 // Texte lu par la voix (écrit pour être prononcé) + sous-titres affichés (plus courts).
 // Chiffres réels uniquement : 84 métiers (compteur du site), prix des offres (OFFERS / checkout.js).
-export type Cible = "eleves" | "parents" | "tiktok";
+export type Cible = "eleves" | "parents" | "tiktok" | "parents2";
 
 export const PUB: Record<Cible, { lu: string[]; ecrit: string[]; hl: string[] }> = {
   eleves: {
@@ -60,5 +60,26 @@ export const PUB: Record<Cible, { lu: string[]; ecrit: string[]; hl: string[] }>
       "Un métier par jour, ici.",
     ],
     hl: ["bac", "trouvetavoie.", "5", "gratuit.", "84", "plan", "perso.", "jour,", "ici."],
+  },
+  // Pub parents v2 (18/12/2026), faite pour la pub payante Facebook : seulement ce qui est gratuit et réel (quiz, fiches),
+  // « plus de 140 métiers » (143 sur le site), aucun prix, aucun genre pour l'enfant.
+  parents2: {
+    lu: [
+      "Parents : les vœux Parcoursup ouvrent le dix-huit janvier. Et votre enfant ne sait toujours pas quoi faire après le bac ?",
+      "Licence, BTS, BUT, écoles privées… Entre les coûts et les chances d’admission, on s’y perd vite.",
+      "Sur trouve ta voie, commencez par le quiz d’orientation : cinq minutes, gratuit, et sans inscription.",
+      "À la fin, les trois métiers qui lui ressemblent le plus, avec le salaire de début.",
+      "Et plus de cent quarante métiers expliqués simplement : le quotidien, le salaire, et les études pour y arriver.",
+      "Faites le quiz ensemble ce soir. C’est gratuit, sur trouve ta voie point pages point dev.",
+    ],
+    ecrit: [
+      "Vœux Parcoursup le 18 janvier. Votre enfant ne sait pas quoi faire ?",
+      "Licence, BTS, BUT, privé… on s’y perd vite.",
+      "Le quiz d’orientation : 5 min, gratuit.",
+      "Les 3 métiers qui lui ressemblent.",
+      "Plus de 140 métiers expliqués.",
+      "Faites le quiz ensemble ce soir.",
+    ],
+    hl: ["Parcoursup", "18", "janvier.", "faire", "perd", "vite.", "quiz", "5", "min,", "gratuit.", "3", "ressemblent.", "140", "expliqués.", "ensemble", "soir."],
   },
 };

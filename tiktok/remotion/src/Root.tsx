@@ -10,6 +10,7 @@ import { MiniReorientation2, R2Props, R2Voice, Reorientation2Video, reo2Timeline
 import { MiniReoQuestion, QProps, QVoice, ReoQuestionVideo, reoQTimeline, episodeDe } from "./ReoQuestion";
 import { MiniPubTikTok, PubTikTokVideo, TikTokProps } from "./PubTikTok";
 import { MiniPub, PubProps, PubVideo, PubVoice, pubTimeline } from "./Pub";
+import { MiniPubParents2, PubParents2Props, PubParents2Video } from "./PubParents2";
 import { MiniPresentation, PresentationVideo, PresProps, presTimeline, PVoice as PresVoice } from "./Presentation";
 
 /** charge la voix générée par scripts/make_voice.py (public/voice/voice.json) si elle correspond au métier */
@@ -221,6 +222,28 @@ export const RemotionRoot: React.FC = () => (
       return { durationInFrames: pubTimeline("tiktok", voice).total, props: { ...props, voice } };
     }}
   />
+  <Composition
+    id="PubParents2"
+    component={PubParents2Video}
+    width={1080}
+    height={1350}
+    fps={FPS}
+    durationInFrames={pubTimeline("parents2", null).total}
+    defaultProps={{ voice: null } as PubParents2Props}
+    calculateMetadata={async ({ props }) => {
+      let voice: PubVoice | null = (props.voice as PubVoice | null) ?? null;
+      if (!voice) {
+        try {
+          const r = await fetch(staticFile("voice-pub-parents2/voice.json"));
+          if (r.ok) voice = (await r.json()) as PubVoice;
+        } catch {
+          voice = null;
+        }
+      }
+      return { durationInFrames: pubTimeline("parents2", voice).total, props: { ...props, voice } };
+    }}
+  />
+  <Composition id="MiniPubParents2" component={MiniPubParents2} width={1080} height={1350} fps={FPS} durationInFrames={1} />
   <Composition id="MiniPubTikTok" component={MiniPubTikTok} width={1080} height={1920} fps={FPS} durationInFrames={1} />
   </>
 );
