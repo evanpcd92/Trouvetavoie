@@ -42,6 +42,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdro
 .logo span{color:var(--gold-d)}
 nav.main{display:flex;gap:4px;align-items:center}
 nav.main a{text-decoration:none;color:var(--ink2);font-weight:500;font-size:15px;padding:9px 14px;border-radius:10px}
+@media (min-width:861px){nav.main a.nav-tao{display:none}}
 nav.main a:hover,nav.main a.on{background:var(--bg);color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;text-decoration:none;font-weight:600;border-radius:12px;height:46px;padding:0 20px;font-size:15px;transition:transform .15s,box-shadow .15s,background .15s}
 .btn:hover{transform:translateY(-1px)}
@@ -375,6 +376,39 @@ details.exd{margin-top:18px}details.exd summary{cursor:pointer;font-weight:600;c
 .mcard b{display:block;font-size:16px;margin-bottom:4px}
 .mcard small{display:block;color:var(--mute);font-size:13.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .mempty{margin-top:24px;color:var(--mute)}
+/* ===== Conseiller IA « Tao » ===== */
+.tao{max-width:760px;margin:0 auto}
+.tao-hd{display:flex;align-items:flex-end;gap:14px;margin-bottom:18px}
+.tao-hd h1{font-size:34px;margin:0 0 6px}
+.tao-hd p{margin:0;color:var(--ink2)}
+.tao-box{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px rgba(14,22,48,.07);overflow:hidden}
+.tao-log{padding:18px;display:flex;flex-direction:column;gap:12px;min-height:300px;max-height:min(62vh,620px);overflow-y:auto;background:var(--bg)}
+.tao-m{max-width:86%;padding:11px 15px;border-radius:18px;font-size:15.5px;line-height:1.5;overflow-wrap:anywhere}
+.tao-m p{margin:0 0 8px}.tao-m p:last-child{margin:0}.tao-m ul{margin:4px 0 8px;padding-left:20px}.tao-m li{margin:2px 0}
+.tao-m a{color:var(--blue);font-weight:600}
+.tao-u{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:6px;white-space:pre-wrap}
+.tao-a{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px;display:flex;gap:10px}
+.tao-a .tao-av{flex:none;width:34px;height:34px;border-radius:50%;background:#FFF4D1;overflow:hidden;margin-top:-2px}
+.tao-a .tao-av svg{width:34px;height:34px}
+.tao-dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mute);margin-right:4px;animation:taoDot 1s infinite}
+.tao-dots span:nth-child(2){animation-delay:.15s}.tao-dots span:nth-child(3){animation-delay:.3s}
+@keyframes taoDot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.tao-sug{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 0}
+.tao-sug button{font:600 13.5px Inter,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 13px;cursor:pointer}
+.tao-sug button:hover{border-color:var(--ink2)}
+.tao-f{display:flex;gap:10px;padding:14px 18px 16px;align-items:flex-end}
+.tao-f textarea{flex:1;resize:none;font:15.5px Inter,sans-serif;border:1px solid var(--line);border-radius:14px;padding:11px 14px;min-height:46px;max-height:140px;color:var(--ink);background:#fff}
+.tao-f textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.tao-f button{flex:none;height:46px;padding:0 18px;border-radius:14px}
+.tao-f button:disabled{opacity:.5;cursor:default}
+.tao-note{font-size:13px;color:var(--mute);margin:12px 4px 0;line-height:1.5}
+.tao-raz{background:none;border:0;color:var(--mute);font:600 13px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+.tao-fab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border-radius:999px;padding:6px 16px 6px 6px;box-shadow:0 14px 30px rgba(14,22,48,.28);font:700 14.5px Inter,sans-serif;text-decoration:none}
+.tao-fab .tao-av{width:44px;height:44px;border-radius:50%;background:var(--gold);overflow:hidden;flex:none}
+.tao-fab .tao-av svg{width:44px;height:44px}
+.tao-fab[hidden]{display:none}
+@media (max-width:600px){.tao-hd h1{font-size:27px}.tao-m{max-width:94%}.tao-log{max-height:58vh;padding:14px}.tao-fab b{display:none}.tao-fab{padding:6px}}
+@media print{.tao-fab{display:none}}
 /* ===== Mascotte ===== */
 .masc{display:block;overflow:visible;flex:none}
 .masc .m-body{animation:mBob 3.2s ease-in-out infinite}
@@ -672,6 +706,7 @@ details.exd{margin-top:18px}details.exd summary{cursor:pointer;font-weight:600;c
     <nav class="main" id="nav" aria-label="Navigation principale">
       <a href="#metiers" data-r="metier">Tous les métiers</a>
       <a href="#quiz" data-r="quiz">Quiz d’orientation</a>
+      <a href="#conseiller" data-r="conseiller" class="nav-tao">Conseiller IA</a>
       <a href="#ecoles" data-r="ecoles">Écoles</a>
       <a href="#assistant" data-r="assistant">Lettres de motivation</a>
       <a href="#paiement" data-r="paiement">Tarifs</a>
@@ -703,6 +738,7 @@ details.exd{margin-top:18px}details.exd summary{cursor:pointer;font-weight:600;c
     </div>
   </div>
 </footer>
+<a class="tao-fab" id="taofab" href="#conseiller" aria-label="Poser une question à Tao, le conseiller d’orientation IA"><span class="tao-av" id="taofabav"></span><b>Une question ? Demande à Tao</b></a>
 
 <script>
 const IC = {
@@ -1880,6 +1916,87 @@ function calendrier(){
 }
 
 // ----- Page Parents -----
+// ===== CONSEILLER IA « Tao » (Claude, via /api/conseiller) =====
+const TAO_SUG=['Je ne sais pas quoi faire après le bac','C’est quoi la différence entre un BTS et un BUT ?','Quels métiers avec un bac STMG ?','Comment marche Parcoursup ?','Quels métiers bien payés sans faire 5 ans d’études ?'];
+function taoTete(){ return mascotSVG('idle',100).replace('viewBox="0 0 400 560"','viewBox="76 56 248 248"').replace(/ width="\d+" height="\d+"/,''); }
+function taoLire(){ try{ return JSON.parse(sessionStorage.getItem('ttv_tao')||'[]'); }catch(e){ return []; } }
+function taoGarder(l){ try{ sessionStorage.setItem('ttv_tao',JSON.stringify(l.slice(-30))); }catch(e){} }
+function taoTexte(t){
+  const e=String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const lien=s=>s.replace(/(https?:\/\/[^\s<)]+[^\s<).,;:!?»])/g,u=>{ const loc=u.startsWith('https://trouvetavoie.pages.dev/'); const href=loc?u.replace('https://trouvetavoie.pages.dev',''):u; return `<a href="${href}"${loc?'':' target="_blank" rel="noopener"'}>${loc?(u.replace('https://trouvetavoie.pages.dev','trouvetavoie')):u}</a>`; }).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+  let out='', ul=false;
+  for(const ligne of e.split('\n')){
+    const m=ligne.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)/);
+    if(m){ if(!ul){ out+='<ul>'; ul=true; } out+='<li>'+lien(m[1])+'</li>'; continue; }
+    if(ul){ out+='</ul>'; ul=false; }
+    if(ligne.trim()) out+='<p>'+lien(ligne)+'</p>';
+  }
+  return out+(ul?'</ul>':'');
+}
+function taoBulle(m){ return m.role==='user'? `<div class="tao-m tao-u">${String(m.content).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</div>` : `<div class="tao-m tao-a"><span class="tao-av">${taoTete()}</span><div>${m.content?taoTexte(m.content):'<span class="tao-dots" aria-label="Tao écrit"><span></span><span></span><span></span></span>'}</div></div>`; }
+function conseiller(){
+  const l=taoLire();
+  const accueil={role:'assistant',content:'Salut, moi c’est **Tao** ! Je suis le conseiller d’orientation de trouvetavoie. Pose-moi n’importe quelle question : un métier, des études, Parcoursup, une réorientation… Je te réponds tout de suite.'};
+  return `<div class="wrap page fade"><div class="tao">
+    <div class="crumb"><a href="#accueil">Accueil</a> / Conseiller IA</div>
+    <div class="tao-hd">${mascotSVG('wave',96)}<div><h1>Demande à Tao</h1><p>Ton conseiller d’orientation, disponible jour et nuit.</p></div></div>
+    <div class="tao-box">
+      <div class="tao-log" id="taolog" aria-live="polite">${[accueil,...l].map(taoBulle).join('')}</div>
+      ${l.length?'':`<div class="tao-sug" id="taosug">${TAO_SUG.map(s=>`<button type="button" data-taosug="${s.replace(/"/g,'&quot;')}">${s}</button>`).join('')}</div>`}
+      <form class="tao-f" id="taoform"><label for="taoin" class="sr" style="position:absolute;left:-9999px">Ta question</label><textarea id="taoin" rows="1" maxlength="1200" placeholder="Écris ta question…"></textarea><button class="btn btn-p" id="taosend" type="submit">Envoyer</button></form>
+    </div>
+    <p class="tao-note">Tao est une intelligence artificielle (Claude, d’Anthropic) : elle peut se tromper. Vérifie les infos importantes sur parcoursup.gouv.fr et onisep.fr, et parles-en à ton professeur principal ou au Psy-EN de ton lycée. N’écris pas d’informations personnelles (nom, téléphone, adresse). ${l.length?'<button class="tao-raz" id="taoraz" type="button">Effacer la conversation</button>':''}</p>
+  </div></div>`;
+}
+function initTao(){
+  const form=document.getElementById('taoform'), inp=document.getElementById('taoin'), log=document.getElementById('taolog'), btn=document.getElementById('taosend');
+  let enCours=false;
+  const bas=()=>{ log.scrollTop=log.scrollHeight; };
+  bas();
+  inp.oninput=()=>{ inp.style.height='auto'; inp.style.height=Math.min(140,inp.scrollHeight)+'px'; };
+  inp.onkeydown=e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); form.requestSubmit(); } };
+  document.querySelectorAll('[data-taosug]').forEach(b=>b.onclick=()=>{ inp.value=b.dataset.taosug; form.requestSubmit(); });
+  const raz=document.getElementById('taoraz'); if(raz) raz.onclick=()=>{ taoGarder([]); rerender(); };
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    const q=inp.value.trim(); if(!q||enCours) return;
+    enCours=true; btn.disabled=true; inp.value=''; inp.style.height='';
+    const sug=document.getElementById('taosug'); if(sug) sug.remove();
+    const l=taoLire(); l.push({role:'user',content:q}); taoGarder(l);
+    log.insertAdjacentHTML('beforeend',taoBulle(l[l.length-1])+taoBulle({role:'assistant',content:''}));
+    const zone=log.lastElementChild.lastElementChild; bas();
+    let rep='';
+    const fin=(texte,garder=true)=>{ if(texte!==undefined) rep=texte; zone.innerHTML=taoTexte(rep||'Oups, je n’ai pas pu répondre. Réessaie dans un instant.'); if(rep&&garder){ l.push({role:'assistant',content:rep}); taoGarder(l); } enCours=false; btn.disabled=false; inp.focus(); bas(); };
+    try{
+      const r=await fetch('/api/conseiller',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:l})});
+      if(!r.ok){
+        let d={}; try{ d=await r.json(); }catch(x){}
+        l.pop(); taoGarder(l);
+        return fin(d.erreur==='limite'?`Tu as posé beaucoup de questions aujourd’hui (${d.limite} au maximum par jour). Reviens demain, je serai là ! En attendant, tu peux faire le quiz : https://trouvetavoie.pages.dev/#quiz`
+          : d.erreur==='indisponible'?'Je suis encore en préparation : reviens très bientôt ! En attendant, le quiz d’orientation peut déjà t’aider : https://trouvetavoie.pages.dev/#quiz'
+          : 'Je suis un peu débordé en ce moment. Réessaie dans une minute.',false);
+      }
+      const lect=r.body.getReader(), dec=new TextDecoder(); let tampon='', refus=false;
+      for(;;){
+        const {value,done}=await lect.read(); if(done) break;
+        tampon+=dec.decode(value,{stream:true});
+        let i; while((i=tampon.indexOf('\n\n'))>=0){
+          const bloc=tampon.slice(0,i); tampon=tampon.slice(i+2);
+          for(const ligne of bloc.split('\n')){
+            if(!ligne.startsWith('data:')) continue;
+            let ev; try{ ev=JSON.parse(ligne.slice(5)); }catch(x){ continue; }
+            if(ev.type==='content_block_delta'&&ev.delta&&ev.delta.type==='text_delta'){ rep+=ev.delta.text; zone.innerHTML=taoTexte(rep); bas(); }
+            else if(ev.type==='message_delta'&&ev.delta&&ev.delta.stop_reason==='refusal') refus=true;
+            else if(ev.type==='error') refus=refus||!rep;
+          }
+        }
+      }
+      if(refus&&!rep){ l.pop(); taoGarder(l); return fin('Je préfère ne pas répondre à ça. Pose-moi plutôt une question sur ton orientation, tes études ou un métier !',false); }
+      if(!rep){ l.pop(); taoGarder(l); }
+      fin();
+    }catch(x){ l.pop(); taoGarder(l); fin('La connexion a été coupée. Vérifie ton internet et réessaie.',false); }
+  };
+}
 function parents(){
   const e=OFFERS.essentiel, c=OFFERS.complet;
   return `<div class="wrap page fade"><div class="par">
@@ -3282,6 +3399,7 @@ function route(){
   else if(h==='plan'){ html = planParcoursup(); r='quiz'; }
   else if(h.startsWith('plan-express')){ const k=h.slice(13); if(k&&METIERS[k]) st.xpk=k; html = planExpress(); r='quiz'; }
   else if(h==='parents'){ html = parents(); }
+  else if(h==='conseiller'){ html = conseiller(); r='conseiller'; }
   else if(h==='reorientation'){ html = reorientation(); }
   else if(['mentions','cgv','confidentialite'].includes(h)){ html = legal(h); }
   else html = home();
@@ -3290,6 +3408,7 @@ function route(){
   document.querySelectorAll('nav.main .nl').forEach(n=>n.innerHTML=hasPlan()?'':IC.lock);
   const rs=document.getElementById('reset'); if(rs) rs.style.display=hasPlan()?'inline':'none';
   document.getElementById('nav').classList.remove('open');
+  const tf=document.getElementById('taofab'); if(tf){ tf.hidden=(h==='conseiller'); const av=document.getElementById('taofabav'); if(av&&!av.firstChild) av.innerHTML=taoTete(); }
   bind();
   animer();
 }
@@ -3309,6 +3428,7 @@ function compter(root){
 function rerender(keepScroll){ const y=scrollY; route(); if(keepScroll) scrollTo(0,y); }
 
 function bind(){
+  if(document.getElementById('taoform')) initTao();
   if(document.getElementById('plcand')) plCand();
   const plreg=document.getElementById('plreg'); if(plreg) plreg.onchange=()=>{st.plReg=plreg.value; try{localStorage.setItem('ttv_reg',plreg.value);}catch(e){} plCand();};
   const xkgo=document.getElementById('xkgo'); if(xkgo) xkgo.onclick=()=>{const v=document.getElementById('xk').value; if(!v) return; st.xpk=v; location.hash='plan-express-'+v;};

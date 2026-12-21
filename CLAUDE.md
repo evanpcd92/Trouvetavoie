@@ -33,6 +33,13 @@ Le propriétaire écrit en français, souvent en langage oral (dictée). Répond
 - **Plan express (1 €, depuis le 06/12/2026)** : le plan Parcoursup pour 1 seul métier choisi (`#plan-express-<cle>`, bouton sur chaque fiche). 4 questions de profil si le quiz n'est pas fait ; la 1re partie du plan (l'objectif) est gratuite, le reste est flouté. Ensuite, « Passage au Complet » à 8,99 € (le 1 € est déduit ; vérifié côté serveur par l'e-mail d'achat). Prix fixés dans `functions/api/checkout.js` (pas de prix à créer dans Stripe). Le plan express ne débloque pas l'Essentiel.
 - Paiement unique, pas d'abonnement. Le propriétaire trouvait qu'il y avait « trop de gratuit » : ne pas rendre gratuit ce qui est payant sans son accord.
 
+## Conseiller IA « Tao » (21/12/2026, branche `claude/conseiller-tao`)
+
+- Page `#conseiller` + bouton flottant « Demande à Tao » sur toutes les pages (la mascotte). Réponses de Claude (Anthropic) via `functions/api/conseiller.js` (appel HTTP direct, réponse en flux).
+- Clé : variable Cloudflare `ANTHROPIC_API_KEY`, ajoutée par le propriétaire lui-même (jamais dans le dépôt ni dans le chat). Sans clé, Tao affiche « bientôt disponible ».
+- Garde-fous : 15 questions par jour et par adresse IP, questions de 1 200 caractères max, 12 messages d'historique. Plafond de dépenses à régler dans la console Anthropic.
+- Données connues de Tao : `lib/conseiller-data.js`, généré par `node tools/conseiller-data.mjs` (à relancer après toute modification des métiers, du calendrier ou des prix).
+
 ## E-mails (boîte du site : trouvetavoie2027@gmail.com, connectée à Claude)
 
 - Automatiques : bienvenue après un achat, lien « nouveau mot de passe ». Modèles dans `tools/mails.md`.
