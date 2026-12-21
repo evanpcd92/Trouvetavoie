@@ -26,27 +26,27 @@ function read(name) {
 const METIERS = read("METIERS"), SALAIRES = read("SALAIRES"), CAL = read("CAL"), OFFERS = read("OFFERS");
 const info = (m, k) => (m.infos || []).find((i) => i[0] === k)?.[1] || "";
 
-const metiers = Object.entries(METIERS).map(([cle, m]) => {
+const sans = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const FICHES = {};
+for (const [cle, m] of Object.entries(METIERS)) {
   const sal = (SALAIRES[cle] || [])[0]?.[0] || "";
-  const chemins = (m.chemins || []).map((c) => c.nom).join(" / ");
-  return [cle, m.nom, info(m, "Durée après le bac") || info(m, "Durée"), sal, chemins].join(" | ");
-}).join("\n");
-
-const calendrier = CAL.map((c) => `${c[1]} : ${c[2]}`).join("\n");
-const offres = Object.values(OFFERS).map((o) => `${o.nom} (${String(o.prix).replace(".", ",")} €) : ${o.items.join(" ; ")}`).join("\n");
-
-const texte = `MÉTIERS DU SITE (${Object.keys(METIERS).length}) — format : clé | nom | durée d'études après le bac | salaire de début | chemins d'études
-${metiers}
-
-CALENDRIER PARCOURSUP 2027
-${calendrier}
-
-OFFRES PAYANTES DU SITE (paiement unique)
-${offres}`;
+  const chemins = (m.chemins || []).map((c) => c.nom + (c.sous ? " (" + c.sous + ")" : "")).join(" / ");
+  FICHES[cle] = [cle, m.nom, m.resume || "", "études : " + (info(m, "Durée après le bac") || info(m, "Durée") || "?"), "diplômes : " + (info(m, "Diplômes") || "?"), "salaire de début : " + (sal || "?"), "chemins : " + chemins].join(" | ");
+}
+// mots-clés de chaque métier (nom sans accents) pour retrouver les fiches citées dans une question
+const MOTS = Object.fromEntries(Object.entries(METIERS).map(([cle, m]) => [cle, sans(m.nom).replace(/[’'()]/g, " ").split(/[\s,/-]+/).filter((w) => w.length > 3)]));
+const LISTE = Object.entries(METIERS).map(([cle, m]) => cle + "=" + m.nom).join(" ; ");
+const CALENDRIER = CAL.map((c) => `${c[1]} : ${c[2]}`).join("\n");
+const OFFRES = Object.values(OFFERS).map((o) => `${o.nom} (${String(o.prix).replace(".", ",")} €)`).join(", ");
 
 const out = `// Fichier généré par tools/conseiller-data.mjs à partir de index.html : ne pas modifier à la main.
-export const DONNEES = ${JSON.stringify(texte)};
+export const NB = ${Object.keys(METIERS).length};
+export const LISTE = ${JSON.stringify(LISTE)};
+export const FICHES = ${JSON.stringify(FICHES)};
+export const MOTS = ${JSON.stringify(MOTS)};
+export const CALENDRIER = ${JSON.stringify(CALENDRIER)};
+export const OFFRES = ${JSON.stringify(OFFRES)};
 `;
 fs.mkdirSync(path.join(ROOT, "lib"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "lib/conseiller-data.js"), out);
-console.log(`lib/conseiller-data.js : ${Object.keys(METIERS).length} métiers, ${texte.length} caractères`);
+console.log(`lib/conseiller-data.js : ${Object.keys(METIERS).length} métiers, ${out.length} caractères`);

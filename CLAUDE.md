@@ -35,9 +35,10 @@ Le propriétaire écrit en français, souvent en langage oral (dictée). Répond
 
 ## Conseiller IA « Tao » (21/12/2026, branche `claude/conseiller-tao`)
 
-- Page `#conseiller` + bouton flottant « Demande à Tao » sur toutes les pages (la mascotte). Réponses de Claude (Anthropic) via `functions/api/conseiller.js` (appel HTTP direct, réponse en flux).
-- Clé : variable Cloudflare `ANTHROPIC_API_KEY`, ajoutée par le propriétaire lui-même (jamais dans le dépôt ni dans le chat). Sans clé, Tao affiche « bientôt disponible ».
-- Garde-fous : 15 questions par jour et par adresse IP, questions de 1 200 caractères max, 12 messages d'historique. Plafond de dépenses à régler dans la console Anthropic.
+- Page `#conseiller` + bouton flottant « Demande à Tao » (la mascotte) sur toutes les pages. Serveur : `functions/api/conseiller.js` (réponse en flux).
+- Moteur GRATUIT par défaut (demandé le 21/12/2026 : « fais-moi un truc qualitatif gratuit ») : Workers AI de Cloudflare, modèle Llama 3.3 70B (modifiable avec la variable `CONSEILLER_MODELE`). À activer par le propriétaire : liaison Workers AI nommée `AI` dans les réglages du projet Cloudflare. Quota gratuit quotidien de Cloudflare ; au-delà, Tao dit de revenir plus tard.
+- Option payante (non utilisée) : si la variable `ANTHROPIC_API_KEY` existe, Tao passe sur Claude. Jamais de clé dans le dépôt ni dans le chat.
+- Garde-fous : 10 questions par jour et par adresse IP, questions de 1 200 caractères max, 12 messages d'historique. Seules les fiches des métiers cités dans la question sont envoyées à l'IA (message court = plus de questions gratuites).
 - Données connues de Tao : `lib/conseiller-data.js`, généré par `node tools/conseiller-data.mjs` (à relancer après toute modification des métiers, du calendrier ou des prix).
 
 ## E-mails (boîte du site : trouvetavoie2027@gmail.com, connectée à Claude)

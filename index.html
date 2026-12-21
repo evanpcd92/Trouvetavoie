@@ -1916,7 +1916,7 @@ function calendrier(){
 }
 
 // ----- Page Parents -----
-// ===== CONSEILLER IA « Tao » (Claude, via /api/conseiller) =====
+// ===== CONSEILLER IA « Tao » (Workers AI gratuit ou Claude, via /api/conseiller) =====
 const TAO_SUG=['Je ne sais pas quoi faire après le bac','C’est quoi la différence entre un BTS et un BUT ?','Quels métiers avec un bac STMG ?','Comment marche Parcoursup ?','Quels métiers bien payés sans faire 5 ans d’études ?'];
 function taoTete(){ return mascotSVG('idle',100).replace('viewBox="0 0 400 560"','viewBox="76 56 248 248"').replace(/ width="\d+" height="\d+"/,''); }
 function taoLire(){ try{ return JSON.parse(sessionStorage.getItem('ttv_tao')||'[]'); }catch(e){ return []; } }
@@ -1945,7 +1945,7 @@ function conseiller(){
       ${l.length?'':`<div class="tao-sug" id="taosug">${TAO_SUG.map(s=>`<button type="button" data-taosug="${s.replace(/"/g,'&quot;')}">${s}</button>`).join('')}</div>`}
       <form class="tao-f" id="taoform"><label for="taoin" class="sr" style="position:absolute;left:-9999px">Ta question</label><textarea id="taoin" rows="1" maxlength="1200" placeholder="Écris ta question…"></textarea><button class="btn btn-p" id="taosend" type="submit">Envoyer</button></form>
     </div>
-    <p class="tao-note">Tao est une intelligence artificielle (Claude, d’Anthropic) : elle peut se tromper. Vérifie les infos importantes sur parcoursup.gouv.fr et onisep.fr, et parles-en à ton professeur principal ou au Psy-EN de ton lycée. N’écris pas d’informations personnelles (nom, téléphone, adresse). ${l.length?'<button class="tao-raz" id="taoraz" type="button">Effacer la conversation</button>':''}</p>
+    <p class="tao-note">Tao est une intelligence artificielle : il peut se tromper. Vérifie les infos importantes sur parcoursup.gouv.fr et onisep.fr, et parles-en à ton professeur principal ou au Psy-EN de ton lycée. N’écris pas d’informations personnelles (nom, téléphone, adresse). ${l.length?'<button class="tao-raz" id="taoraz" type="button">Effacer la conversation</button>':''}</p>
   </div></div>`;
 }
 function initTao(){
@@ -1974,7 +1974,7 @@ function initTao(){
         l.pop(); taoGarder(l);
         return fin(d.erreur==='limite'?`Tu as posé beaucoup de questions aujourd’hui (${d.limite} au maximum par jour). Reviens demain, je serai là ! En attendant, tu peux faire le quiz : https://trouvetavoie.pages.dev/#quiz`
           : d.erreur==='indisponible'?'Je suis encore en préparation : reviens très bientôt ! En attendant, le quiz d’orientation peut déjà t’aider : https://trouvetavoie.pages.dev/#quiz'
-          : 'Je suis un peu débordé en ce moment. Réessaie dans une minute.',false);
+          : 'J’ai beaucoup discuté aujourd’hui et je dois souffler un peu. Réessaie un peu plus tard (ou demain) ! En attendant, le quiz d’orientation peut t’aider : https://trouvetavoie.pages.dev/#quiz',false);
       }
       const lect=r.body.getReader(), dec=new TextDecoder(); let tampon='', refus=false;
       for(;;){
@@ -1984,8 +1984,11 @@ function initTao(){
           const bloc=tampon.slice(0,i); tampon=tampon.slice(i+2);
           for(const ligne of bloc.split('\n')){
             if(!ligne.startsWith('data:')) continue;
-            let ev; try{ ev=JSON.parse(ligne.slice(5)); }catch(x){ continue; }
-            if(ev.type==='content_block_delta'&&ev.delta&&ev.delta.type==='text_delta'){ rep+=ev.delta.text; zone.innerHTML=taoTexte(rep); bas(); }
+            const brut=ligne.slice(5).trim(); if(brut==='[DONE]') continue;
+            let ev; try{ ev=JSON.parse(brut); }catch(x){ continue; }
+            const morceau=typeof ev.response==='string'?ev.response:(ev.choices&&ev.choices[0]&&ev.choices[0].delta&&ev.choices[0].delta.content)||'';
+            if(morceau){ rep+=morceau; zone.innerHTML=taoTexte(rep); bas(); }
+            else if(ev.type==='content_block_delta'&&ev.delta&&ev.delta.type==='text_delta'){ rep+=ev.delta.text; zone.innerHTML=taoTexte(rep); bas(); }
             else if(ev.type==='message_delta'&&ev.delta&&ev.delta.stop_reason==='refusal') refus=true;
             else if(ev.type==='error') refus=refus||!rep;
           }
