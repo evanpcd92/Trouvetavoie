@@ -15,13 +15,13 @@ fs.mkdirSync(outDir, { recursive: true });
 
 // liste des épisodes (id, texte lu, description) lue depuis src/reo-episodes.ts
 const infoPath = path.join(outDir, "reo_episodes.json");
-run("npx", ["tsx", "-e", `import { EPISODES, START, voixEpisode, description } from "./src/reo-episodes"; import fs from "node:fs"; fs.writeFileSync(${JSON.stringify(infoPath)}, JSON.stringify({ start: START, eps: EPISODES.map((e) => ({ id: e.id, question: e.question, voix: voixEpisode(e), description: description(e) })) }));`]);
-const { start, eps } = JSON.parse(fs.readFileSync(infoPath, "utf8"));
+run("npx", ["tsx", "-e", `import { EPISODES, SPECIAUX, START, voixEpisode, description } from "./src/reo-episodes"; import fs from "node:fs"; const f = (e) => ({ id: e.id, question: e.question, voix: voixEpisode(e), description: description(e) }); fs.writeFileSync(${JSON.stringify(infoPath)}, JSON.stringify({ start: START, eps: EPISODES.map(f), speciaux: SPECIAUX.map(f) }));`]);
+const { start, eps, speciaux } = JSON.parse(fs.readFileSync(infoPath, "utf8"));
 
 const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(new Date());
 const explicit = process.argv.slice(2).find((a) => !a.startsWith("--"));
 let ep;
-if (explicit) ep = eps.find((e) => e.id === explicit);
+if (explicit) ep = [...eps, ...speciaux].find((e) => e.id === explicit);
 else {
   // un épisode chaque lundi, mercredi et vendredi depuis START ; la série s'arrête après le dernier épisode
   // (les rediffusions et les nouveaux épisodes se font plus tard, à la demande du propriétaire)
