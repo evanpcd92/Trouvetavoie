@@ -17,7 +17,10 @@ const di = args.indexOf("--date");
 const today = di >= 0 ? args[di + 1] : new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(new Date());
 const explicit = args.find((a, i) => !a.startsWith("--") && (di < 0 || i !== di + 1));
 
-const days = Math.round((Date.parse(today) - Date.parse(start)) / 86400000);
+let days = Math.round((Date.parse(today) - Date.parse(start)) / 86400000);
+// Pause du 27/12/2026 au 01/01/2027 (demande du propriétaire, 26/12/2026) : on renvoie les 6 vidéos
+// non téléchargées (19 au 23/12 et 25/12), puis la rotation reprend décalée de 6 jours.
+if (today >= "2027-01-02") days -= 6;
 const key = explicit || order[((days % order.length) + order.length) % order.length];
 if (!DATA.METIERS[key]) throw new Error(`Métier inconnu : ${key}`);
 
