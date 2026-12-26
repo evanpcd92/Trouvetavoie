@@ -74,7 +74,7 @@ const S0: React.FC<SP> = ({ e, len }) => {
       })}
       <Badge e={e} />
       <div style={{ position: "absolute", left: 70, right: 150, top: 340, background: C.white, color: C.navy, borderRadius: "40px 40px 40px 10px", padding: "40px 44px", boxShadow: "0 30px 70px rgba(0,0,0,0.45)", transform: `scale(${bub})`, transformOrigin: "left bottom" }}>
-        <div style={{ fontFamily: BODY, fontWeight: 600, fontSize: 28, color: C.ink2, marginBottom: 10 }}>📩 Un abonné demande :</div>
+        <div style={{ fontFamily: BODY, fontWeight: 600, fontSize: 28, color: C.ink2, marginBottom: 10 }}>{e.badge ? "🗓️ La question du moment :" : "📩 Un abonné demande :"}</div>
         <div style={{ fontFamily: TITLE, fontWeight: 800, fontSize: e.question.length > 44 ? 66 : 76, lineHeight: 1.12 }}>
           {words.map((w, i) => <span key={i} style={{ opacity: typed > i ? 1 : 0.12 }}>{w} </span>)}
         </div>
