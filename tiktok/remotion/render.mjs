@@ -17,7 +17,10 @@ const di = args.indexOf("--date");
 const today = di >= 0 ? args[di + 1] : new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(new Date());
 const explicit = args.find((a, i) => !a.startsWith("--") && (di < 0 || i !== di + 1));
 
-const days = Math.round((Date.parse(today) - Date.parse(start)) / 86400000);
+let days = Math.round((Date.parse(today) - Date.parse(start)) / 86400000);
+// Du 27 au 29/12/2026, on renvoie avocat, ostéopathe et coiffeur (pas encore postés) :
+// la rotation reprend le 30/12, décalée de 3 jours (demande du propriétaire, 26/12/2026).
+if (today >= "2026-12-30") days -= 3;
 const key = explicit || order[((days % order.length) + order.length) % order.length];
 if (!DATA.METIERS[key]) throw new Error(`Métier inconnu : ${key}`);
 
