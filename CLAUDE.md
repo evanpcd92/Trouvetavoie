@@ -51,6 +51,7 @@ Le propriétaire écrit en français, souvent en langage oral (dictée). Répond
 - Une tâche programmée envoie chaque matin (7 h 39, heure de Paris) la vidéo, la miniature et la description, l'ajoute à la galerie et sur la fiche du métier.
 - Exception à la règle 1 (accord du propriétaire, 16/12/2026 : « tu n'as pas besoin de me demander de poster la vidéo sur le site, fais-le automatiquement ») : la vidéo du jour est publiée directement sur `main` (commit « Vidéo du métier : … », seulement `index.html` + `videos/<cle>.mp4|.jpg` via `tools/ajouter-video.mjs`), sans attendre « publie ».
 - TikTok : @trouvetavoie.com
+- 2e vidéo quotidienne (demandée le 27/12/2026, « je poste 2 vidéos par jour ») : série « La question orientation », questions de parents et d'élèves, `src/questions.ts` (une par jour depuis le 28/12/2026), `node render-reo.mjs --question` (même format que la série réorientation, description TikTok + texte Facebook). Tâche programmée « Question orientation du jour » chaque matin. Quand il ne reste plus de question, en écrire de nouvelles vérifiées (parcoursup.gouv.fr, onisep.fr, etudiant.gouv.fr).
 
 ## Où on en est (à mettre à jour)
 
