@@ -2,7 +2,7 @@
 // Réponses vérifiées sur parcoursup.gouv.fr, onisep.fr et etudiant.gouv.fr (novembre 2026).
 // `ecran` = texte affiché ; `voix` = texte lu (écrit pour être prononcé).
 export type Point = { icone: string; titre: string; ecran: string; voix: string };
-export type Episode = { id: string; question: string; questionVoix: string; verdict: string; verdictVoix: string; couleur: "pink" | "mint" | "gold" | "blue"; points: [Point, Point, Point]; hashtags: string };
+export type Episode = { id: string; question: string; questionVoix: string; verdict: string; verdictVoix: string; couleur: "pink" | "mint" | "gold" | "blue"; points: [Point, Point, Point]; hashtags: string; badge?: [string, string]; outro?: string; fin?: string; titreFin?: string; hlFin?: string[] };
 
 export const START = "2026-11-30"; // lundi de l'épisode 1 ; ensuite un épisode chaque lundi, mercredi et vendredi
 export const OUTRO = "Toutes les solutions pour te réorienter sont sur trouve ta voie. Le lien est dans la bio !";
@@ -80,8 +80,36 @@ export const EPISODES: Episode[] = [
   },
 ];
 
+// Vidéos « orientation » ponctuelles, au même format, hors de la série (pas comptées dans le calendrier des épisodes).
+// Dates : calendrier officiel Parcoursup 2027 (le même que la page Calendrier du site).
+export const SPECIAUX: Episode[] = [
+  {
+    id: "parcoursup-dates",
+    question: "Parcoursup 2027 : ça commence quand ?",
+    questionVoix: "Parcoursup deux mille vingt-sept, ça commence quand ?",
+    verdict: "LE 18 JANVIER",
+    verdictVoix: "Le dix-huit janvier. Voici les trois dates à retenir.",
+    couleur: "gold",
+    badge: ["PARCOURSUP", "LES DATES"],
+    points: [
+      { icone: "📝", titre: "18 janvier : inscription et vœux", ecran: "Tu crées ton dossier et tu formules jusqu’à 10 vœux (et 20 sous-vœux).", voix: "Le dix-huit janvier, tu crées ton dossier et tu commences tes vœux : jusqu'à dix." },
+      { icone: "⏰", titre: "11 mars : dernier jour pour les vœux", ecran: "Après cette date, tu ne peux plus ajouter de vœu.", voix: "Le onze mars, c'est le dernier jour pour ajouter un vœu." },
+      { icone: "✅", titre: "1er avril : tout doit être confirmé", ecran: "Lettres de motivation, pièces du dossier et confirmation de chaque vœu.", voix: "Et le premier avril, tes lettres et ton dossier doivent être complets, et tes vœux confirmés." },
+    ],
+    outro: "Toutes les dates et un quiz d'orientation gratuit sont sur trouve ta voie. Le lien est dans la bio !",
+    fin: "Toutes les dates + quiz d'orientation gratuit : lien en bio 👆\nAbonne-toi : un métier expliqué chaque jour 🔔",
+    hashtags: "#parcoursup #parcoursup2027 #orientation #terminale #lycee #bac2027 #voeux #etudes #trouvetavoie #pourtoi",
+  },
+];
+import { QUESTIONS } from "./questions";
+export const episodeTous = (id: string) => [...EPISODES, ...SPECIAUX, ...QUESTIONS].find((e) => e.id === id);
+
+/** texte Facebook (lu surtout par des parents) */
+export const facebook = (e: Episode) =>
+  `${e.question}\n\n${e.points.map((p) => `${p.icone} ${p.titre} : ${p.ecran}`).join("\n")}\n\n👉 Toutes les réponses et un quiz d'orientation gratuit : https://trouvetavoie.pages.dev\n\n#orientation #parcoursup`;
+
 /** texte lu, par scène : question, verdict, 3 points, fin */
-export const voixEpisode = (e: Episode) => [e.questionVoix, e.verdictVoix, ...e.points.map((p) => p.voix), OUTRO];
+export const voixEpisode = (e: Episode) => [e.questionVoix, e.verdictVoix, ...e.points.map((p) => p.voix), e.outro ?? OUTRO];
 
 export const description = (e: Episode) =>
-  `${e.question} 🤔\n\nLa réponse courte : ${e.verdict.toLowerCase()}.\n${e.points.map((p) => `${p.icone} ${p.titre} : ${p.ecran}`).join("\n")}\n\nToutes les solutions pour te réorienter + quiz gratuit : lien en bio 👆\nAbonne-toi : une question réorientation plusieurs fois par semaine 🔔\n\n${e.hashtags}`;
+  `${e.question} 🤔\n\nLa réponse courte : ${e.verdict.toLowerCase()}.\n${e.points.map((p) => `${p.icone} ${p.titre} : ${p.ecran}`).join("\n")}\n\n${e.fin ?? "Toutes les solutions pour te réorienter + quiz gratuit : lien en bio 👆\nAbonne-toi : une question réorientation plusieurs fois par semaine 🔔"}\n\n${e.hashtags}`;
