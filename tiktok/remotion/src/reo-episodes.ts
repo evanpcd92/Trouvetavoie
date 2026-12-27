@@ -2,7 +2,7 @@
 // Réponses vérifiées sur parcoursup.gouv.fr, onisep.fr et etudiant.gouv.fr (novembre 2026).
 // `ecran` = texte affiché ; `voix` = texte lu (écrit pour être prononcé).
 export type Point = { icone: string; titre: string; ecran: string; voix: string };
-export type Episode = { id: string; question: string; questionVoix: string; verdict: string; verdictVoix: string; couleur: "pink" | "mint" | "gold" | "blue"; points: [Point, Point, Point]; hashtags: string; badge?: [string, string]; outro?: string; fin?: string };
+export type Episode = { id: string; question: string; questionVoix: string; verdict: string; verdictVoix: string; couleur: "pink" | "mint" | "gold" | "blue"; points: [Point, Point, Point]; hashtags: string; badge?: [string, string]; outro?: string; fin?: string; titreFin?: string; hlFin?: string[] };
 
 export const START = "2026-11-30"; // lundi de l'épisode 1 ; ensuite un épisode chaque lundi, mercredi et vendredi
 export const OUTRO = "Toutes les solutions pour te réorienter sont sur trouve ta voie. Le lien est dans la bio !";
@@ -101,7 +101,12 @@ export const SPECIAUX: Episode[] = [
     hashtags: "#parcoursup #parcoursup2027 #orientation #terminale #lycee #bac2027 #voeux #etudes #trouvetavoie #pourtoi",
   },
 ];
-export const episodeTous = (id: string) => [...EPISODES, ...SPECIAUX].find((e) => e.id === id);
+import { QUESTIONS } from "./questions";
+export const episodeTous = (id: string) => [...EPISODES, ...SPECIAUX, ...QUESTIONS].find((e) => e.id === id);
+
+/** texte Facebook (lu surtout par des parents) */
+export const facebook = (e: Episode) =>
+  `${e.question}\n\n${e.points.map((p) => `${p.icone} ${p.titre} : ${p.ecran}`).join("\n")}\n\n👉 Toutes les réponses et un quiz d'orientation gratuit : https://trouvetavoie.pages.dev\n\n#orientation #parcoursup`;
 
 /** texte lu, par scène : question, verdict, 3 points, fin */
 export const voixEpisode = (e: Episode) => [e.questionVoix, e.verdictVoix, ...e.points.map((p) => p.voix), e.outro ?? OUTRO];

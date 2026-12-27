@@ -151,7 +151,7 @@ const S5: React.FC<SP> = ({ e, len }) => {
       <Background accent={C.gold} accent2={C.pink} />
       <Confetti at={0} rain n={40} />
       <div style={{ position: "absolute", left: 70, top: 200, transform: `scale(${useIn(2, 10)})`, transformOrigin: "left center" }}><Logo size={56} /></div>
-      <Title text={e.badge ? "Toutes les dates et un quiz gratuit" : "Toutes les solutions pour te réorienter"} hl={e.badge ? ["dates"] : ["réorienter"]} at={LEAD} size={80} top={320} />
+      <Title text={e.titreFin ?? (e.badge ? "Toutes les dates et un quiz gratuit" : "Toutes les solutions pour te réorienter")} hl={e.hlFin ?? (e.badge ? ["dates"] : ["réorienter"])} at={LEAD} size={80} top={320} />
       <div style={{ position: "absolute", left: 70, top: 760, transform: `scale(${btn * pulse})`, transformOrigin: "left center", background: C.gold, color: C.navy, borderRadius: 999, padding: "28px 52px", fontFamily: TITLE, fontWeight: 800, fontSize: 66, boxShadow: "0 0 90px rgba(255,201,60,0.55)", overflow: "hidden", whiteSpace: "nowrap" }}>
         Lien en bio 👆
         <div style={{ position: "absolute", inset: 0, background: `linear-gradient(110deg, transparent ${shine * 160 - 40}%, rgba(255,255,255,0.7) ${shine * 160 - 25}%, transparent ${shine * 160 - 10}%)` }} />
