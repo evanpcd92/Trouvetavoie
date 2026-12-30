@@ -38,7 +38,7 @@ export function description(m: MetierProps): string {
     m.matieres.length ? `📚 Ce que tu vas étudier : ${bas(m.matieres)}…` : "",
     m.lycee.length ? `🎯 Au lycée, sois bon en : ${bas(m.lycee)}.` : "",
     "",
-    "🧭 Les études pour y arriver + quiz d'orientation gratuit : lien en bio.",
+    "🧭 Les études pour y arriver + quiz d'orientation gratuit : trouvetavoie.pages.dev",
     "Abonne-toi : un nouveau métier chaque jour 🔔",
     "",
     [tag(m.nom), "#orientation", "#parcoursup", "#metier", "#lycee", "#bac", "#etudes", ...domaine(m), "#trouvetavoie", "#pourtoi"].join(" "),
